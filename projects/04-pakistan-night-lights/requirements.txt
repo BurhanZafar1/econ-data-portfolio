@@ -8,3 +8,5 @@ pyogrio==0.13.0
 rasterio==1.5.2
 exactextract==0.3.0
 matplotlib==3.11.2
+# Test runner for tests/test_outputs.py
+pytest==9.1.1

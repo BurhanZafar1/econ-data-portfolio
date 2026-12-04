@@ -1,5 +1,7 @@
 """Checks on the released tables (run from the project root: pytest -q)."""
 import os, glob, hashlib, pandas as pd, numpy as np, pytest
+def _read_bytes(p):
+    with open(p,'rb') as fh: return fh.read()
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); OUT=os.path.join(ROOT,'output')
 @pytest.mark.parametrize('f,key,years',[('ntl_A_harmonizedDN_tehsil_2023frame_1992_2024.csv','dds_id',range(1992,2025)),('ntl_B_viirslike_tehsil_2023frame_1992_2025.csv','dds_id',range(1992,2026)),
                                         ('ntl_A_harmonizedDN_district_2023frame_1992_2024.csv','district_code',range(1992,2025)),('ntl_B_viirslike_district_2023frame_1992_2025.csv','district_code',range(1992,2026))])
@@ -23,8 +25,9 @@ def test_codebook_and_checksums():
     cb=pd.read_csv(os.path.join(ROOT,'docs','codebook.csv'))
     for f in glob.glob(os.path.join(OUT,'*.csv')): assert set(pd.read_csv(f,nrows=1).columns)<=set(cb[cb.file==os.path.basename(f)].column), f
     bad=[]
-    for line in open(os.path.join(OUT,'CHECKSUMS.sha256')):
+    with open(os.path.join(OUT,'CHECKSUMS.sha256'),encoding='utf-8') as fh: lines=fh.read().splitlines()
+    for line in lines:
         h,f=line.strip().split('  ',1)
         if f.startswith('docs/') and f.endswith('.md'): continue
-        if hashlib.sha256(open(os.path.join(ROOT,f),'rb').read()).hexdigest()!=h: bad.append(f)
+        if hashlib.sha256(_read_bytes(os.path.join(ROOT,f))).hexdigest()!=h: bad.append(f)
     assert not bad, bad
