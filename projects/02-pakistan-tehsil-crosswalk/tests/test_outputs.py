@@ -1,6 +1,8 @@
 """Checks on the released tables (run from the project root: pytest -q). They re-derive the properties the build
 asserts, from the CSVs alone, so a user can test a downloaded copy without rebuilding it."""
 import os, glob, json, hashlib, pandas as pd, numpy as np, pytest
+def _read_bytes(p):
+    with open(p,'rb') as fh: return fh.read()
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); OUT=os.path.join(ROOT,'output')
 LAYERS=[('crosswalk_tehsil_2017_to_2023.csv','unit_id_2017','unit_id_2023','pop_2017','flow_2017','pop_2017_restated_2023'),
         ('crosswalk_tehsil_1998_to_2017.csv','unit_id_1998','unit_id_2017','pop_1998','flow_1998','pop_1998_restated_2017'),
@@ -50,8 +52,9 @@ def test_codebook_covers_every_column():
         cols=set(pd.read_csv(f,nrows=1).columns); assert cols<=set(cb[cb.file==os.path.basename(f)].column), os.path.basename(f)
 def test_checksums_match_files():
     bad=[]
-    for line in open(os.path.join(OUT,'CHECKSUMS.sha256')):
+    with open(os.path.join(OUT,'CHECKSUMS.sha256'),encoding='utf-8') as fh: lines=fh.read().splitlines()
+    for line in lines:
         h,f=line.strip().split('  ',1); p=os.path.join(ROOT,f)
         if f.startswith('docs/') and f.endswith('.md'): continue   # generated notes carry the build date
-        if hashlib.sha256(open(p,'rb').read()).hexdigest()!=h: bad.append(f)
+        if hashlib.sha256(_read_bytes(p)).hexdigest()!=h: bad.append(f)
     assert not bad, bad
