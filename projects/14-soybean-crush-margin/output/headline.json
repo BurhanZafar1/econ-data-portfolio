@@ -1,0 +1,44 @@
+{
+  "first_month": "1992-01",
+  "last_month": "2026-10",
+  "months": 418,
+  "mean_margin_usd_per_bushel": 0.82,
+  "median_margin_usd_per_bushel": 0.681,
+  "share_of_months_negative_pct": 0.0,
+  "max_margin_usd_per_bushel": 5.013,
+  "max_margin_month": "2026-10",
+  "min_margin_usd_per_bushel": 0.073,
+  "min_margin_month": "1998-05",
+  "last_margin_usd_per_bushel": 5.013,
+  "max_margin_usd_per_bushel_through_2026_08": 2.986,
+  "max_margin_month_through_2026_08": "2026-08",
+  "meal_price_change_2026_09_pct": 32.8,
+  "variance_share_of_monthly_change": {
+    "meal": 0.639,
+    "oil": 0.227,
+    "soybeans": 0.134
+  },
+  "variance_share_of_monthly_change_through_2026_08": {
+    "meal": 0.531,
+    "oil": 0.256,
+    "soybeans": 0.212
+  },
+  "adf_p_value": {
+    "full_sample": 0.93,
+    "through_2020": 0.036
+  },
+  "ar1_full_sample": {
+    "rho": 0.98,
+    "rho_se": 0.021,
+    "long_run_mean": 1.376,
+    "half_life_months": 34.229,
+    "n_obs": 417
+  },
+  "ar1_through_2020": {
+    "rho": 0.907,
+    "rho_se": 0.023,
+    "long_run_mean": 0.684,
+    "half_life_months": 7.115,
+    "n_obs": 347
+  }
+}

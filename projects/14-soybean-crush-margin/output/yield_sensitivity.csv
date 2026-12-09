@@ -1,0 +1,5 @@
+yields,mean_margin_usd_per_bushel,share_of_months_negative_pct
+"board convention (44 lb meal, 11 lb oil)",0.82,0.0
+"low oil (44 lb meal, 10.5 lb oil)",0.646,1.196
+"high oil (44 lb meal, 12 lb oil)",1.168,0.0
+"high meal (47.5 lb meal, 11 lb oil)",1.308,0.0
