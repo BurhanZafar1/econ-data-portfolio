@@ -1,0 +1,50 @@
+# Roadmap
+
+Small next steps for this repository, one at a time. Each step is a finished unit: code that runs, tests that pass, and a written finding with its limits. Only public data from primary sources, with the source URL and retrieval date recorded. Larger project ideas are in `.pipeline/BACKLOG.md`, `.pipeline/BACKLOG_HEALTH.md` and `.pipeline/BACKLOG_PAPERS.md`; this file breaks the nearest ones into steps.
+
+Started 2026-12-08.
+
+## Food and agribusiness finance
+
+- [x] 1. Project 14: monthly soybean crush margin from IMF benchmark prices on FRED, with yield sensitivity, variance shares and persistence (2026-12-08).
+- [ ] 2. Project 14: check the 2026-09 and 2026-10 soybean meal values against a second public source (USDA AMS or World Bank Pink Sheet) and record the result in the README.
+- [ ] 3. Project 14: express the margin in real terms with CPI (`CPIAUCSL`) and repeat the period table.
+- [ ] 4. Project 14: test for a break in the margin level with an unknown date (sup F test) and report the estimated date with its limits.
+- [ ] 5. Project 14: relate the oil share of product value to US biomass based diesel production (EIA public data) and state plainly what the correlation can and cannot show.
+- [ ] 6. Project 14: add corn, wheat and soybean price volatility by decade from the same IMF release, one table and one chart.
+- [ ] 7. New project: farm to retail price spread for one food (USDA ERS price spreads data), with a pass through regression in the style of project 07.
+- [ ] 8. New project: comparable company table for public US food processors from SEC company facts (revenue, operating margin, return on invested capital, EV to EBITDA inputs). Needs SEC EDGAR access, see the note below.
+- [ ] 9. New project: discounted cash flow valuation of one public oilseed processor from SEC filings, with the crush margin from project 14 as the margin driver and a sensitivity table. Needs SEC EDGAR access.
+- [ ] 10. Link project 14 margins to reported segment operating profit of a public processor, quarter by quarter. Needs SEC EDGAR access.
+
+## Finance and valuation
+
+- [ ] 11. Project 07: add a short note comparing the regression betas with the cycle betas when the lag length is 3, 6 and 9, using the existing output files.
+- [ ] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data.
+- [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference.
+- [ ] 14. Papers queue 5: deflated Sharpe ratio as a small shared module with known answer tests, then point projects 10 and 12 at it.
+- [ ] 15. Papers queue 12: volatility managed portfolios on Ken French factors, replication table first.
+- [ ] 16. Backlog 06: credit scorecard. Step one, weight of evidence binning function with tests.
+- [ ] 17. Backlog 15: inflation nowcast. Step one, data pull from FRED and an out of sample benchmark (random walk and AR).
+
+## Health data
+
+- [ ] 18. Health backlog H7: health spending growth decomposition from World Bank WDI indicators, one country group, with the identity checked to the cent.
+- [ ] 19. Health backlog H4: abridged life table function with known answer tests against a published table.
+- [ ] 20. Health backlog H4: Arriaga decomposition of a change in life expectancy between two years.
+- [ ] 21. Health backlog H11: Pakistan and South Asia NCD indicators from the World Bank API, one comparison table and chart.
+- [ ] 22. Project 06: add a table of hypertension prevalence by sex with confidence intervals from the existing output files.
+
+## Tests, documentation and cleanup
+
+- [ ] 23. Add a root level script that runs every project's test suite and prints one line per project.
+- [ ] 24. Add a GitHub Actions workflow that runs the test suites of the projects whose data is committed.
+- [ ] 25. Check every project README for a data retrieval date and source URL; add any that are missing.
+- [ ] 26. Project 12: document in the README which tests are skipped until `get_data.py` has downloaded the AQR files, and why.
+- [ ] 27. Add a one paragraph plain language summary to the top of each project README that lacks one.
+- [ ] 28. Review `.pipeline/BACKLOG.md` numbering against the project folders and mark what has been built.
+
+## Notes
+
+* SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
+* FRED, the World Bank API and USDA sites were reachable on 2026-12-08.
