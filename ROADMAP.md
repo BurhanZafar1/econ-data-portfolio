@@ -7,7 +7,7 @@ Started 2026-12-08.
 ## Food and agribusiness finance
 
 - [x] 1. Project 14: monthly soybean crush margin from IMF benchmark prices on FRED, with yield sensitivity, variance shares and persistence (2026-12-08).
-- [ ] 2. Project 14: check the 2026-09 and 2026-10 soybean meal values against a second public source (USDA AMS or World Bank Pink Sheet) and record the result in the README.
+- [x] 2. Project 14: check the 2026-09 and 2026-10 soybean meal values against a second public source (USDA AMS or World Bank Pink Sheet) and record the result in the README (2026-12-09, World Bank Pink Sheet: direction confirmed, size not).
 - [ ] 3. Project 14: express the margin in real terms with CPI (`CPIAUCSL`) and repeat the period table.
 - [ ] 4. Project 14: test for a break in the margin level with an unknown date (sup F test) and report the estimated date with its limits.
 - [ ] 5. Project 14: relate the oil share of product value to US biomass based diesel production (EIA public data) and state plainly what the correlation can and cannot show.
@@ -48,3 +48,4 @@ Started 2026-12-08.
 
 * SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
 * FRED, the World Bank API and USDA sites were reachable on 2026-12-08.
+* The World Bank Pink Sheet workbook downloaded with curl on 2026-12-09 but its file server returned HTTP 403 to Python's urllib, so `get_pink_sheet.py` in project 14 reads a workbook downloaded by hand.

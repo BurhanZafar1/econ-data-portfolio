@@ -40,5 +40,48 @@
     "long_run_mean": 0.684,
     "half_life_months": 7.115,
     "n_obs": 347
+  },
+  "second_source_check": {
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "meal_change_pct_imf": {
+      "2026-09": 32.8,
+      "2026-10": 0.0
+    },
+    "meal_change_pct_pink_sheet": {
+      "2026-09": 10.1,
+      "2026-10": 1.3
+    },
+    "meal_gap_pp": {
+      "2026-09": 22.7,
+      "2026-10": -1.3
+    },
+    "meal_history_max_abs_gap_pp": 22.3,
+    "meal_history_max_abs_gap_month": "2004-08",
+    "meal_history_sd_gap_pp": 4.2,
+    "meal_ratio_imf_to_pink_sheet": {
+      "2026-06": 0.707,
+      "2026-07": 0.803,
+      "2026-08": 0.906,
+      "2026-09": 1.092,
+      "2026-10": 1.078
+    },
+    "correlation_of_monthly_changes_through_2026_08": {
+      "soybeans": 0.81,
+      "meal": 0.76,
+      "oil": 0.8
+    },
+    "pink_sheet_margin_usd_per_bushel": {
+      "2026-08": 3.16,
+      "2026-09": 2.72,
+      "2026-10": 2.74
+    },
+    "pink_sheet_margin_max_usd_per_bushel": 4.44,
+    "pink_sheet_margin_max_month": "2026-05",
+    "pink_sheet_margin_max_usd_per_bushel_through_2025": 3.27,
+    "pink_sheet_margin_mean_2026_01_to_2026_08": 3.2,
+    "imf_margin_mean_2026_01_to_2026_08": 2.01,
+    "pink_sheet_margin_mean_usd_per_bushel": 0.559,
+    "pink_sheet_margin_share_of_months_negative_pct": 25.1,
+    "correlation_of_margin_levels_through_2026_08": 0.55
   }
 }

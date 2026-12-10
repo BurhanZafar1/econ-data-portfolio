@@ -1,0 +1,7 @@
+series,month,primary,second,primary_change_pct,second_change_pct,gap_pp,same_direction,history_months,history_sd_gap_pp,history_max_abs_gap_pp,share_of_history_with_gap_at_least_as_large_pct,ratio,history_ratio_min,history_ratio_max
+soybeans,2026-09,481.722,524.0,7.277,8.714,-1.436,True,415,3.294,17.819,42.892,0.919,0.747,1.101
+soybeans,2026-10,458.832,515.0,-4.752,-1.718,-3.034,True,415,3.294,17.819,19.036,0.891,0.747,1.101
+meal,2026-09,488.266,447.0,32.802,10.099,22.703,True,415,4.247,22.276,0.0,1.092,0.707,1.276
+meal,2026-10,488.256,453.0,-0.002,1.342,-1.344,False,415,4.247,22.276,66.506,1.078,0.707,1.276
+oil,2026-09,1596.491,1615.0,1.23,-1.464,2.695,False,415,3.604,31.372,34.94,0.989,0.783,1.319
+oil,2026-10,1554.494,1546.0,-2.631,-4.272,1.642,True,415,3.604,31.372,51.807,1.005,0.783,1.319

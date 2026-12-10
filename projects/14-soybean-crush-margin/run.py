@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 from statsmodels.tsa.stattools import adfuller  # noqa: E402
 
+from crush_margin.crosscheck import change_gap, check_months, load_pink_sheet  # noqa: E402
 from crush_margin.data import load_prices  # noqa: E402
 from crush_margin.margin import (  # noqa: E402
     BOARD,
@@ -85,6 +86,75 @@ def figures(margin: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def second_source(prices: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Compare the IMF prices with the World Bank Pink Sheet in the two caution months."""
+    pink = load_pink_sheet(RAW)
+    months = [f"{m:%Y-%m}" for m in prices.loc[CAUTION_FROM:].index]
+    tables, gaps = [], {}
+    for name in prices.columns:
+        gaps[name] = change_gap(prices[name], pink[name])
+        table = check_months(gaps[name], STABLE_END, months)
+        table.insert(0, "series", name)
+        tables.append(table)
+    check = pd.concat(tables, ignore_index=True)
+
+    # The same margin formula on Pink Sheet prices, over the months both sources cover.
+    pink_margin = crush_margin(pink.loc[prices.index.min() : prices.index.max()], BOARD)["margin_usd_per_bushel"]
+    imf_margin = crush_margin(prices, BOARD)["margin_usd_per_bushel"]
+    meal = check[check["series"] == "meal"].set_index("month")
+    summary = {
+        "source": "World Bank Commodity Price Data (Pink Sheet)",
+        "meal_change_pct_imf": {m: round(float(meal.loc[m, "primary_change_pct"]), 1) + 0.0 for m in months},
+        "meal_change_pct_pink_sheet": {m: round(float(meal.loc[m, "second_change_pct"]), 1) for m in months},
+        "meal_gap_pp": {m: round(float(meal.loc[m, "gap_pp"]), 1) for m in months},
+        "meal_history_max_abs_gap_pp": round(float(meal["history_max_abs_gap_pp"].iloc[0]), 1),
+        "meal_history_max_abs_gap_month": f"{gaps['meal'].loc[:STABLE_END, 'gap_pp'].abs().idxmax():%Y-%m}",
+        "meal_history_sd_gap_pp": round(float(meal["history_sd_gap_pp"].iloc[0]), 1),
+        "meal_ratio_imf_to_pink_sheet": {
+            f"{m:%Y-%m}": round(float(v), 3) for m, v in gaps["meal"].loc["2026-06":, "ratio"].items()
+        },
+        "correlation_of_monthly_changes_through_2026_08": {
+            name: round(float(g.loc[:STABLE_END, "primary_change_pct"].corr(g.loc[:STABLE_END, "second_change_pct"])), 2)
+            for name, g in gaps.items()
+        },
+        "pink_sheet_margin_usd_per_bushel": {
+            f"{m:%Y-%m}": round(float(v), 2) for m, v in pink_margin.loc[STABLE_END:].items()
+        },
+        "pink_sheet_margin_max_usd_per_bushel": round(float(pink_margin.max()), 2),
+        "pink_sheet_margin_max_month": f"{pink_margin.idxmax():%Y-%m}",
+        "pink_sheet_margin_max_usd_per_bushel_through_2025": round(float(pink_margin.loc[:"2025-12"].max()), 2),
+        "pink_sheet_margin_mean_2026_01_to_2026_08": round(float(pink_margin.loc["2026-01":STABLE_END].mean()), 2),
+        "imf_margin_mean_2026_01_to_2026_08": round(float(imf_margin.loc["2026-01":STABLE_END].mean()), 2),
+        "pink_sheet_margin_mean_usd_per_bushel": round(float(pink_margin.mean()), 3),
+        "pink_sheet_margin_share_of_months_negative_pct": round(float(100 * (pink_margin < 0).mean()), 1),
+        "correlation_of_margin_levels_through_2026_08": round(
+            float(imf_margin.loc[:STABLE_END].corr(pink_margin.loc[:STABLE_END])), 2
+        ),
+    }
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    recent = slice("2024-01", None)
+    axes[0].plot(prices.loc[recent].index, prices.loc[recent, "meal"], color="#1f4e79", linewidth=1.6, label="IMF (FRED PSMEAUSDM)")
+    axes[0].plot(pink.loc[recent].index, pink.loc[recent, "meal"], color="#c0392b", linewidth=1.6, label="World Bank Pink Sheet")
+    axes[0].set_ylabel("USD per metric ton")
+    axes[0].set_title("Soybean meal price, two sources")
+    axes[0].legend(frameon=False)
+    g = gaps["meal"]["gap_pp"]
+    axes[1].bar(g.index, g, width=25, color="#7f8c8d")
+    axes[1].bar(g.loc[CAUTION_FROM:].index, g.loc[CAUTION_FROM:], width=25, color="#c0392b", label="2026-09 and 2026-10")
+    axes[1].axhline(0, color="black", linewidth=0.6)
+    axes[1].set_ylabel("Percentage points")
+    axes[1].set_title("Monthly change in meal: IMF minus Pink Sheet")
+    axes[1].legend(frameon=False)
+    for ax in axes:
+        ax.grid(alpha=0.3)
+        ax.tick_params(axis="x", labelrotation=30)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "fig3_second_source.png", dpi=150)
+    plt.close(fig)
+    return check, summary
+
+
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     prices = load_prices(RAW)
@@ -118,6 +188,8 @@ def main() -> None:
     periods.round(3).to_csv(OUTPUT / "summary_by_period.csv", index=False)
     sensitivity.round(3).to_csv(OUTPUT / "yield_sensitivity.csv", index=False)
     figures(margin)
+    check, second = second_source(prices)
+    check.round(3).to_csv(OUTPUT / "second_source_check.csv", index=False)
 
     m = margin["margin_usd_per_bushel"]
     headline = {
@@ -144,12 +216,14 @@ def main() -> None:
         "adf_p_value": {k: round(v, 3) for k, v in adf.items()},
         "ar1_full_sample": {k: round(v, 3) for k, v in ar1.items()},
         "ar1_through_2020": {k: round(v, 3) for k, v in ar1_pre2021.items()},
+        "second_source_check": second,
     }
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
     print(json.dumps(headline, indent=2))
     print(periods.round(2).to_string(index=False))
     print(sensitivity.round(2).to_string(index=False))
+    print(check.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":
