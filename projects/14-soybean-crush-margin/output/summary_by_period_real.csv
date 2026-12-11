@@ -1,0 +1,6 @@
+period,months,mean_nominal_margin_usd_per_bushel,mean_real_margin_usd_per_bushel,sd_real_margin_usd_per_bushel,min_real_margin_usd_per_bushel,max_real_margin_usd_per_bushel
+1992-01 to 1999-12,96,0.496,1.099,0.554,0.151,2.399
+2000-01 to 2006-12,84,0.575,1.047,0.271,0.506,1.691
+2007-01 to 2013-12,84,0.619,0.954,0.289,0.126,1.671
+2014-01 to 2020-12,84,0.967,1.323,0.443,0.487,2.546
+2021-01 to 2026-10,70,1.622,1.781,0.892,0.615,5.013

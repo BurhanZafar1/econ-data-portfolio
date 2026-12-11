@@ -2,14 +2,16 @@
 
     python get_data.py
 
-The committed copies in data/raw/ were downloaded on 2026-12-08. Running this
-script replaces them with the latest vintage, so later numbers can differ from
-the README (the IMF revises recent months).
+The committed price files in data/raw/ were downloaded on 2026-12-08 and the
+CPI file on 2026-12-10. Running this script replaces them with the latest
+vintage, so later numbers can differ from the README (the IMF revises recent
+months).
 
 Source pages:
     https://fred.stlouisfed.org/series/PSOYBUSDM  (soybeans)
     https://fred.stlouisfed.org/series/PSMEAUSDM  (soybean meal)
     https://fred.stlouisfed.org/series/PSOILUSDM  (soybean oil)
+    https://fred.stlouisfed.org/series/CPIAUCSL   (consumer price index, the deflator)
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from crush_margin.data import ALL_SERIES  # noqa: E402
+from crush_margin.real import CPI_SERIES  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
@@ -39,7 +42,7 @@ def download(series: str, target: Path) -> None:
 
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    for series in ALL_SERIES:
+    for series in (*ALL_SERIES, CPI_SERIES):
         target = RAW / f"{series}.csv"
         download(series, target)
         rows = len(target.read_text(encoding="utf-8").splitlines()) - 1

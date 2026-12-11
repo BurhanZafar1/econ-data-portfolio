@@ -83,5 +83,55 @@
     "pink_sheet_margin_mean_usd_per_bushel": 0.559,
     "pink_sheet_margin_share_of_months_negative_pct": 25.1,
     "correlation_of_margin_levels_through_2026_08": 0.55
+  },
+  "real_terms": {
+    "deflator": "CPIAUCSL (CPI for All Urban Consumers, all items, seasonally adjusted)",
+    "base_month": "2026-10",
+    "cpi_months_filled_by_interpolation": [
+      "2025-10"
+    ],
+    "price_level_ratio_base_to_first_month": 2.44,
+    "mean_real_margin_1992_to_2020": 1.105,
+    "mean_nominal_margin_1992_to_2020": 0.659,
+    "mean_real_margin_since_2021": 1.781,
+    "mean_real_margin_2021_01_to_2026_08": 1.691,
+    "ratio_of_means_since_2021_to_before_real": 1.61,
+    "ratio_of_means_since_2021_to_before_nominal": 2.46,
+    "ratio_of_means_2021_01_to_2026_08_to_before_real": 1.53,
+    "max_real_margin_1992_to_2020": 2.546,
+    "max_real_margin_1992_to_2020_month": "2018-07",
+    "months_since_2021_above_pre_2021_max_real": 13,
+    "months_since_2021_above_pre_2021_max_nominal": 22,
+    "months_2021_01_to_2026_08_above_pre_2021_max_real": 11,
+    "max_real_margin_through_2026_08": 3.356,
+    "max_real_margin_through_2026_08_month": "2022-10",
+    "trend_usd_per_bushel_per_year_1992_to_2020_nominal": {
+      "slope": 0.0181,
+      "se": 0.0049,
+      "p_value": 0.0002
+    },
+    "trend_usd_per_bushel_per_year_1992_to_2020_real": {
+      "slope": 0.0041,
+      "se": 0.0085,
+      "p_value": 0.6296
+    },
+    "adf_p_value": {
+      "full_sample": 0.138,
+      "through_2020": 0.003
+    },
+    "ar1_full_sample": {
+      "rho": 0.925,
+      "rho_se": 0.025,
+      "long_run_mean": 1.348,
+      "half_life_months": 8.861,
+      "n_obs": 417
+    },
+    "ar1_through_2020": {
+      "rho": 0.884,
+      "rho_se": 0.025,
+      "long_run_mean": 1.124,
+      "half_life_months": 5.634,
+      "n_obs": 347
+    }
   }
 }

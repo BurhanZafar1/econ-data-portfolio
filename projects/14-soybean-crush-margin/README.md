@@ -16,6 +16,12 @@ Three monthly series from FRED, downloaded 2026-12-08 to `data/raw/` (about 40 K
 * `PSMEAUSDM`: global price of soybean meal. https://fred.stlouisfed.org/series/PSMEAUSDM
 * `PSOILUSDM`: global price of soybean oil. https://fred.stlouisfed.org/series/PSOILUSDM
 
+One more FRED series, downloaded 2026-12-10, is the deflator for the section on real terms. The source is the US Bureau of Labor Statistics.
+
+* `CPIAUCSL`: Consumer Price Index for All Urban Consumers, all items, US city average, seasonally adjusted, 1982 to 1984 = 100. https://fred.stlouisfed.org/series/CPIAUCSL
+
+The CPI has no value for 2025-10. The file as downloaded has that month blank, and the federal government shutdown of that autumn is the likely reason. The project fills that one month with the geometric mean of 2025-09 and 2025-11 and records the fill in `output/headline.json`.
+
 A second source is used only to check the first: the World Bank Commodity Price Data (the Pink Sheet), monthly prices workbook dated "Updated on December 02, 2026", retrieved 2026-12-09 from https://www.worldbank.org/en/research/commodity-markets. The columns Soybeans, Soybean meal and Soybean oil (nominal US dollars per metric ton) from 1992-01 to 2026-11 are extracted to `data/raw/pink_sheet_soy_complex.csv` (12 KB). The workbook URL and its SHA-256 are in `data/raw/pink_sheet_source.json`. From January 2025 the Pink Sheet quotes US soybeans FOB US Gulf, US 48 percent protein meal FOB Rotterdam and US crude degummed oil FOB US Gulf; earlier years use other European and Brazilian quotes, listed in the workbook's Description sheet.
 
 ## Method in plain words
@@ -29,6 +35,7 @@ A second source is used only to check the first: the World Bank Commodity Price 
 3. **What moves it.** The monthly change in the margin is an exact sum of a meal part, an oil part and a soybean part. The share of each part is its covariance with the total change divided by the variance of the total change. The three shares sum to one.
 4. **Persistence.** An AR(1) regression of the margin on its own previous month gives the half life of a deviation from the average, and an augmented Dickey-Fuller test checks whether the margin returns to an average at all.
 5. **Second source check.** The two sources quote different markets, so their price levels differ. The monthly percent change is comparable. For each price, the gap is the percent change in the IMF series minus the percent change in the Pink Sheet series. The gaps from 1992-02 to 2026-08 (415 months) show how large a disagreement is ordinary, and the gaps in 2026-09 and 2026-10 are ranked against them.
+6. **Real terms.** Each month's margin is multiplied by the CPI of the last month of the sample and divided by the CPI of its own month, which states it in dollars of the last month. The period table, the AR(1) and the Dickey-Fuller test are repeated on that series, and a least squares line through 1992 to 2020 measures the trend with and without inflation.
 
 ## How to run
 
@@ -37,7 +44,7 @@ cd projects/14-soybean-crush-margin
 python3 -m venv .venv && source .venv/bin/activate   # tested on Python 3.13
 pip install -r requirements.txt
 python run.py      # rewrites output/: every table, chart and number below
-pytest             # 19 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check
+pytest             # 28 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator
 python get_data.py # optional: download the latest FRED vintage
 ```
 
@@ -89,11 +96,33 @@ The two highest margins in the sample, 4.60 and 5.01 dollars, come from a 32.8 p
 
 Every number in this section is in `output/second_source_check.csv` or under `second_source_check` in `output/headline.json`.
 
+## The margin in real terms
+
+The table above is in nominal dollars, and consumer prices rose by a factor of 2.44 between 1992-01 and 2026-10. Here every month's margin is converted to 2026-10 dollars with the CPI: real margin = nominal margin × CPI in 2026-10 ÷ CPI in that month.
+
+| Period | Months | Mean nominal margin (USD per bushel) | Mean real margin (2026-10 USD per bushel) | Standard deviation, real | Lowest, real | Highest, real |
+|---|---|---|---|---|---|---|
+| 1992-01 to 1999-12 | 96 | 0.50 | 1.10 | 0.55 | 0.15 | 2.40 |
+| 2000-01 to 2006-12 | 84 | 0.57 | 1.05 | 0.27 | 0.51 | 1.69 |
+| 2007-01 to 2013-12 | 84 | 0.62 | 0.95 | 0.29 | 0.13 | 1.67 |
+| 2014-01 to 2020-12 | 84 | 0.97 | 1.32 | 0.44 | 0.49 | 2.55 |
+| 2021-01 to 2026-10 | 70 | 1.62 | 1.78 | 0.89 | 0.62 | 5.01 |
+
+![Nominal and real crush margin](output/fig4_real_margin.png)
+
+* **Most of the rise in the nominal margin before 2021 was inflation.** The nominal period means climb from 0.50 to 0.97 dollars between the 1990s and 2014 to 2020. In 2026-10 dollars the same means are 1.10, 1.05, 0.95 and 1.32. A straight line through the monthly margin from 1992 to 2020 rises 1.8 cents a year in nominal dollars (Newey-West standard error 0.5) and 0.4 cents a year in real dollars (standard error 0.8, p = 0.63), so the real margin shows no trend over those 29 years.
+* **The margin since 2021 is still high in real terms, by less.** The mean since 2021 is 2.46 times the 1992 to 2020 mean in nominal dollars and 1.61 times in real dollars (1.78 against 1.11). With the sample ended at 2026-08 the real ratio is 1.53.
+* **Fewer months are records.** In nominal dollars 22 months since 2021 are above the highest margin of 1992 to 2020. In real dollars 13 are, because the earlier peaks of 1994, 1997, 2014 and 2018 were worth 2.3 to 2.5 of today's dollars. Of those 13, 11 are in 2022-08 to 2026-08 and the other two are the partly confirmed months 2026-09 and 2026-10. The highest real margin through 2026-08 is 3.36 dollars in 2022-10.
+* **Return to the average looks faster in real terms.** Through 2020 the AR(1) coefficient of the real margin is 0.884 (standard error 0.025), a half life of about 6 months around 1.12 dollars, and the Dickey-Fuller test rejects a unit root (p = 0.003). On the full sample the coefficient is 0.925 and the test does not reject at the 10 percent level (p = 0.14, against 0.93 for the nominal margin). Deflating removes the part of the recent rise that is the general price level, and what is left is still too persistent for the test to call a return to a fixed average.
+* **What the deflator does and does not do.** The CPI measures what consumers pay. It makes dollars of different years comparable in purchasing power. It is not an index of crushing costs such as energy, labor and plant, so the real margin is not a margin after costs. The CPI is seasonally adjusted and revised, and one month (2025-10) is interpolated; a one month fill moves no number in this section at the precision shown.
+
+Every number in this section is in `output/summary_by_period_real.csv` or under `real_terms` in `output/headline.json`. The monthly real margin and the CPI are the last two columns of `output/monthly_margin.csv`.
+
 ## Limits
 
 * **The last two months are only partly confirmed.** The meal series rises 32.8 percent in 2026-09 and is almost unchanged in 2026-10, which gives margins of 4.60 and 5.01 dollars, the two highest in the sample. Without them the highest is 2.99 (2026-08). The World Bank Pink Sheet shows a 10.1 percent rise in the same month (see the section above), and the IMF revises recent months, so numbers that include these two months are reported next to numbers that do not. A check against a US cash quote (USDA AMS) has not been done.
 * **This is not the exchange board crush.** The three IMF benchmarks are monthly averages and the FRED notes do not state that they refer to the same market and delivery month. The margin is an approximation of the margin a processor could lock in.
-* **Gross, nominal and global.** Processing costs, energy, freight, basis and inflation are left out. A dollar of margin in 1995 is worth more than a dollar in 2025; the margin as a percent of soybean cost is the comparable column.
+* **Gross and global.** Processing costs, energy, freight and basis are left out. The main results are in nominal dollars; the section on real terms repeats the period table in 2026-10 dollars with the CPI, which is a consumer price index and not an index of processing costs.
 * **Fixed yields.** Actual oil and meal yields vary by crop year and plant.
 * **The AR(1) and the Dickey-Fuller test are descriptive.** They do not identify why margins rose after 2021. Demand for soybean oil as a biofuel feedstock is a common explanation and it fits the rise in the oil share, but this project does not test it.
 
@@ -102,5 +131,6 @@ Every number in this section is in `output/second_source_check.csv` or under `se
 * `src/crush_margin/data.py`: loads and checks the monthly panel.
 * `src/crush_margin/margin.py`: margin, variance shares, AR(1) half life, period summary.
 * `src/crush_margin/crosscheck.py`: Pink Sheet parser, gap in monthly changes between two sources, ranking of a month's gap against history.
+* `src/crush_margin/real.py`: CPI loader, one month gap fill, conversion of nominal to base month dollars.
 * `get_pink_sheet.py`: builds the Pink Sheet extract from a downloaded workbook.
 * `output/monthly_margin.csv`: prices and margin by month. `output/summary_by_period.csv`, `output/yield_sensitivity.csv` and `output/headline.json` hold every number quoted above.

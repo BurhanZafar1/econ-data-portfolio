@@ -13,7 +13,9 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import statsmodels.api as sm  # noqa: E402
 from statsmodels.tsa.stattools import adfuller  # noqa: E402
 
 from crush_margin.crosscheck import change_gap, check_months, load_pink_sheet  # noqa: E402
@@ -28,6 +30,7 @@ from crush_margin.margin import (  # noqa: E402
     crush_margin,
     summary_by_period,
 )
+from crush_margin.real import CPI_SERIES, deflate, fill_gaps, load_cpi  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 OUTPUT = ROOT / "output"
@@ -38,6 +41,8 @@ OUTPUT = ROOT / "output"
 CAUTION_FROM = "2026-09"
 STABLE_END = "2026-08"
 PERIODS = ["1992-01", "2000-01", "2007-01", "2014-01", "2021-01"]
+PRE_END = "2020-12"  # last month of the period the README calls stable
+POST_START = "2021-01"
 SENSITIVITY = {
     "board convention (44 lb meal, 11 lb oil)": BOARD,
     "low oil (44 lb meal, 10.5 lb oil)": LOW_OIL,
@@ -155,6 +160,83 @@ def second_source(prices: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return check, summary
 
 
+def adf_p(series: pd.Series) -> float:
+    return float(adfuller(series, regression="c", autolag="AIC", result_object=False)[1])
+
+
+def trend_per_year(series: pd.Series) -> dict[str, float]:
+    """Least squares slope of a monthly series on time in years, with Newey-West errors (12 lags)."""
+    years = np.arange(len(series)) / 12
+    fit = sm.OLS(series.to_numpy(dtype=float), sm.add_constant(years)).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+    return {"slope": float(fit.params[1]), "se": float(fit.bse[1]), "p_value": float(fit.pvalues[1])}
+
+
+def real_terms(margin: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Repeat the period table and the persistence numbers in dollars of the last month."""
+    nominal = margin["margin_usd_per_bushel"]
+    base = f"{margin.index.max():%Y-%m}"
+    cpi, filled_months = fill_gaps(load_cpi(RAW).loc[margin.index.min() : margin.index.max()])
+    real = deflate(nominal, cpi, base)
+    if abs(real.iloc[-1] - nominal.iloc[-1]) > 1e-12:
+        raise SystemExit("sanity checks failed: real and nominal margin differ in the base month")
+    if not (real.loc[: margin.index[-2]] > nominal.loc[: margin.index[-2]]).mean() > 0.95:
+        raise SystemExit("sanity checks failed: earlier dollars should be worth more than base month dollars")
+
+    in_real = margin.copy()
+    in_real["margin_usd_per_bushel"] = real
+    keep = ["period", "months", "mean_margin_usd_per_bushel", "sd_margin_usd_per_bushel",
+            "min_margin_usd_per_bushel", "max_margin_usd_per_bushel"]
+    table = summary_by_period(in_real, PERIODS)[keep].rename(
+        columns={c: c.replace("margin_usd", "real_margin_usd") for c in keep}
+    )
+    table.insert(2, "mean_nominal_margin_usd_per_bushel", summary_by_period(margin, PERIODS)["mean_margin_usd_per_bushel"])
+
+    pre, post = real.loc[:PRE_END], real.loc[POST_START:]
+    pre_nominal, post_nominal = nominal.loc[:PRE_END], nominal.loc[POST_START:]
+    post_stable = real.loc[POST_START:STABLE_END]
+    summary = {
+        "deflator": f"{CPI_SERIES} (CPI for All Urban Consumers, all items, seasonally adjusted)",
+        "base_month": base,
+        "cpi_months_filled_by_interpolation": [f"{m:%Y-%m}" for m in filled_months],
+        "price_level_ratio_base_to_first_month": round(float(cpi.iloc[-1] / cpi.iloc[0]), 3),
+        "mean_real_margin_1992_to_2020": round(float(pre.mean()), 3),
+        "mean_nominal_margin_1992_to_2020": round(float(pre_nominal.mean()), 3),
+        "mean_real_margin_since_2021": round(float(post.mean()), 3),
+        "mean_real_margin_2021_01_to_2026_08": round(float(post_stable.mean()), 3),
+        "ratio_of_means_since_2021_to_before_real": round(float(post.mean() / pre.mean()), 2),
+        "ratio_of_means_since_2021_to_before_nominal": round(float(post_nominal.mean() / pre_nominal.mean()), 2),
+        "ratio_of_means_2021_01_to_2026_08_to_before_real": round(float(post_stable.mean() / pre.mean()), 2),
+        "max_real_margin_1992_to_2020": round(float(pre.max()), 3),
+        "max_real_margin_1992_to_2020_month": f"{pre.idxmax():%Y-%m}",
+        "months_since_2021_above_pre_2021_max_real": int((post > pre.max()).sum()),
+        "months_since_2021_above_pre_2021_max_nominal": int((post_nominal > pre_nominal.max()).sum()),
+        "months_2021_01_to_2026_08_above_pre_2021_max_real": int((post_stable > pre.max()).sum()),
+        "max_real_margin_through_2026_08": round(float(real.loc[:STABLE_END].max()), 3),
+        "max_real_margin_through_2026_08_month": f"{real.loc[:STABLE_END].idxmax():%Y-%m}",
+        "trend_usd_per_bushel_per_year_1992_to_2020_nominal": {k: round(v, 4) for k, v in trend_per_year(pre_nominal).items()},
+        "trend_usd_per_bushel_per_year_1992_to_2020_real": {k: round(v, 4) for k, v in trend_per_year(pre).items()},
+        "adf_p_value": {"full_sample": round(adf_p(real), 3), "through_2020": round(adf_p(pre), 3)},
+        "ar1_full_sample": {k: round(v, 3) for k, v in ar1_half_life(real).items()},
+        "ar1_through_2020": {k: round(v, 3) for k, v in ar1_half_life(pre).items()},
+    }
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    ax.plot(nominal.index, nominal.rolling(12).mean(), color="#7f8c8d", linewidth=1.5, label="Nominal, 12 month average")
+    ax.plot(real.index, real, color="#1f4e79", linewidth=0.8, alpha=0.45, label=f"Real ({base} dollars), monthly")
+    ax.plot(real.index, real.rolling(12).mean(), color="#c0392b", linewidth=1.8, label="Real, 12 month average")
+    ax.axhline(pre.mean(), color="black", linewidth=0.7, linestyle="--", label=f"Real mean 1992 to 2020: {pre.mean():.2f}")
+    ax.set_ylabel("USD per bushel of soybeans")
+    ax.set_title("Gross soybean crush margin in nominal and real dollars")
+    ax.legend(frameon=False)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "fig4_real_margin.png", dpi=150)
+    plt.close(fig)
+
+    monthly = pd.DataFrame({"cpi": cpi, "real_margin_usd_per_bushel": real})
+    return table, monthly, summary
+
+
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     prices = load_prices(RAW)
@@ -184,7 +266,9 @@ def main() -> None:
         ]
     )
 
-    pd.concat([prices, margin], axis=1).round(4).to_csv(OUTPUT / "monthly_margin.csv")
+    real_periods, real_monthly, real = real_terms(margin)
+    pd.concat([prices, margin, real_monthly], axis=1).round(4).to_csv(OUTPUT / "monthly_margin.csv")
+    real_periods.round(3).to_csv(OUTPUT / "summary_by_period_real.csv", index=False)
     periods.round(3).to_csv(OUTPUT / "summary_by_period.csv", index=False)
     sensitivity.round(3).to_csv(OUTPUT / "yield_sensitivity.csv", index=False)
     figures(margin)
@@ -217,6 +301,7 @@ def main() -> None:
         "ar1_full_sample": {k: round(v, 3) for k, v in ar1.items()},
         "ar1_through_2020": {k: round(v, 3) for k, v in ar1_pre2021.items()},
         "second_source_check": second,
+        "real_terms": real,
     }
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
@@ -224,6 +309,7 @@ def main() -> None:
     print(periods.round(2).to_string(index=False))
     print(sensitivity.round(2).to_string(index=False))
     print(check.round(2).to_string(index=False))
+    print(real_periods.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":
