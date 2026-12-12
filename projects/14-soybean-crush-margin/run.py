@@ -18,6 +18,13 @@ import pandas as pd  # noqa: E402
 import statsmodels.api as sm  # noqa: E402
 from statsmodels.tsa.stattools import adfuller  # noqa: E402
 
+from crush_margin.breaks import (  # noqa: E402
+    ANDREWS_CRITICAL_VALUES,
+    DEFAULT_TRIM,
+    bootstrap_break_month,
+    bootstrap_sup_f,
+    sup_f_break,
+)
 from crush_margin.crosscheck import change_gap, check_months, load_pink_sheet  # noqa: E402
 from crush_margin.data import load_prices  # noqa: E402
 from crush_margin.margin import (  # noqa: E402
@@ -43,6 +50,9 @@ STABLE_END = "2026-08"
 PERIODS = ["1992-01", "2000-01", "2007-01", "2014-01", "2021-01"]
 PRE_END = "2020-12"  # last month of the period the README calls stable
 POST_START = "2021-01"
+BREAK_REPS = 1999  # bootstrap draws for the break test
+BREAK_SEED = 20261211
+WIDE_TRIM = 0.10  # second trimming share, to see whether the date sits on the edge of the window
 SENSITIVITY = {
     "board convention (44 lb meal, 11 lb oil)": BOARD,
     "low oil (44 lb meal, 10.5 lb oil)": LOW_OIL,
@@ -237,6 +247,92 @@ def real_terms(margin: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     return table, monthly, summary
 
 
+def ym(month: pd.Timestamp) -> str:
+    return f"{month:%Y-%m}"
+
+
+def level_break(nominal: pd.Series, real: pd.Series) -> tuple[pd.DataFrame, dict]:
+    """Sup F test for one break in the margin level at an unknown month."""
+    samples = {"full sample": None, f"through {STABLE_END}": STABLE_END, f"through {PRE_END}": PRE_END}
+    rows, paths = [], {}
+    for dollars, series in {"nominal": nominal, "real": real}.items():
+        for label, end in samples.items():
+            s = series.loc[:end]
+            test = sup_f_break(s, ar_lags=1)
+            wild = bootstrap_sup_f(s, ar_lags=1, reps=BREAK_REPS, scheme="wild", seed=BREAK_SEED)
+            iid = bootstrap_sup_f(s, ar_lags=1, reps=BREAK_REPS, scheme="iid", seed=BREAK_SEED)
+            where = bootstrap_break_month(s, reps=BREAK_REPS, scheme="wild", seed=BREAK_SEED)
+            wide = sup_f_break(s, ar_lags=1, trim=WIDE_TRIM)
+            wide_p = bootstrap_sup_f(s, ar_lags=1, trim=WIDE_TRIM, reps=BREAK_REPS, scheme="wild", seed=BREAK_SEED)
+            mean_step = sup_f_break(s, ar_lags=0)
+            mean_step_p = bootstrap_sup_f(s, ar_lags=0, reps=BREAK_REPS, scheme="wild", seed=BREAK_SEED)
+            if abs(wild["sup_f"] - test["sup_f"]) > 1e-9 or test["sup_f"] < 0:
+                raise SystemExit("sanity checks failed: break test statistic is inconsistent")
+            paths[(dollars, label)] = test["f_path"]
+            rows.append(
+                {
+                    "dollars": dollars,
+                    "sample": label,
+                    "months_used": test["n_obs"],
+                    "first_candidate": ym(test["first_candidate"]),
+                    "last_candidate": ym(test["last_candidate"]),
+                    "sup_f": test["sup_f"],
+                    "break_month": ym(test["break_month"]),
+                    "break_month_is_last_candidate": bool(test["break_month"] == test["last_candidate"]),
+                    "lag_coefficient": test["persistence"],
+                    "level_before": test["level_before"],
+                    "level_after": test["level_after"],
+                    "p_value_wild_bootstrap": wild["p_value"],
+                    "critical_value_5pct_wild_bootstrap": wild["critical_value_5pct"],
+                    "p_value_iid_bootstrap": iid["p_value"],
+                    "above_andrews_5pct": bool(test["sup_f"] > ANDREWS_CRITICAL_VALUES[0.05]),
+                    "above_andrews_1pct": bool(test["sup_f"] > ANDREWS_CRITICAL_VALUES[0.01]),
+                    "break_month_range_90pct_low": ym(where["range_low"]),
+                    "break_month_range_90pct_high": ym(where["range_high"]),
+                    "share_of_simulated_dates_within_12_months": where["share_within_12_months"],
+                    "trim_10pct_break_month": ym(wide["break_month"]),
+                    "trim_10pct_last_candidate": ym(wide["last_candidate"]),
+                    "trim_10pct_sup_f": wide["sup_f"],
+                    "trim_10pct_p_value_wild_bootstrap": wide_p["p_value"],
+                    "mean_step_break_month": ym(mean_step["break_month"]),
+                    "mean_step_p_value_wild_bootstrap": mean_step_p["p_value"],
+                }
+            )
+    table = pd.DataFrame(rows)
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    styles = {
+        ("nominal", f"through {STABLE_END}"): ("#1f4e79", "-"),
+        ("real", f"through {STABLE_END}"): ("#c0392b", "-"),
+        ("nominal", f"through {PRE_END}"): ("#1f4e79", ":"),
+        ("real", f"through {PRE_END}"): ("#c0392b", ":"),
+    }
+    for key, (color, style) in styles.items():
+        ax.plot(paths[key].index, paths[key], color=color, linestyle=style, linewidth=1.5, label=f"{key[0].capitalize()}, {key[1]}")
+    ax.axhline(ANDREWS_CRITICAL_VALUES[0.05], color="black", linewidth=0.7, linestyle="--",
+               label=f"Large sample 5 percent value for the highest point: {ANDREWS_CRITICAL_VALUES[0.05]}")
+    ax.set_ylabel("F statistic for a step in the level")
+    ax.set_xlabel("First month of the new level")
+    ax.set_title("Where a single break in the crush margin level fits best")
+    ax.legend(frameon=False, fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "fig5_break_test.png", dpi=150)
+    plt.close(fig)
+
+    summary = {
+        "model": "AR(1) with one step in the intercept at an unknown month; sup F over candidate months",
+        "trim_share_each_end": DEFAULT_TRIM,
+        "andrews_2003_critical_values_one_restriction": {f"{int(100 * k)}pct": v for k, v in ANDREWS_CRITICAL_VALUES.items()},
+        "bootstrap_reps": BREAK_REPS,
+        "bootstrap_seed": BREAK_SEED,
+        "results": [
+            {k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()} for row in rows
+        ],
+    }
+    return table, summary
+
+
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     prices = load_prices(RAW)
@@ -267,6 +363,8 @@ def main() -> None:
     )
 
     real_periods, real_monthly, real = real_terms(margin)
+    breaks, break_summary = level_break(margin["margin_usd_per_bushel"], real_monthly["real_margin_usd_per_bushel"])
+    breaks.round(3).to_csv(OUTPUT / "break_test.csv", index=False)
     pd.concat([prices, margin, real_monthly], axis=1).round(4).to_csv(OUTPUT / "monthly_margin.csv")
     real_periods.round(3).to_csv(OUTPUT / "summary_by_period_real.csv", index=False)
     periods.round(3).to_csv(OUTPUT / "summary_by_period.csv", index=False)
@@ -302,6 +400,7 @@ def main() -> None:
         "ar1_through_2020": {k: round(v, 3) for k, v in ar1_pre2021.items()},
         "second_source_check": second,
         "real_terms": real,
+        "level_break": break_summary,
     }
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
@@ -310,6 +409,7 @@ def main() -> None:
     print(sensitivity.round(2).to_string(index=False))
     print(check.round(2).to_string(index=False))
     print(real_periods.round(2).to_string(index=False))
+    print(breaks.round(3).T.to_string())
 
 
 if __name__ == "__main__":

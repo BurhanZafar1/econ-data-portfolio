@@ -36,6 +36,7 @@ A second source is used only to check the first: the World Bank Commodity Price 
 4. **Persistence.** An AR(1) regression of the margin on its own previous month gives the half life of a deviation from the average, and an augmented Dickey-Fuller test checks whether the margin returns to an average at all.
 5. **Second source check.** The two sources quote different markets, so their price levels differ. The monthly percent change is comparable. For each price, the gap is the percent change in the IMF series minus the percent change in the Pink Sheet series. The gaps from 1992-02 to 2026-08 (415 months) show how large a disagreement is ordinary, and the gaps in 2026-09 and 2026-10 are ranked against them.
 6. **Real terms.** Each month's margin is multiplied by the CPI of the last month of the sample and divided by the CPI of its own month, which states it in dollars of the last month. The period table, the AR(1) and the Dickey-Fuller test are repeated on that series, and a least squares line through 1992 to 2020 measures the trend with and without inflation.
+7. **A break at an unknown date.** The margin is modeled as an AR(1) whose intercept may step once to a new value. For every candidate month an F statistic compares the model with the step against the model without it, and the test statistic is the largest F (the sup F test of Andrews, 1993). The first and last 15 percent of months cannot be break dates, because a level needs enough months on each side to be estimated. The largest of about 290 F statistics is not read against the ordinary F table. It is read two ways: against the published large sample values for this test (7.12, 8.68 and 12.16 at the 10, 5 and 1 percent levels; Andrews 2003, Econometrica 71(1), Table 1), and against 1,999 series simulated from an AR(1) with no break fitted to the data. The simulation keeps the size of each month's shock and flips its sign at random (a wild bootstrap), so the larger swings after 2021 are carried into the simulated series.
 
 ## How to run
 
@@ -43,8 +44,8 @@ A second source is used only to check the first: the World Bank Commodity Price 
 cd projects/14-soybean-crush-margin
 python3 -m venv .venv && source .venv/bin/activate   # tested on Python 3.13
 pip install -r requirements.txt
-python run.py      # rewrites output/: every table, chart and number below
-pytest             # 28 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator
+python run.py      # rewrites output/: every table, chart and number below (about one minute, most of it the bootstrap)
+pytest             # 38 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator, break test
 python get_data.py # optional: download the latest FRED vintage
 ```
 
@@ -118,13 +119,38 @@ The table above is in nominal dollars, and consumer prices rose by a factor of 2
 
 Every number in this section is in `output/summary_by_period_real.csv` or under `real_terms` in `output/headline.json`. The monthly real margin and the CPI are the last two columns of `output/monthly_margin.csv`.
 
+## A break in the level at an unknown date
+
+The sections above split the sample at 2021 by eye. This section lets the data choose the month. The "level" columns are the long run levels the fitted model implies before and after the break, in dollars per bushel.
+
+| Dollars | Sample | Largest F | First month of the new level | Level before | Level after | p value, wild bootstrap | p value, plain bootstrap |
+|---|---|---|---|---|---|---|---|
+| Nominal | 1992-01 to 2026-10 | 13.2 | 2021-07 | 0.68 | 2.40 | 0.19 | 0.08 |
+| Nominal | 1992-01 to 2026-08 | 21.7 | 2021-06 | 0.67 | 1.77 | 0.03 | 0.001 |
+| Nominal | 1992-01 to 2020-12 | 16.0 | 2014-07 | 0.56 | 1.06 | 0.03 | 0.01 |
+| Real | 1992-01 to 2026-10 | 11.2 | 2021-07 | 1.11 | 2.34 | 0.13 | 0.04 |
+| Real | 1992-01 to 2026-08 | 10.2 | 2021-06 | 1.11 | 1.92 | 0.13 | 0.04 |
+| Real | 1992-01 to 2020-12 | 4.3 | 2014-07 | 1.03 | 1.45 | 0.53 | 0.42 |
+
+![F statistic by candidate break month](output/fig5_break_test.png)
+
+* **The data put the break in the middle of 2021, where the eye put it.** On both full samples the best single break starts the new level in 2021-07, and with the sample ended at 2026-08 in 2021-06. The fitted level before the break is 0.67 to 0.68 dollars in nominal terms and 1.11 in 2026-10 dollars, close to the 1992 to 2020 means of 0.66 and 1.11.
+* **How strong the evidence is depends on the reference.** Every largest F on a sample that includes the years after 2021 is above the large sample 5 percent value of 8.68, and the nominal ones are above the 1 percent value of 12.16. The wild bootstrap is stricter. It gives p = 0.03 for the nominal margin through 2026-08, and 0.13 for the real margin on either sample, which is not a rejection at the usual levels. The plain bootstrap, which redraws shocks as if their size never changed, gives 0.04 for the real margin. The difference between the two is the rise in volatility: the standard deviation of the margin since 2021 is 2.6 times that of 2014 to 2020 in nominal dollars and 2.0 times in real dollars, and a series with shocks that large late in the sample produces a high F by chance more often.
+* **The two partly confirmed months weaken the test.** Adding 2026-09 and 2026-10 to the nominal sample lowers the largest F from 21.7 to 13.2 and raises the wild bootstrap p value from 0.03 to 0.19. Two months near 5 dollars are far from any single new level, so a one step model fits worse with them. The fitted new level of 2.40 dollars on that sample leans on those two months and on a lag coefficient of 0.91; the 1.77 through 2026-08 is the safer number.
+* **The date is not pinned down.** 2021-06 is the last month the test may choose on the sample through 2026-08, so the estimate sits on the edge of the window. With 10 percent trimmed from each end, so that months up to 2023-03 may be chosen, the date is 2021-07 for the nominal margin and 2021-10 for the real margin. On the nominal sample through 2026-10 it moves to 2022-07, and the wild bootstrap p values with the wider window are between 0.14 and 0.44. When the series is simulated from the fitted model with its break, 90 percent of the estimated dates fall in 2020-07 to 2021-06 for the nominal margin through 2026-08 and in 2010-02 to 2021-06 for the real margin. The figure shows why: for the real margin, a break in 2014 or 2017 fits almost as well as one in 2021.
+* **Before 2021, the nominal margin has a break and the real margin does not.** Through 2020 the nominal margin steps up in 2014-07 (largest F 16.0, wild bootstrap p = 0.03, level 0.56 to 1.06 dollars). The real margin shows no break on the same sample (largest F 4.3, p = 0.53). This agrees with the trend result above: in dollars of constant purchasing power the margin of 1992 to 2020 is one regime.
+* **A step in the mean with no lag gives a different date on one sample.** Without the AR(1) term the best break is 2021-08 on the full samples and 2017-12 on the samples through 2026-08, with wild bootstrap p values of 0.07 (nominal) and 0.18 (real) through 2026-08. The F statistics of that model are in the hundreds because the margin is persistent, so they are compared only with the simulated series and never with the published table.
+* **What the test does and does not say.** It asks whether one permanent step fits better than no step. It does not separate a permanent new level from a long excursion that ends later, it allows only one break, and it holds the lag coefficient fixed across the break. A margin that is close to a random walk makes any such test unreliable, and the full sample nominal margin has an AR(1) coefficient of 0.98. In real terms, with the rise in volatility allowed for, the data through 2026 are compatible with one regime, so the higher level since 2021 is a description of the sample and not yet an established new normal.
+
+Every number in this section is in `output/break_test.csv` or under `level_break` in `output/headline.json`. The bootstrap uses a fixed seed, so the p values reproduce exactly.
+
 ## Limits
 
 * **The last two months are only partly confirmed.** The meal series rises 32.8 percent in 2026-09 and is almost unchanged in 2026-10, which gives margins of 4.60 and 5.01 dollars, the two highest in the sample. Without them the highest is 2.99 (2026-08). The World Bank Pink Sheet shows a 10.1 percent rise in the same month (see the section above), and the IMF revises recent months, so numbers that include these two months are reported next to numbers that do not. A check against a US cash quote (USDA AMS) has not been done.
 * **This is not the exchange board crush.** The three IMF benchmarks are monthly averages and the FRED notes do not state that they refer to the same market and delivery month. The margin is an approximation of the margin a processor could lock in.
 * **Gross and global.** Processing costs, energy, freight and basis are left out. The main results are in nominal dollars; the section on real terms repeats the period table in 2026-10 dollars with the CPI, which is a consumer price index and not an index of processing costs.
 * **Fixed yields.** Actual oil and meal yields vary by crop year and plant.
-* **The AR(1) and the Dickey-Fuller test are descriptive.** They do not identify why margins rose after 2021. Demand for soybean oil as a biofuel feedstock is a common explanation and it fits the rise in the oil share, but this project does not test it.
+* **The AR(1), the Dickey-Fuller test and the break test are descriptive.** They do not identify why margins rose after 2021. Demand for soybean oil as a biofuel feedstock is a common explanation and it fits the rise in the oil share, but this project does not test it.
 
 ## Files
 
@@ -132,5 +158,6 @@ Every number in this section is in `output/summary_by_period_real.csv` or under 
 * `src/crush_margin/margin.py`: margin, variance shares, AR(1) half life, period summary.
 * `src/crush_margin/crosscheck.py`: Pink Sheet parser, gap in monthly changes between two sources, ranking of a month's gap against history.
 * `src/crush_margin/real.py`: CPI loader, one month gap fill, conversion of nominal to base month dollars.
+* `src/crush_margin/breaks.py`: sup F test for one break in the level at an unknown date, bootstrap p value, bootstrap range for the break month, simulated large sample critical values.
 * `get_pink_sheet.py`: builds the Pink Sheet extract from a downloaded workbook.
 * `output/monthly_margin.csv`: prices and margin by month. `output/summary_by_period.csv`, `output/yield_sensitivity.csv` and `output/headline.json` hold every number quoted above.

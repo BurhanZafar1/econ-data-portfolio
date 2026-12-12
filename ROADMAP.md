@@ -9,7 +9,7 @@ Started 2026-12-08.
 - [x] 1. Project 14: monthly soybean crush margin from IMF benchmark prices on FRED, with yield sensitivity, variance shares and persistence (2026-12-08).
 - [x] 2. Project 14: check the 2026-09 and 2026-10 soybean meal values against a second public source (USDA AMS or World Bank Pink Sheet) and record the result in the README (2026-12-09, World Bank Pink Sheet: direction confirmed, size not).
 - [x] 3. Project 14: express the margin in real terms with CPI (`CPIAUCSL`) and repeat the period table (2026-12-10: no real trend from 1992 to 2020; the mean since 2021 is 1.61 times the earlier mean in real dollars against 2.46 times in nominal dollars).
-- [ ] 4. Project 14: test for a break in the margin level with an unknown date (sup F test) and report the estimated date with its limits.
+- [x] 4. Project 14: test for a break in the margin level with an unknown date (sup F test) and report the estimated date with its limits (2026-12-11: best single break in 2021-06 or 2021-07; wild bootstrap p = 0.03 for the nominal margin through 2026-08 and 0.13 for the real margin, so not established in real terms; the date sits on the edge of the test window).
 - [ ] 5. Project 14: relate the oil share of product value to US biomass based diesel production (EIA public data) and state plainly what the correlation can and cannot show.
 - [ ] 6. Project 14: add corn, wheat and soybean price volatility by decade from the same IMF release, one table and one chart.
 - [ ] 7. New project: farm to retail price spread for one food (USDA ERS price spreads data), with a pass through regression in the style of project 07.

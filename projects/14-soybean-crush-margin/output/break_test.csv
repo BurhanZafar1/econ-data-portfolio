@@ -1,0 +1,7 @@
+dollars,sample,months_used,first_candidate,last_candidate,sup_f,break_month,break_month_is_last_candidate,lag_coefficient,level_before,level_after,p_value_wild_bootstrap,critical_value_5pct_wild_bootstrap,p_value_iid_bootstrap,above_andrews_5pct,above_andrews_1pct,break_month_range_90pct_low,break_month_range_90pct_high,share_of_simulated_dates_within_12_months,trim_10pct_break_month,trim_10pct_last_candidate,trim_10pct_sup_f,trim_10pct_p_value_wild_bootstrap,mean_step_break_month,mean_step_p_value_wild_bootstrap
+nominal,full sample,417,1997-05,2021-08,13.178,2021-07,False,0.914,0.677,2.4,0.19,19.834,0.085,True,True,2018-04,2021-08,0.901,2022-07,2023-05,13.262,0.442,2021-08,0.343
+nominal,through 2026-08,415,1997-05,2021-06,21.72,2021-06,True,0.841,0.669,1.773,0.028,18.898,0.001,True,True,2020-07,2021-06,0.955,2021-07,2023-03,22.325,0.135,2017-12,0.072
+nominal,through 2020-12,347,1996-07,2016-08,15.951,2014-07,False,0.838,0.562,1.055,0.03,13.968,0.008,True,True,2012-09,2016-05,0.752,2014-07,2018-02,15.951,0.035,2014-08,0.036
+real,full sample,417,1997-05,2021-08,11.185,2021-07,False,0.885,1.111,2.339,0.132,15.498,0.042,True,False,2012-06,2021-08,0.782,2021-10,2023-05,11.258,0.282,2021-08,0.31
+real,through 2026-08,415,1997-05,2021-06,10.176,2021-06,True,0.844,1.11,1.921,0.126,14.066,0.04,True,False,2010-02,2021-06,0.756,2021-10,2023-03,10.531,0.25,2017-12,0.18
+real,through 2020-12,347,1996-07,2016-08,4.264,2014-07,False,0.867,1.027,1.449,0.53,11.686,0.421,False,False,1998-01,2016-06,0.52,2014-07,2018-02,4.264,0.565,2014-08,0.516
