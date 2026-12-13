@@ -1,0 +1,4 @@
+sample,months,level_correlation,share_correlation_with_calendar,production_correlation_with_calendar,detrended_correlation,change_months,change_correlation
+2011-01 to 2026-08,188,0.52,0.461,0.921,0.276,176,-0.064
+2011-01 to 2020-12,120,-0.537,-0.587,0.902,-0.022,108,0.16
+2021-01 onward,68,0.141,0.454,0.795,-0.407,68,-0.419

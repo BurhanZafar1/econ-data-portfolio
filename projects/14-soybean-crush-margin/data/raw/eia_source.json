@@ -1,0 +1,27 @@
+{
+  "source": "US Energy Information Administration, Monthly Energy Review, Tables 10.4a and 10.4b",
+  "source_page": "https://www.eia.gov/totalenergy/data/monthly/",
+  "retrieved": "2026-12-12",
+  "series": {
+    "BDPRMUS": {
+      "table": "T10.04A",
+      "url": "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T10.04A",
+      "name": "biodiesel",
+      "description": "Biodiesel Production",
+      "unit": "Million Gallons",
+      "first_month": "2001-01",
+      "last_month": "2026-08",
+      "table_sha256": "7d915e24b5260420f866b96d8063ee8127b870f2ac3bcf6f5e26c6176c5685d0"
+    },
+    "B1PRMUS": {
+      "table": "T10.04B",
+      "url": "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T10.04B",
+      "name": "renewable_diesel",
+      "description": "Renewable Diesel Fuel Production",
+      "unit": "Million Gallons",
+      "first_month": "2011-01",
+      "last_month": "2026-08",
+      "table_sha256": "68eee73c8088f88bfdb7630ffd201c454bf274eb3bbb48ecfa11b531bf735e4d"
+    }
+  }
+}

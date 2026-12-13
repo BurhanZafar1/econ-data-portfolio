@@ -24,6 +24,8 @@ The CPI has no value for 2025-10. The file as downloaded has that month blank, a
 
 A second source is used only to check the first: the World Bank Commodity Price Data (the Pink Sheet), monthly prices workbook dated "Updated on December 02, 2026", retrieved 2026-12-09 from https://www.worldbank.org/en/research/commodity-markets. The columns Soybeans, Soybean meal and Soybean oil (nominal US dollars per metric ton) from 1992-01 to 2026-11 are extracted to `data/raw/pink_sheet_soy_complex.csv` (12 KB). The workbook URL and its SHA-256 are in `data/raw/pink_sheet_source.json`. From January 2025 the Pink Sheet quotes US soybeans FOB US Gulf, US 48 percent protein meal FOB Rotterdam and US crude degummed oil FOB US Gulf; earlier years use other European and Brazilian quotes, listed in the workbook's Description sheet.
 
+The last source is used only in the section on biofuel: the US Energy Information Administration (EIA) Monthly Energy Review, Table 10.4a (biodiesel) and Table 10.4b (renewable diesel fuel), downloaded 2026-12-12. The two production series in million gallons a month (`BDPRMUS` from 2001-01 and `B1PRMUS` from 2011-01, both to 2026-08) are kept as published in `data/raw/eia_biomass_diesel.csv` (34 KB); `get_eia.py` refreshes them, and the table URLs and checksums are in `data/raw/eia_source.json`. https://www.eia.gov/totalenergy/data/monthly/
+
 ## Method in plain words
 
 1. **Margin.** One 60 pound bushel of soybeans is taken to give 44 pounds of meal and 11 pounds of oil, the convention behind the exchange "board crush". Per metric ton of soybeans that is 44/60 ton of meal and 11/60 ton of oil.
@@ -37,6 +39,7 @@ A second source is used only to check the first: the World Bank Commodity Price 
 5. **Second source check.** The two sources quote different markets, so their price levels differ. The monthly percent change is comparable. For each price, the gap is the percent change in the IMF series minus the percent change in the Pink Sheet series. The gaps from 1992-02 to 2026-08 (415 months) show how large a disagreement is ordinary, and the gaps in 2026-09 and 2026-10 are ranked against them.
 6. **Real terms.** Each month's margin is multiplied by the CPI of the last month of the sample and divided by the CPI of its own month, which states it in dollars of the last month. The period table, the AR(1) and the Dickey-Fuller test are repeated on that series, and a least squares line through 1992 to 2020 measures the trend with and without inflation.
 7. **A break at an unknown date.** The margin is modeled as an AR(1) whose intercept may step once to a new value. For every candidate month an F statistic compares the model with the step against the model without it, and the test statistic is the largest F (the sup F test of Andrews, 1993). The first and last 15 percent of months cannot be break dates, because a level needs enough months on each side to be estimated. The largest of about 290 F statistics is not read against the ordinary F table. It is read two ways: against the published large sample values for this test (7.12, 8.68 and 12.16 at the 10, 5 and 1 percent levels; Andrews 2003, Econometrica 71(1), Table 1), and against 1,999 series simulated from an AR(1) with no break fitted to the data. The simulation keeps the size of each month's shock and flips its sign at random (a wild bootstrap), so the larger swings after 2021 are carried into the simulated series.
+8. **Oil share and biofuel production.** US biomass based diesel production is taken as biodiesel plus renewable diesel, per day, for the 188 months in which the EIA reports both (2011-01 to 2026-08). It is compared with the oil share of product value three ways: in levels, after removing a straight line from each series, and in changes over 12 months (points of share against the log percent change in production). The three are reported side by side because two series that both rise over time are correlated in levels whether or not one has anything to do with the other.
 
 ## How to run
 
@@ -45,8 +48,9 @@ cd projects/14-soybean-crush-margin
 python3 -m venv .venv && source .venv/bin/activate   # tested on Python 3.13
 pip install -r requirements.txt
 python run.py      # rewrites output/: every table, chart and number below (about one minute, most of it the bootstrap)
-pytest             # 38 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator, break test
+pytest             # 50 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator, break test, EIA parser and correlation checks
 python get_data.py # optional: download the latest FRED vintage
+python get_eia.py  # optional: download the latest EIA Monthly Energy Review tables
 ```
 
 To refresh the Pink Sheet extract, download the monthly prices workbook from the World Bank page above and run `python get_pink_sheet.py path/to/CMO-Historical-Data-Monthly.xlsx`. The download is a manual step because the World Bank file server refused Python's default client on 2026-12-09.
@@ -144,13 +148,48 @@ The sections above split the sample at 2021 by eye. This section lets the data c
 
 Every number in this section is in `output/break_test.csv` or under `level_break` in `output/headline.json`. The bootstrap uses a fixed seed, so the p values reproduce exactly.
 
+## Oil share and US biomass based diesel production
+
+The oil share of product value rose from 32.5 percent in 2014 to 2020 to 44 percent since 2021, and demand for soybean oil as a feedstock for biodiesel and renewable diesel is the usual explanation. This section sets the oil share against US production of those two fuels. The sample ends in 2026-08, so the two partly confirmed months are not in it.
+
+| Sample | Months | Correlation in levels | Oil share with the calendar | Production with the calendar | Correlation after removing a straight line from each | Correlation of 12 month changes |
+|---|---|---|---|---|---|---|
+| 2011-01 to 2026-08 | 188 | 0.52 | 0.46 | 0.92 | 0.28 | -0.06 |
+| 2011-01 to 2020-12 | 120 | -0.54 | -0.59 | 0.90 | -0.02 | 0.16 |
+| 2021-01 to 2026-08 | 68 | 0.14 | 0.45 | 0.80 | -0.41 | -0.42 |
+
+![Oil share and biomass based diesel production](output/fig6_biofuel.png)
+
+| Year | Mean oil share (percent) | Production (million gallons per day) | Renewable diesel share of production (percent) |
+|---|---|---|---|
+| 2011 | 44.6 | 2.82 | 6 |
+| 2014 | 30.3 | 3.94 | 11 |
+| 2017 | 34.5 | 5.08 | 14 |
+| 2020 | 32.9 | 6.42 | 23 |
+| 2021 | 43.1 | 7.04 | 34 |
+| 2022 | 44.5 | 8.55 | 48 |
+| 2023 | 39.7 | 11.77 | 61 |
+| 2024 | 39.9 | 13.29 | 66 |
+| 2025 | 46.5 | 11.22 | 72 |
+| 2026, January to August | 53.5 | 12.99 | 69 |
+
+* **In levels the two move together over the whole sample, and that is most of what there is.** Production was 4.0 times as high in 2025 as in 2011, and the oil share is higher at the end of the sample than at the start. The correlation in levels is 0.52. Production alone has a correlation of 0.92 with the calendar, so any series that ends higher than it starts will correlate with it. With a straight line removed from each series the correlation falls to 0.28.
+* **Inside each half of the sample the sign is the other way or close to zero.** From 2011 to 2020 production more than doubled, from 2.82 to 6.42 million gallons a day, while the oil share fell from 44.6 to 32.9 percent; the correlation in levels is -0.54. Since 2021 it is 0.14. The positive number for the whole sample comes from the difference between the two halves: both series are higher after 2021 than before.
+* **Changes over 12 months are not related.** The correlation between the change in the oil share and the percent change in production is -0.06 over 176 months. A regression gives -0.018 points of share per one percent of production (Newey-West standard error 0.048, p = 0.71). Since 2021 the correlation is -0.42: the oil share fell 4.8 points in 2023 while production rose 38 percent, and it rose 6.6 points in 2025 while production fell 16 percent.
+* **Production growth comes before a lower oil share, not a higher one.** The change in the oil share has a correlation of -0.36 with the change in production six months earlier and 0.01 with the change in production six months later. Year by year, the two moved in the same direction in 9 of 14 years, and production rose in 12 of those 14, so that count says little.
+* **What the correlation can show.** The step up in the oil share and the fastest growth in production fall in the same broad period. Production grew 9.7 percent in 2021 and 21 percent in 2022, the two years in which the oil share moved from 33 to 44 percent, and renewable diesel went from 23 percent of production in 2020 to 72 percent in 2025. A story in which biofuel demand lifted the value of oil relative to meal is consistent with that.
+* **What it cannot show.** It cannot show that production caused the rise, and the timing within the period does not help the simple version of the story. Four reasons limit what these two series can say. Production counts fuel made from every feedstock, and soybean oil is one of several. The oil share is a ratio of two benchmark prices, so it also moves when meal is cheap or dear. Prices can move on expected demand, for example when a blending mandate or a tax credit is announced, well before the fuel is made. And the direction can run the other way: when soybean oil is expensive, making fuel from it pays less, which would by itself produce the negative correlation in changes seen since 2021. This project does not separate these.
+* **The effective sample is small.** 68 months of overlapping 12 month changes are about five and a half independent years, so the -0.42 since 2021 is a description of those years and not an estimate to rely on.
+
+Every number in this section is in `output/biofuel_link.csv`, `output/biofuel_by_year.csv` (all years) or under `biofuel_link` in `output/headline.json`.
+
 ## Limits
 
 * **The last two months are only partly confirmed.** The meal series rises 32.8 percent in 2026-09 and is almost unchanged in 2026-10, which gives margins of 4.60 and 5.01 dollars, the two highest in the sample. Without them the highest is 2.99 (2026-08). The World Bank Pink Sheet shows a 10.1 percent rise in the same month (see the section above), and the IMF revises recent months, so numbers that include these two months are reported next to numbers that do not. A check against a US cash quote (USDA AMS) has not been done.
 * **This is not the exchange board crush.** The three IMF benchmarks are monthly averages and the FRED notes do not state that they refer to the same market and delivery month. The margin is an approximation of the margin a processor could lock in.
 * **Gross and global.** Processing costs, energy, freight and basis are left out. The main results are in nominal dollars; the section on real terms repeats the period table in 2026-10 dollars with the CPI, which is a consumer price index and not an index of processing costs.
 * **Fixed yields.** Actual oil and meal yields vary by crop year and plant.
-* **The AR(1), the Dickey-Fuller test and the break test are descriptive.** They do not identify why margins rose after 2021. Demand for soybean oil as a biofuel feedstock is a common explanation and it fits the rise in the oil share, but this project does not test it.
+* **The AR(1), the Dickey-Fuller test and the break test are descriptive.** They do not identify why margins rose after 2021. Demand for soybean oil as a biofuel feedstock is a common explanation. The section on biomass based diesel shows that the oil share and US production are both higher after 2021, and that their changes within the sample are unrelated or move in opposite directions, so the explanation is neither confirmed nor ruled out here. A sharper check would use the quantity of soybean oil used as biofuel feedstock, which the EIA also publishes, and has not been done.
 
 ## Files
 
@@ -159,5 +198,7 @@ Every number in this section is in `output/break_test.csv` or under `level_break
 * `src/crush_margin/crosscheck.py`: Pink Sheet parser, gap in monthly changes between two sources, ranking of a month's gap against history.
 * `src/crush_margin/real.py`: CPI loader, one month gap fill, conversion of nominal to base month dollars.
 * `src/crush_margin/breaks.py`: sup F test for one break in the level at an unknown date, bootstrap p value, bootstrap range for the break month, simulated large sample critical values.
+* `src/crush_margin/biofuel.py`: Monthly Energy Review parser, production per day, correlation in levels, detrended and in 12 month changes, change regression, lead and lag correlations.
+* `get_eia.py`: downloads the two EIA tables and writes the production extract.
 * `get_pink_sheet.py`: builds the Pink Sheet extract from a downloaded workbook.
 * `output/monthly_margin.csv`: prices and margin by month. `output/summary_by_period.csv`, `output/yield_sensitivity.csv` and `output/headline.json` hold every number quoted above.

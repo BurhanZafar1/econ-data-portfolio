@@ -10,12 +10,13 @@ Started 2026-12-08.
 - [x] 2. Project 14: check the 2026-09 and 2026-10 soybean meal values against a second public source (USDA AMS or World Bank Pink Sheet) and record the result in the README (2026-12-09, World Bank Pink Sheet: direction confirmed, size not).
 - [x] 3. Project 14: express the margin in real terms with CPI (`CPIAUCSL`) and repeat the period table (2026-12-10: no real trend from 1992 to 2020; the mean since 2021 is 1.61 times the earlier mean in real dollars against 2.46 times in nominal dollars).
 - [x] 4. Project 14: test for a break in the margin level with an unknown date (sup F test) and report the estimated date with its limits (2026-12-11: best single break in 2021-06 or 2021-07; wild bootstrap p = 0.03 for the nominal margin through 2026-08 and 0.13 for the real margin, so not established in real terms; the date sits on the edge of the test window).
-- [ ] 5. Project 14: relate the oil share of product value to US biomass based diesel production (EIA public data) and state plainly what the correlation can and cannot show.
+- [x] 5. Project 14: relate the oil share of product value to US biomass based diesel production (EIA public data) and state plainly what the correlation can and cannot show (2026-12-12: correlation 0.52 in levels over 2011-01 to 2026-08, 0.28 with a straight line removed from each series and -0.06 in 12 month changes; both are higher after 2021 but their changes are unrelated, so the biofuel explanation is neither confirmed nor ruled out).
 - [ ] 6. Project 14: add corn, wheat and soybean price volatility by decade from the same IMF release, one table and one chart.
 - [ ] 7. New project: farm to retail price spread for one food (USDA ERS price spreads data), with a pass through regression in the style of project 07.
 - [ ] 8. New project: comparable company table for public US food processors from SEC company facts (revenue, operating margin, return on invested capital, EV to EBITDA inputs). Needs SEC EDGAR access, see the note below.
 - [ ] 9. New project: discounted cash flow valuation of one public oilseed processor from SEC filings, with the crush margin from project 14 as the margin driver and a sensitivity table. Needs SEC EDGAR access.
 - [ ] 10. Link project 14 margins to reported segment operating profit of a public processor, quarter by quarter. Needs SEC EDGAR access.
+- [ ] 29. Project 14: repeat the biofuel comparison with the quantity of soybean oil used as biofuel feedstock (EIA Monthly Biofuels Capacity and Feedstocks Update) in place of total production.
 
 ## Finance and valuation
 
@@ -49,4 +50,5 @@ Started 2026-12-08.
 * SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
 * FRED, the World Bank API and USDA sites were reachable on 2026-12-08.
 * The World Bank Pink Sheet workbook downloaded with curl on 2026-12-09 but its file server returned HTTP 403 to Python's urllib, so `get_pink_sheet.py` in project 14 reads a workbook downloaded by hand.
+* EIA Monthly Energy Review CSV tables (`www.eia.gov/totalenergy/data/browser/csv.php`) were reachable with Python's urllib on 2026-12-12 and need no API key.
 * FRED `CPIAUCSL` has no value for 2025-10 (downloaded 2026-12-10). Any project that deflates monthly data across that month has to fill it and say so; project 14 has a tested helper in `src/crush_margin/real.py`.

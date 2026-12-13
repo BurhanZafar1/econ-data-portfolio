@@ -18,6 +18,14 @@ import pandas as pd  # noqa: E402
 import statsmodels.api as sm  # noqa: E402
 from statsmodels.tsa.stattools import adfuller  # noqa: E402
 
+from crush_margin.biofuel import (  # noqa: E402
+    change_regression,
+    changes,
+    compare,
+    lead_lag,
+    load_biomass_diesel,
+    per_day,
+)
 from crush_margin.breaks import (  # noqa: E402
     ANDREWS_CRITICAL_VALUES,
     DEFAULT_TRIM,
@@ -52,6 +60,8 @@ PRE_END = "2020-12"  # last month of the period the README calls stable
 POST_START = "2021-01"
 BREAK_REPS = 1999  # bootstrap draws for the break test
 BREAK_SEED = 20261211
+BIOFUEL_PERIODS = {"2011-01 to 2020-12": ("2011-01", "2020-12"), "2021-01 onward": ("2021-01", None)}
+BIOFUEL_SHIFTS = [-12, -6, -3, 0, 3, 6, 12]
 WIDE_TRIM = 0.10  # second trimming share, to see whether the date sits on the edge of the window
 SENSITIVITY = {
     "board convention (44 lb meal, 11 lb oil)": BOARD,
@@ -333,6 +343,94 @@ def level_break(nominal: pd.Series, real: pd.Series) -> tuple[pd.DataFrame, dict
     return table, summary
 
 
+def biofuel_link(margin: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Set the oil share of product value against US biomass based diesel production (EIA)."""
+    fuel = load_biomass_diesel(RAW)
+    months = fuel.index.intersection(margin.index)
+    if len(months) < 120 or not months.equals(pd.date_range(months.min(), months.max(), freq="MS")):
+        raise SystemExit("sanity checks failed: the EIA and price samples do not overlap in one unbroken run")
+    fuel = fuel.loc[months]
+    share = margin.loc[months, "oil_share_of_product_value_pct"]
+    production = per_day(fuel["biomass_diesel"]).rename("production_million_gallons_per_day")
+    d = changes(share, production)
+
+    rows = []
+    whole = compare(share, production)
+    rows.append({"sample": f"{ym(months.min())} to {ym(months.max())}", **whole})
+    for label, (start, end) in BIOFUEL_PERIODS.items():
+        s, q, dd = share.loc[start:end], production.loc[start:end], d.loc[start:end]
+        part = compare(s, q)
+        # Changes over 12 months are sliced from the full sample, so the first year of a period is kept.
+        part["change_months"] = int(len(dd))
+        part["change_correlation"] = float(dd["share_change_pp"].corr(dd["production_change_pct"]))
+        rows.append({"sample": label, **part})
+    table = pd.DataFrame(rows)
+
+    by_year = pd.DataFrame(
+        {
+            "months": share.groupby(share.index.year).size(),
+            "mean_oil_share_of_product_value_pct": share.groupby(share.index.year).mean(),
+            "production_million_gallons_per_day": fuel["biomass_diesel"].groupby(fuel.index.year).sum()
+            / pd.Series(fuel.index.days_in_month, index=fuel.index).groupby(fuel.index.year).sum(),
+            "renewable_diesel_share_of_production_pct": 100
+            * fuel["renewable_diesel"].groupby(fuel.index.year).sum()
+            / fuel["biomass_diesel"].groupby(fuel.index.year).sum(),
+        }
+    )
+    by_year.index.name = "year"
+    full_years = by_year[by_year["months"] == 12]
+    yearly = full_years.diff().dropna()
+    same_direction = int(
+        (np.sign(yearly["mean_oil_share_of_product_value_pct"]) == np.sign(yearly["production_million_gallons_per_day"])).sum()
+    )
+
+    regression = change_regression(share, production)
+    shifts = lead_lag(share, production, BIOFUEL_SHIFTS)
+    summary = {
+        "source": "US EIA Monthly Energy Review, Tables 10.4a and 10.4b (biodiesel plus renewable diesel fuel production)",
+        "first_month": ym(months.min()),
+        "last_month": ym(months.max()),
+        "results": [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()} for row in rows],
+        "regression_of_12_month_share_change_on_12_month_pct_change_in_production": {
+            k: (round(v, 4) if isinstance(v, float) else v) for k, v in regression.items()
+        },
+        "correlation_of_share_change_with_production_change_k_months_earlier": {
+            str(k): round(v, 3) for k, v in shifts.items()
+        },
+        "full_years": int(len(full_years)),
+        "year_to_year_changes": int(len(yearly)),
+        "year_to_year_changes_in_the_same_direction": same_direction,
+        "production_ratio_last_full_year_to_first_year": round(
+            float(full_years["production_million_gallons_per_day"].iloc[-1] / full_years["production_million_gallons_per_day"].iloc[0]), 2
+        ),
+    }
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
+    left = axes[0]
+    left.plot(production.index, production.rolling(12).mean(), color="#1f4e79", linewidth=1.8)
+    left.set_ylabel("Production, million gallons per day (12 month average)", color="#1f4e79")
+    right = left.twinx()
+    right.plot(share.index, share.rolling(12).mean(), color="#b7791f", linewidth=1.8)
+    right.set_ylabel("Oil share of product value, percent (12 month average)", color="#b7791f")
+    left.set_title("Levels: both end higher than they start")
+    left.grid(alpha=0.3)
+    early, late = d.loc[:PRE_END], d.loc[POST_START:]
+    axes[1].scatter(early["production_change_pct"], early["share_change_pp"], s=14, color="#7f8c8d", label="2012 to 2020")
+    axes[1].scatter(late["production_change_pct"], late["share_change_pp"], s=14, color="#c0392b", label="2021 onward")
+    axes[1].axhline(0, color="black", linewidth=0.6)
+    axes[1].axvline(0, color="black", linewidth=0.6)
+    axes[1].set_xlabel("Change in production over 12 months (log percent)")
+    axes[1].set_ylabel("Change in oil share over 12 months (points)")
+    axes[1].set_title(f"Changes: correlation {whole['change_correlation']:.2f}")
+    axes[1].legend(frameon=False)
+    axes[1].grid(alpha=0.3)
+    fig.suptitle("Soybean oil share of crush value and US biodiesel plus renewable diesel production", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "fig6_biofuel.png", dpi=150)
+    plt.close(fig)
+    return table, by_year, summary
+
+
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     prices = load_prices(RAW)
@@ -370,6 +468,9 @@ def main() -> None:
     periods.round(3).to_csv(OUTPUT / "summary_by_period.csv", index=False)
     sensitivity.round(3).to_csv(OUTPUT / "yield_sensitivity.csv", index=False)
     figures(margin)
+    biofuel, biofuel_years, biofuel_summary = biofuel_link(margin)
+    biofuel.round(3).to_csv(OUTPUT / "biofuel_link.csv", index=False)
+    biofuel_years.round(3).to_csv(OUTPUT / "biofuel_by_year.csv")
     check, second = second_source(prices)
     check.round(3).to_csv(OUTPUT / "second_source_check.csv", index=False)
 
@@ -401,6 +502,7 @@ def main() -> None:
         "second_source_check": second,
         "real_terms": real,
         "level_break": break_summary,
+        "biofuel_link": biofuel_summary,
     }
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
@@ -410,6 +512,8 @@ def main() -> None:
     print(check.round(2).to_string(index=False))
     print(real_periods.round(2).to_string(index=False))
     print(breaks.round(3).T.to_string())
+    print(biofuel.round(3).T.to_string())
+    print(biofuel_years.round(2).to_string())
 
 
 if __name__ == "__main__":

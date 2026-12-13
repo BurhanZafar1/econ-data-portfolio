@@ -308,5 +308,62 @@
         "mean_step_p_value_wild_bootstrap": 0.515
       }
     ]
+  },
+  "biofuel_link": {
+    "source": "US EIA Monthly Energy Review, Tables 10.4a and 10.4b (biodiesel plus renewable diesel fuel production)",
+    "first_month": "2011-01",
+    "last_month": "2026-08",
+    "results": [
+      {
+        "sample": "2011-01 to 2026-08",
+        "months": 188,
+        "level_correlation": 0.52,
+        "share_correlation_with_calendar": 0.461,
+        "production_correlation_with_calendar": 0.921,
+        "detrended_correlation": 0.276,
+        "change_months": 176,
+        "change_correlation": -0.064
+      },
+      {
+        "sample": "2011-01 to 2020-12",
+        "months": 120,
+        "level_correlation": -0.537,
+        "share_correlation_with_calendar": -0.587,
+        "production_correlation_with_calendar": 0.902,
+        "detrended_correlation": -0.022,
+        "change_months": 108,
+        "change_correlation": 0.16
+      },
+      {
+        "sample": "2021-01 onward",
+        "months": 68,
+        "level_correlation": 0.141,
+        "share_correlation_with_calendar": 0.454,
+        "production_correlation_with_calendar": 0.795,
+        "detrended_correlation": -0.407,
+        "change_months": 68,
+        "change_correlation": -0.419
+      }
+    ],
+    "regression_of_12_month_share_change_on_12_month_pct_change_in_production": {
+      "slope": -0.018,
+      "se": 0.0476,
+      "p_value": 0.7059,
+      "r_squared": 0.0041,
+      "n": 176
+    },
+    "correlation_of_share_change_with_production_change_k_months_earlier": {
+      "-12": -0.051,
+      "-6": 0.012,
+      "-3": 0.002,
+      "0": -0.064,
+      "3": -0.295,
+      "6": -0.363,
+      "12": -0.159
+    },
+    "full_years": 15,
+    "year_to_year_changes": 14,
+    "year_to_year_changes_in_the_same_direction": 9,
+    "production_ratio_last_full_year_to_first_year": 3.98
   }
 }
