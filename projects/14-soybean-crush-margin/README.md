@@ -24,6 +24,11 @@ The CPI has no value for 2025-10. The file as downloaded has that month blank, a
 
 A second source is used only to check the first: the World Bank Commodity Price Data (the Pink Sheet), monthly prices workbook dated "Updated on December 02, 2026", retrieved 2026-12-09 from https://www.worldbank.org/en/research/commodity-markets. The columns Soybeans, Soybean meal and Soybean oil (nominal US dollars per metric ton) from 1992-01 to 2026-11 are extracted to `data/raw/pink_sheet_soy_complex.csv` (12 KB). The workbook URL and its SHA-256 are in `data/raw/pink_sheet_source.json`. From January 2025 the Pink Sheet quotes US soybeans FOB US Gulf, US 48 percent protein meal FOB Rotterdam and US crude degummed oil FOB US Gulf; earlier years use other European and Brazilian quotes, listed in the workbook's Description sheet.
 
+Two more series from the same IMF release, downloaded from FRED on 2026-12-13 (FRED page last updated 2026-12-01), are used only in the section on crop price volatility. Both are period averages in nominal US dollars per metric ton, 1992-01 to 2026-10, none missing (about 25 KB together).
+
+* `PMAIZMTUSDM`: global price of corn. https://fred.stlouisfed.org/series/PMAIZMTUSDM
+* `PWHEAMTUSDM`: global price of wheat. https://fred.stlouisfed.org/series/PWHEAMTUSDM
+
 The last source is used only in the section on biofuel: the US Energy Information Administration (EIA) Monthly Energy Review, Table 10.4a (biodiesel) and Table 10.4b (renewable diesel fuel), downloaded 2026-12-12. The two production series in million gallons a month (`BDPRMUS` from 2001-01 and `B1PRMUS` from 2011-01, both to 2026-08) are kept as published in `data/raw/eia_biomass_diesel.csv` (34 KB); `get_eia.py` refreshes them, and the table URLs and checksums are in `data/raw/eia_source.json`. https://www.eia.gov/totalenergy/data/monthly/
 
 ## Method in plain words
@@ -48,7 +53,7 @@ cd projects/14-soybean-crush-margin
 python3 -m venv .venv && source .venv/bin/activate   # tested on Python 3.13
 pip install -r requirements.txt
 python run.py      # rewrites output/: every table, chart and number below (about one minute, most of it the bootstrap)
-pytest             # 50 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator, break test, EIA parser and correlation checks
+pytest             # 64 tests: hand calculations, trade unit cross-check, known AR(1), statsmodels cross-check, second source check, deflator, break test, EIA parser and correlation checks, volatility and block bootstrap checks
 python get_data.py # optional: download the latest FRED vintage
 python get_eia.py  # optional: download the latest EIA Monthly Energy Review tables
 ```
@@ -183,6 +188,39 @@ The oil share of product value rose from 32.5 percent in 2014 to 2020 to 44 perc
 
 Every number in this section is in `output/biofuel_link.csv`, `output/biofuel_by_year.csv` (all years) or under `biofuel_link` in `output/headline.json`.
 
+## Price volatility of soybeans, corn and wheat by decade
+
+The cost side of the crush margin is the soybean price, and a processor, lender or analyst comparing oilseeds with grains needs to know how much these prices move and whether that has changed. This section measures the volatility of the soybean price next to corn and wheat from the same IMF release. Volatility is the standard deviation of the monthly log change in price, multiplied by the square root of 12 to read as percent a year. Each change is assigned to the decade of the month it ends in. The first and last decades are incomplete: the 1990s start in 1992-02 and the 2020s end in 2026-10.
+
+| Crop | Decade | Months | Volatility (percent a year) | 95 percent interval | First autocorrelation of monthly changes |
+|---|---|---|---|---|---|
+| Soybeans | 1990s | 95 | 16.1 | 13.4 to 18.4 | 0.17 |
+| Soybeans | 2000s | 120 | 24.4 | 19.4 to 29.0 | 0.34 |
+| Soybeans | 2010s | 120 | 16.6 | 13.5 to 19.4 | 0.33 |
+| Soybeans | 2020s | 82 | 17.3 | 14.4 to 19.4 | 0.23 |
+| Corn | 1990s | 95 | 19.0 | 14.3 to 23.9 | 0.33 |
+| Corn | 2000s | 120 | 21.9 | 17.4 to 26.5 | 0.24 |
+| Corn | 2010s | 120 | 19.6 | 15.5 to 23.1 | 0.24 |
+| Corn | 2020s | 82 | 21.2 | 17.8 to 23.8 | 0.27 |
+| Wheat | 1990s | 95 | 19.5 | 16.1 to 22.8 | 0.24 |
+| Wheat | 2000s | 120 | 25.5 | 19.7 to 30.6 | 0.21 |
+| Wheat | 2010s | 120 | 23.9 | 19.6 to 27.5 | 0.21 |
+| Wheat | 2020s | 82 | 25.0 | 20.5 to 28.8 | 0.05 |
+
+![Volatility of soybean, corn and wheat prices by decade](output/fig7_crop_volatility.png)
+
+The intervals come from a circular block bootstrap with blocks of 6 months and 2,000 draws.
+
+* **Wheat is the most volatile of the three in every decade, and the gaps are small next to the intervals.** Over the whole sample (417 monthly changes) volatility is 23.6 percent a year for wheat, 20.4 for corn and 19.2 for soybeans. Inside any one decade the intervals of the three crops overlap, so the ranking within a decade is not established.
+* **The 2000s were the most volatile decade for all three, and only for soybeans is the difference clear.** Soybean volatility in the 2000s was 1.52 times that of the 1990s (interval 1.17 to 1.99) and fell back in the 2010s to 0.68 times the 2000s (0.52 to 0.91). For corn and wheat every decade to decade ratio has an interval that includes 1. A Brown-Forsythe test of equal variance across the four decades gives p = 0.002 for soybeans, 0.20 for corn and 0.18 for wheat.
+* **The 2020s so far are no more volatile than the 2010s on this measure.** The ratio of the 2020s to the 2010s is 1.04 for soybeans, 1.08 for corn and 1.05 for wheat, and each interval includes 1 (the widest is 0.85 to 1.38, for corn). The decade includes 2020 to 2022, years of large price moves, but month to month changes were no larger than in the decade before.
+* **The crops move together.** The correlation of monthly changes is 0.62 between soybeans and corn, 0.55 between corn and wheat and 0.48 between soybeans and wheat. The largest monthly rise in both corn and wheat is 2012-07.
+* **These numbers understate volatility as a trader would measure it.** The prices are averages over the month. Averaging smooths a series: if the price followed a random walk day by day, the change between two monthly averages would have about two thirds of the variance of the change between two month end prices and a first autocorrelation near 0.25 (Working, 1960). The autocorrelations in the data are 0.29 for soybeans, 0.27 for corn and 0.19 for wheat over the whole sample, close to that. Under the random walk assumption, month end volatility would be about 1.2 times the figures above. That factor is a guide and is not applied to any number here.
+
+Limits of this section. Decades are calendar bins chosen for convenience, and two of the four are incomplete. The prices are nominal. The block length of 6 months is a choice and was not estimated. The Brown-Forsythe test assumes independent observations, and positive autocorrelation makes its p values somewhat too small. Nine ratios are compared without an adjustment for multiple comparisons; the two whose intervals exclude 1 are both soybeans around the 2000s and agree with the variance test. Volatility of monthly changes says nothing about why prices moved.
+
+Every number in this section is in `output/crop_volatility_by_decade.csv`, `output/crop_volatility_ratios.csv` or under `crop_volatility` in `output/headline.json`.
+
 ## Limits
 
 * **The last two months are only partly confirmed.** The meal series rises 32.8 percent in 2026-09 and is almost unchanged in 2026-10, which gives margins of 4.60 and 5.01 dollars, the two highest in the sample. Without them the highest is 2.99 (2026-08). The World Bank Pink Sheet shows a 10.1 percent rise in the same month (see the section above), and the IMF revises recent months, so numbers that include these two months are reported next to numbers that do not. A check against a US cash quote (USDA AMS) has not been done.
@@ -199,6 +237,7 @@ Every number in this section is in `output/biofuel_link.csv`, `output/biofuel_by
 * `src/crush_margin/real.py`: CPI loader, one month gap fill, conversion of nominal to base month dollars.
 * `src/crush_margin/breaks.py`: sup F test for one break in the level at an unknown date, bootstrap p value, bootstrap range for the break month, simulated large sample critical values.
 * `src/crush_margin/biofuel.py`: Monthly Energy Review parser, production per day, correlation in levels, detrended and in 12 month changes, change regression, lead and lag correlations.
+* `src/crush_margin/volatility.py`: crop price loader, monthly log changes, annualized volatility, circular block bootstrap interval, volatility by decade, Brown-Forsythe test, ratio of two volatilities with an interval.
 * `get_eia.py`: downloads the two EIA tables and writes the production extract.
 * `get_pink_sheet.py`: builds the Pink Sheet extract from a downloaded workbook.
 * `output/monthly_margin.csv`: prices and margin by month. `output/summary_by_period.csv`, `output/yield_sensitivity.csv` and `output/headline.json` hold every number quoted above.

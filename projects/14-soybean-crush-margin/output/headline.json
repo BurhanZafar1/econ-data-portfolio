@@ -365,5 +365,58 @@
     "year_to_year_changes": 14,
     "year_to_year_changes_in_the_same_direction": 9,
     "production_ratio_last_full_year_to_first_year": 3.98
+  },
+  "crop_volatility": {
+    "first_change_month": "1992-02",
+    "last_change_month": "2026-10",
+    "months": 417,
+    "bootstrap_block_months": 6,
+    "bootstrap_draws": 2000,
+    "interval_level": 0.95,
+    "crops": {
+      "soybeans": {
+        "volatility_pct_per_year_whole_sample": 19.16,
+        "first_autocorrelation_whole_sample": 0.294,
+        "most_volatile_decade": "2000s",
+        "least_volatile_decade": "1990s",
+        "equal_variance_across_decades_statistic": 4.958,
+        "equal_variance_across_decades_p_value": 0.0022,
+        "largest_monthly_fall_pct": -24.95,
+        "largest_monthly_fall_month": "2004-08",
+        "largest_monthly_rise_pct": 16.56,
+        "largest_monthly_rise_month": "2005-03"
+      },
+      "corn": {
+        "volatility_pct_per_year_whole_sample": 20.43,
+        "first_autocorrelation_whole_sample": 0.266,
+        "most_volatile_decade": "2000s",
+        "least_volatile_decade": "1990s",
+        "equal_variance_across_decades_statistic": 1.573,
+        "equal_variance_across_decades_p_value": 0.1953,
+        "largest_monthly_fall_pct": -25.18,
+        "largest_monthly_fall_month": "1996-09",
+        "largest_monthly_rise_pct": 21.97,
+        "largest_monthly_rise_month": "2012-07"
+      },
+      "wheat": {
+        "volatility_pct_per_year_whole_sample": 23.64,
+        "first_autocorrelation_whole_sample": 0.185,
+        "most_volatile_decade": "2000s",
+        "least_volatile_decade": "1990s",
+        "equal_variance_across_decades_statistic": 1.624,
+        "equal_variance_across_decades_p_value": 0.1831,
+        "largest_monthly_fall_pct": -26.02,
+        "largest_monthly_fall_month": "2008-10",
+        "largest_monthly_rise_pct": 25.02,
+        "largest_monthly_rise_month": "2012-07"
+      }
+    },
+    "correlation_of_monthly_changes": {
+      "soybeans_corn": 0.625,
+      "soybeans_wheat": 0.482,
+      "corn_wheat": 0.549
+    },
+    "ratios_with_interval_excluding_one": 2,
+    "ratios_compared": 9
   }
 }

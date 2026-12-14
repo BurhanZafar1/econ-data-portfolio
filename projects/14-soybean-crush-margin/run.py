@@ -46,6 +46,18 @@ from crush_margin.margin import (  # noqa: E402
     summary_by_period,
 )
 from crush_margin.real import CPI_SERIES, deflate, fill_gaps, load_cpi  # noqa: E402
+from crush_margin.volatility import (  # noqa: E402
+    DEFAULT_BLOCK,
+    DEFAULT_DRAWS,
+    annualized_volatility,
+    decade_label,
+    equal_variance_test,
+    first_autocorrelation,
+    load_crops,
+    log_returns,
+    volatility_by_decade,
+    volatility_ratio_interval,
+)
 
 RAW = ROOT / "data" / "raw"
 OUTPUT = ROOT / "output"
@@ -431,6 +443,80 @@ def biofuel_link(margin: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict
     return table, by_year, summary
 
 
+def crop_volatility(soybeans: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Volatility of soybean, corn and wheat prices by decade, with one chart."""
+    crops = load_crops(RAW)
+    if not crops["soybeans"].equals(soybeans):
+        raise SystemExit("the soybean series in the crop panel differs from the one behind the margin")
+    table = volatility_by_decade(crops)
+    returns = log_returns(crops)
+    labels = pd.Series([decade_label(m) for m in returns.index], index=returns.index)
+    decades = list(dict.fromkeys(labels))
+
+    ratio_rows = []
+    summary_crops = {}
+    for crop in returns.columns:
+        r = returns[crop]
+        for earlier, later in zip(decades[:-1], decades[1:]):
+            ratio = volatility_ratio_interval(r[labels == later], r[labels == earlier])
+            ratio_rows.append({"crop": crop, "later": later, "earlier": earlier, **ratio})
+        test = equal_variance_test(r, labels)
+        by_decade = table[table["crop"] == crop].set_index("decade")["volatility_pct_per_year"]
+        summary_crops[crop] = {
+            "volatility_pct_per_year_whole_sample": round(annualized_volatility(r), 2),
+            "first_autocorrelation_whole_sample": round(first_autocorrelation(r), 3),
+            "most_volatile_decade": by_decade.idxmax(),
+            "least_volatile_decade": by_decade.idxmin(),
+            "equal_variance_across_decades_statistic": round(test["statistic"], 3),
+            "equal_variance_across_decades_p_value": round(test["p_value"], 4),
+            "largest_monthly_fall_pct": round(float(r.min()), 2),
+            "largest_monthly_fall_month": ym(r.idxmin()),
+            "largest_monthly_rise_pct": round(float(r.max()), 2),
+            "largest_monthly_rise_month": ym(r.idxmax()),
+        }
+    ratios = pd.DataFrame(ratio_rows)
+    summary = {
+        "first_change_month": ym(returns.index.min()),
+        "last_change_month": ym(returns.index.max()),
+        "months": int(len(returns)),
+        "bootstrap_block_months": DEFAULT_BLOCK,
+        "bootstrap_draws": DEFAULT_DRAWS,
+        "interval_level": 0.95,
+        "crops": summary_crops,
+        "correlation_of_monthly_changes": {
+            f"{a}_{b}": round(float(returns[a].corr(returns[b])), 3)
+            for a, b in [("soybeans", "corn"), ("soybeans", "wheat"), ("corn", "wheat")]
+        },
+        "ratios_with_interval_excluding_one": int(((ratios["interval_low"] > 1) | (ratios["interval_high"] < 1)).sum()),
+        "ratios_compared": int(len(ratios)),
+    }
+
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    colors = {"soybeans": "#1b6e4b", "corn": "#c98a00", "wheat": "#3b5ba9"}
+    width = 0.26
+    for i, crop in enumerate(returns.columns):
+        part = table[table["crop"] == crop].set_index("decade").loc[decades]
+        x = np.arange(len(decades)) + (i - 1) * width
+        vol = part["volatility_pct_per_year"].to_numpy()
+        err = np.vstack([vol - part["interval_low"].to_numpy(), part["interval_high"].to_numpy() - vol])
+        ax.bar(x, vol, width=width * 0.92, color=colors[crop], label=crop.capitalize())
+        ax.errorbar(x, vol, yerr=err, fmt="none", ecolor="#333333", elinewidth=1, capsize=3)
+    first = table.set_index("decade")
+    ticks = [
+        f"{d}\n{first.loc[d, 'first_month'].iloc[0]} to {first.loc[d, 'last_month'].iloc[0]}" for d in decades
+    ]
+    ax.set_xticks(np.arange(len(decades)), ticks)
+    ax.set_ylabel("Percent a year")
+    ax.set_ylim(0, None)
+    ax.set_title("Volatility of monthly average prices by decade, with 95 percent bootstrap intervals")
+    ax.legend(frameon=False, ncol=3, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "fig7_crop_volatility.png", dpi=150)
+    plt.close(fig)
+    return table, ratios, summary
+
+
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     prices = load_prices(RAW)
@@ -471,6 +557,9 @@ def main() -> None:
     biofuel, biofuel_years, biofuel_summary = biofuel_link(margin)
     biofuel.round(3).to_csv(OUTPUT / "biofuel_link.csv", index=False)
     biofuel_years.round(3).to_csv(OUTPUT / "biofuel_by_year.csv")
+    volatility, volatility_ratios, volatility_summary = crop_volatility(prices["soybeans"])
+    volatility.round(3).to_csv(OUTPUT / "crop_volatility_by_decade.csv", index=False)
+    volatility_ratios.round(3).to_csv(OUTPUT / "crop_volatility_ratios.csv", index=False)
     check, second = second_source(prices)
     check.round(3).to_csv(OUTPUT / "second_source_check.csv", index=False)
 
@@ -503,6 +592,7 @@ def main() -> None:
         "real_terms": real,
         "level_break": break_summary,
         "biofuel_link": biofuel_summary,
+        "crop_volatility": volatility_summary,
     }
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
@@ -514,6 +604,8 @@ def main() -> None:
     print(breaks.round(3).T.to_string())
     print(biofuel.round(3).T.to_string())
     print(biofuel_years.round(2).to_string())
+    print(volatility.round(2).to_string(index=False))
+    print(volatility_ratios.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":
