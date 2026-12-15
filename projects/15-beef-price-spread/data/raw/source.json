@@ -1,0 +1,19 @@
+{
+  "source": "USDA Economic Research Service, Meat Price Spreads",
+  "source_page": "https://www.ers.usda.gov/data-products/meat-price-spreads",
+  "retrieved": "2026-12-14",
+  "files": {
+    "choice_beef_historical.csv": {
+      "url": "https://www.ers.usda.gov/media/5028/historical-monthly-price-spread-data-for-beef-pork-broilers.csv",
+      "download_sha256": "5ce104c88f3ee808cb36072254164f2dccb7fb78c2116d78338a60ab1ea39f2a",
+      "note": "Choice beef rows of the historical monthly file, as published",
+      "rows": 5376
+    },
+    "choice_beef_current.csv": {
+      "url": "https://www.ers.usda.gov/media/5020/choice-beef-values-and-spreads-and-the-all-fresh-retail-value.csv",
+      "download_sha256": "47ac6dd2942d7ba0cbf0ad156bd93000c80fa85cec6671a6fe2cb00ac5b3fb34",
+      "note": "whole file with the byte order mark removed",
+      "rows": 547
+    }
+  }
+}

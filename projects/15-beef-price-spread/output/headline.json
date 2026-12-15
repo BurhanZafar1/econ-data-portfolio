@@ -1,0 +1,34 @@
+{
+  "first_month": "1970-01",
+  "last_month": "2026-11",
+  "months": 683,
+  "months_from_current_file": 11,
+  "largest_gap_between_files_cents": 0.0769,
+  "farm_share_first_period": 0.6356,
+  "farm_share_last_period": 0.4543,
+  "share_change_first_to_last_period": {
+    "farm_share": -0.1813,
+    "packer_share": -0.0124,
+    "retail_share": 0.1937
+  },
+  "farm_share_low": {
+    "month": "2020-06",
+    "value": 0.3108
+  },
+  "farm_share_latest": 0.4798,
+  "mean_farm_share": 0.5271,
+  "main_lag": 6,
+  "elasticity_up": 0.5844,
+  "elasticity_down": 0.6011,
+  "asymmetry_p": 0.8532,
+  "same_month_up": 0.2069,
+  "same_month_down": 0.1306,
+  "implied_cents_per_cent_at_mean_share": 1.1245,
+  "cents_regression_up": 1.2469,
+  "cents_regression_down": 1.283,
+  "largest_retail_log_changes": {
+    "2020-05": 0.1631,
+    "2020-07": 0.1,
+    "1975-05": 0.0996
+  }
+}

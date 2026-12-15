@@ -1,0 +1,548 @@
+Year,Period,Period_Number,Data_Item,Value,Units
+2020,Annual,17,Choice beef retail value,653.6,Cents per pound of retail equivalent
+2021,Annual,17,Choice beef retail value,724.9,Cents per pound of retail equivalent
+2022,Annual,17,Choice beef retail value,758.5,Cents per pound of retail equivalent
+2023,Annual,17,Choice beef retail value,798.3,Cents per pound of retail equivalent
+2024,Annual,17,Choice beef retail value,823.5,Cents per pound of retail equivalent
+2025,Annual,17,Choice beef retail value,938.0,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Choice beef retail value,807.2,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Choice beef retail value,809.2,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Choice beef retail value,812.7,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Choice beef retail value,845.2,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Choice beef retail value,827.0,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Choice beef retail value,863.2,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Choice beef retail value,897.1,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Choice beef retail value,982.2,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Choice beef retail value,"1,009.3",Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Choice beef retail value,"1,004.2",Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Choice beef retail value,"1,042.3",Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Choice beef retail value,"1,026.3",Cents per pound of retail equivalent
+2024,December,12,Choice beef retail value,837.9,Cents per pound of retail equivalent
+2025,January,1,Choice beef retail value,852.6,Cents per pound of retail equivalent
+2025,February,2,Choice beef retail value,863.7,Cents per pound of retail equivalent
+2025,March,3,Choice beef retail value,874.5,Cents per pound of retail equivalent
+2025,April,4,Choice beef retail value,883.2,Cents per pound of retail equivalent
+2025,May,5,Choice beef retail value,881.1,Cents per pound of retail equivalent
+2025,June,6,Choice beef retail value,926.6,Cents per pound of retail equivalent
+2025,July,7,Choice beef retail value,969.0,Cents per pound of retail equivalent
+2025,August,8,Choice beef retail value,985.2,Cents per pound of retail equivalent
+2025,September,9,Choice beef retail value,992.0,Cents per pound of retail equivalent
+2025,October,10,Choice beef retail value,"1,011.3",Cents per pound of retail equivalent
+2025,November,11,Choice beef retail value,"1,008.3",Cents per pound of retail equivalent
+2025,December,12,Choice beef retail value,"1,008.4",Cents per pound of retail equivalent
+2026,January,1,Choice beef retail value,992.5,Cents per pound of retail equivalent
+2026,February,2,Choice beef retail value,"1,012.3",Cents per pound of retail equivalent
+2026,March,3,Choice beef retail value,"1,008.5",Cents per pound of retail equivalent
+2026,April,4,Choice beef retail value,"1,047.3",Cents per pound of retail equivalent
+2026,May,5,Choice beef retail value,"1,034.7",Cents per pound of retail equivalent
+2026,June,6,Choice beef retail value,"1,045.0",Cents per pound of retail equivalent
+2026,July,7,Choice beef retail value,"1,048.7",Cents per pound of retail equivalent
+2026,August,8,Choice beef retail value,"1,022.9",Cents per pound of retail equivalent
+2026,September,9,Choice beef retail value,994.4,Cents per pound of retail equivalent
+2026,October,10,Choice beef retail value,994.9,Cents per pound of retail equivalent
+2026,November,11,Choice beef retail value,"1,008.5",Cents per pound of retail equivalent
+2020,Annual,17,Choice beef wholesale value,363.2,Cents per pound of retail equivalent
+2021,Annual,17,Choice beef wholesale value,423.9,Cents per pound of retail equivalent
+2022,Annual,17,Choice beef wholesale value,397.7,Cents per pound of retail equivalent
+2023,Annual,17,Choice beef wholesale value,452.9,Cents per pound of retail equivalent
+2024,Annual,17,Choice beef wholesale value,468.7,Cents per pound of retail equivalent
+2025,Annual,17,Choice beef wholesale value,544.5,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Choice beef wholesale value,451.8,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Choice beef wholesale value,455.3,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Choice beef wholesale value,467.6,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Choice beef wholesale value,476.5,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Choice beef wholesale value,475.4,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Choice beef wholesale value,492.3,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Choice beef wholesale value,540.4,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Choice beef wholesale value,589.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Choice beef wholesale value,556.2,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Choice beef wholesale value,566.6,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Choice beef wholesale value,581.1,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Choice beef wholesale value,560.4,Cents per pound of retail equivalent
+2024,December,12,Choice beef wholesale value,478.4,Cents per pound of retail equivalent
+2025,January,1,Choice beef wholesale value,500.3,Cents per pound of retail equivalent
+2025,February,2,Choice beef wholesale value,483.1,Cents per pound of retail equivalent
+2025,March,3,Choice beef wholesale value,491.5,Cents per pound of retail equivalent
+2025,April,4,Choice beef wholesale value,512.3,Cents per pound of retail equivalent
+2025,May,5,Choice beef wholesale value,539.1,Cents per pound of retail equivalent
+2025,June,6,Choice beef wholesale value,576.8,Cents per pound of retail equivalent
+2025,July,7,Choice beef wholesale value,572.0,Cents per pound of retail equivalent
+2025,August,8,Choice beef wholesale value,599.7,Cents per pound of retail equivalent
+2025,September,9,Choice beef wholesale value,600.0,Cents per pound of retail equivalent
+2025,October,10,Choice beef wholesale value,561.6,Cents per pound of retail equivalent
+2025,November,11,Choice beef wholesale value,566.5,Cents per pound of retail equivalent
+2025,December,12,Choice beef wholesale value,542.6,Cents per pound of retail equivalent
+2026,January,1,Choice beef wholesale value,549.7,Cents per pound of retail equivalent
+2026,February,2,Choice beef wholesale value,560.4,Cents per pound of retail equivalent
+2026,March,3,Choice beef wholesale value,589.7,Cents per pound of retail equivalent
+2026,April,4,Choice beef wholesale value,575.4,Cents per pound of retail equivalent
+2026,May,5,Choice beef wholesale value,581.9,Cents per pound of retail equivalent
+2026,June,6,Choice beef wholesale value,587.3,Cents per pound of retail equivalent
+2026,July,7,Choice beef wholesale value,557.6,Cents per pound of retail equivalent
+2026,August,8,Choice beef wholesale value,562.3,Cents per pound of retail equivalent
+2026,September,9,Choice beef wholesale value,561.6,Cents per pound of retail equivalent
+2026,October,10,Choice beef wholesale value,554.8,Cents per pound of retail equivalent
+2026,November,11,Choice beef wholesale value,534.7,Cents per pound of retail equivalent
+2020,Annual,17,Choice beef gross farm value,260.8,Cents per pound of retail equivalent
+2021,Annual,17,Choice beef gross farm value,291.9,Cents per pound of retail equivalent
+2022,Annual,17,Choice beef gross farm value,342.4,Cents per pound of retail equivalent
+2023,Annual,17,Choice beef gross farm value,416.1,Cents per pound of retail equivalent
+2024,Annual,17,Choice beef gross farm value,444.0,Cents per pound of retail equivalent
+2025,Annual,17,Choice beef gross farm value,534.1,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Choice beef gross farm value,425.6,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Choice beef gross farm value,432.5,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Choice beef gross farm value,445.0,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Choice beef gross farm value,445.3,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Choice beef gross farm value,453.2,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Choice beef gross farm value,485.2,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Choice beef gross farm value,534.3,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Choice beef gross farm value,565.2,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Choice beef gross farm value,551.8,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Choice beef gross farm value,573.5,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Choice beef gross farm value,611.3,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Choice beef gross farm value,551.3,Cents per pound of retail equivalent
+2024,December,12,Choice beef gross farm value,459.6,Cents per pound of retail equivalent
+2025,January,1,Choice beef gross farm value,481.7,Cents per pound of retail equivalent
+2025,February,2,Choice beef gross farm value,483.3,Cents per pound of retail equivalent
+2025,March,3,Choice beef gross farm value,491.3,Cents per pound of retail equivalent
+2025,April,4,Choice beef gross farm value,522.8,Cents per pound of retail equivalent
+2025,May,5,Choice beef gross farm value,528.6,Cents per pound of retail equivalent
+2025,June,6,Choice beef gross farm value,551.4,Cents per pound of retail equivalent
+2025,July,7,Choice beef gross farm value,549.3,Cents per pound of retail equivalent
+2025,August,8,Choice beef gross farm value,571.4,Cents per pound of retail equivalent
+2025,September,9,Choice beef gross farm value,574.3,Cents per pound of retail equivalent
+2025,October,10,Choice beef gross farm value,567.6,Cents per pound of retail equivalent
+2025,November,11,Choice beef gross farm value,539.2,Cents per pound of retail equivalent
+2025,December,12,Choice beef gross farm value,549.1,Cents per pound of retail equivalent
+2026,January,1,Choice beef gross farm value,564.0,Cents per pound of retail equivalent
+2026,February,2,Choice beef gross farm value,589.4,Cents per pound of retail equivalent
+2026,March,3,Choice beef gross farm value,568.6,Cents per pound of retail equivalent
+2026,April,4,Choice beef gross farm value,595.6,Cents per pound of retail equivalent
+2026,May,5,Choice beef gross farm value,620.0,Cents per pound of retail equivalent
+2026,June,6,Choice beef gross farm value,618.1,Cents per pound of retail equivalent
+2026,July,7,Choice beef gross farm value,577.9,Cents per pound of retail equivalent
+2026,August,8,Choice beef gross farm value,544.7,Cents per pound of retail equivalent
+2026,September,9,Choice beef gross farm value,530.5,Cents per pound of retail equivalent
+2026,October,10,Choice beef gross farm value,533.9,Cents per pound of retail equivalent
+2026,November,11,Choice beef gross farm value,522.6,Cents per pound of retail equivalent
+2020,Annual,17,Choice beef byproduct allowance,17.3,Cents per pound of retail equivalent
+2021,Annual,17,Choice beef byproduct allowance,25.1,Cents per pound of retail equivalent
+2022,Annual,17,Choice beef byproduct allowance,35.0,Cents per pound of retail equivalent
+2023,Annual,17,Choice beef byproduct allowance,34.3,Cents per pound of retail equivalent
+2024,Annual,17,Choice beef byproduct allowance,30.7,Cents per pound of retail equivalent
+2025,Annual,17,Choice beef byproduct allowance,32.5,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Choice beef byproduct allowance,33.0,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Choice beef byproduct allowance,31.9,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Choice beef byproduct allowance,30.6,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Choice beef byproduct allowance,30.0,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Choice beef byproduct allowance,30.3,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Choice beef byproduct allowance,32.3,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Choice beef byproduct allowance,32.2,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Choice beef byproduct allowance,33.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Choice beef byproduct allowance,32.5,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Choice beef byproduct allowance,34.3,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Choice beef byproduct allowance,42.9,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Choice beef byproduct allowance,40.3,Cents per pound of retail equivalent
+2024,December,12,Choice beef byproduct allowance,31.2,Cents per pound of retail equivalent
+2025,January,1,Choice beef byproduct allowance,31.4,Cents per pound of retail equivalent
+2025,February,2,Choice beef byproduct allowance,33.4,Cents per pound of retail equivalent
+2025,March,3,Choice beef byproduct allowance,32.2,Cents per pound of retail equivalent
+2025,April,4,Choice beef byproduct allowance,34.0,Cents per pound of retail equivalent
+2025,May,5,Choice beef byproduct allowance,31.1,Cents per pound of retail equivalent
+2025,June,6,Choice beef byproduct allowance,31.6,Cents per pound of retail equivalent
+2025,July,7,Choice beef byproduct allowance,33.2,Cents per pound of retail equivalent
+2025,August,8,Choice beef byproduct allowance,33.4,Cents per pound of retail equivalent
+2025,September,9,Choice beef byproduct allowance,32.8,Cents per pound of retail equivalent
+2025,October,10,Choice beef byproduct allowance,32.5,Cents per pound of retail equivalent
+2025,November,11,Choice beef byproduct allowance,31.3,Cents per pound of retail equivalent
+2025,December,12,Choice beef byproduct allowance,33.7,Cents per pound of retail equivalent
+2026,January,1,Choice beef byproduct allowance,33.8,Cents per pound of retail equivalent
+2026,February,2,Choice beef byproduct allowance,35.7,Cents per pound of retail equivalent
+2026,March,3,Choice beef byproduct allowance,33.5,Cents per pound of retail equivalent
+2026,April,4,Choice beef byproduct allowance,40.3,Cents per pound of retail equivalent
+2026,May,5,Choice beef byproduct allowance,44.6,Cents per pound of retail equivalent
+2026,June,6,Choice beef byproduct allowance,43.7,Cents per pound of retail equivalent
+2026,July,7,Choice beef byproduct allowance,41.5,Cents per pound of retail equivalent
+2026,August,8,Choice beef byproduct allowance,39.4,Cents per pound of retail equivalent
+2026,September,9,Choice beef byproduct allowance,39.8,Cents per pound of retail equivalent
+2026,October,10,Choice beef byproduct allowance,40.1,Cents per pound of retail equivalent
+2026,November,11,Choice beef byproduct allowance,38.7,Cents per pound of retail equivalent
+2020,Annual,17,Choice beef net farm value,243.5,Cents per pound of retail equivalent
+2021,Annual,17,Choice beef net farm value,266.8,Cents per pound of retail equivalent
+2022,Annual,17,Choice beef net farm value,307.4,Cents per pound of retail equivalent
+2023,Annual,17,Choice beef net farm value,381.8,Cents per pound of retail equivalent
+2024,Annual,17,Choice beef net farm value,413.3,Cents per pound of retail equivalent
+2025,Annual,17,Choice beef net farm value,501.6,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Choice beef net farm value,392.6,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Choice beef net farm value,400.6,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Choice beef net farm value,414.4,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Choice beef net farm value,415.3,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Choice beef net farm value,422.9,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Choice beef net farm value,452.9,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Choice beef net farm value,502.1,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Choice beef net farm value,532.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Choice beef net farm value,519.3,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Choice beef net farm value,539.2,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Choice beef net farm value,568.4,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Choice beef net farm value,511.0,Cents per pound of retail equivalent
+2024,December,12,Choice beef net farm value,428.4,Cents per pound of retail equivalent
+2025,January,1,Choice beef net farm value,450.3,Cents per pound of retail equivalent
+2025,February,2,Choice beef net farm value,449.9,Cents per pound of retail equivalent
+2025,March,3,Choice beef net farm value,459.1,Cents per pound of retail equivalent
+2025,April,4,Choice beef net farm value,488.8,Cents per pound of retail equivalent
+2025,May,5,Choice beef net farm value,497.5,Cents per pound of retail equivalent
+2025,June,6,Choice beef net farm value,519.8,Cents per pound of retail equivalent
+2025,July,7,Choice beef net farm value,516.1,Cents per pound of retail equivalent
+2025,August,8,Choice beef net farm value,538.0,Cents per pound of retail equivalent
+2025,September,9,Choice beef net farm value,541.5,Cents per pound of retail equivalent
+2025,October,10,Choice beef net farm value,535.1,Cents per pound of retail equivalent
+2025,November,11,Choice beef net farm value,507.9,Cents per pound of retail equivalent
+2025,December,12,Choice beef net farm value,515.4,Cents per pound of retail equivalent
+2026,January,1,Choice beef net farm value,530.2,Cents per pound of retail equivalent
+2026,February,2,Choice beef net farm value,553.7,Cents per pound of retail equivalent
+2026,March,3,Choice beef net farm value,535.1,Cents per pound of retail equivalent
+2026,April,4,Choice beef net farm value,555.3,Cents per pound of retail equivalent
+2026,May,5,Choice beef net farm value,575.4,Cents per pound of retail equivalent
+2026,June,6,Choice beef net farm value,574.4,Cents per pound of retail equivalent
+2026,July,7,Choice beef net farm value,536.4,Cents per pound of retail equivalent
+2026,August,8,Choice beef net farm value,505.3,Cents per pound of retail equivalent
+2026,September,9,Choice beef net farm value,490.7,Cents per pound of retail equivalent
+2026,October,10,Choice beef net farm value,493.8,Cents per pound of retail equivalent
+2026,November,11,Choice beef net farm value,483.9,Cents per pound of retail equivalent
+2020,Annual,17,"Choice beef price spread, farm to retail",410.1,Cents per pound of retail equivalent
+2021,Annual,17,"Choice beef price spread, farm to retail",458.1,Cents per pound of retail equivalent
+2022,Annual,17,"Choice beef price spread, farm to retail",451.1,Cents per pound of retail equivalent
+2023,Annual,17,"Choice beef price spread, farm to retail",416.5,Cents per pound of retail equivalent
+2024,Annual,17,"Choice beef price spread, farm to retail",410.2,Cents per pound of retail equivalent
+2025,Annual,17,"Choice beef price spread, farm to retail",436.4,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,"Choice beef price spread, farm to retail",414.6,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,"Choice beef price spread, farm to retail",408.6,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,"Choice beef price spread, farm to retail",398.3,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,"Choice beef price spread, farm to retail",429.9,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,"Choice beef price spread, farm to retail",404.1,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,"Choice beef price spread, farm to retail",410.3,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,"Choice beef price spread, farm to retail",395.0,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,"Choice beef price spread, farm to retail",450.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,"Choice beef price spread, farm to retail",490.0,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,"Choice beef price spread, farm to retail",465.0,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,"Choice beef price spread, farm to retail",473.9,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,"Choice beef price spread, farm to retail",515.3,Cents per pound of retail equivalent
+2024,December,12,"Choice beef price spread, farm to retail",409.5,Cents per pound of retail equivalent
+2025,January,1,"Choice beef price spread, farm to retail",402.3,Cents per pound of retail equivalent
+2025,February,2,"Choice beef price spread, farm to retail",413.8,Cents per pound of retail equivalent
+2025,March,3,"Choice beef price spread, farm to retail",415.4,Cents per pound of retail equivalent
+2025,April,4,"Choice beef price spread, farm to retail",394.4,Cents per pound of retail equivalent
+2025,May,5,"Choice beef price spread, farm to retail",383.6,Cents per pound of retail equivalent
+2025,June,6,"Choice beef price spread, farm to retail",406.8,Cents per pound of retail equivalent
+2025,July,7,"Choice beef price spread, farm to retail",452.9,Cents per pound of retail equivalent
+2025,August,8,"Choice beef price spread, farm to retail",447.2,Cents per pound of retail equivalent
+2025,September,9,"Choice beef price spread, farm to retail",450.5,Cents per pound of retail equivalent
+2025,October,10,"Choice beef price spread, farm to retail",476.2,Cents per pound of retail equivalent
+2025,November,11,"Choice beef price spread, farm to retail",500.4,Cents per pound of retail equivalent
+2025,December,12,"Choice beef price spread, farm to retail",493.0,Cents per pound of retail equivalent
+2026,January,1,"Choice beef price spread, farm to retail",462.3,Cents per pound of retail equivalent
+2026,February,2,"Choice beef price spread, farm to retail",458.6,Cents per pound of retail equivalent
+2026,March,3,"Choice beef price spread, farm to retail",473.4,Cents per pound of retail equivalent
+2026,April,4,"Choice beef price spread, farm to retail",492.0,Cents per pound of retail equivalent
+2026,May,5,"Choice beef price spread, farm to retail",459.3,Cents per pound of retail equivalent
+2026,June,6,"Choice beef price spread, farm to retail",470.6,Cents per pound of retail equivalent
+2026,July,7,"Choice beef price spread, farm to retail",512.3,Cents per pound of retail equivalent
+2026,August,8,"Choice beef price spread, farm to retail",517.6,Cents per pound of retail equivalent
+2026,September,9,"Choice beef price spread, farm to retail",503.7,Cents per pound of retail equivalent
+2026,October,10,"Choice beef price spread, farm to retail",501.1,Cents per pound of retail equivalent
+2026,November,11,"Choice beef price spread, farm to retail",524.6,Cents per pound of retail equivalent
+2020,Annual,17,"Choice beef price spread, farm to wholesale",119.7,Cents per pound of retail equivalent
+2021,Annual,17,"Choice beef price spread, farm to wholesale",157.1,Cents per pound of retail equivalent
+2022,Annual,17,"Choice beef price spread, farm to wholesale",90.3,Cents per pound of retail equivalent
+2023,Annual,17,"Choice beef price spread, farm to wholesale",71.1,Cents per pound of retail equivalent
+2024,Annual,17,"Choice beef price spread, farm to wholesale",55.4,Cents per pound of retail equivalent
+2025,Annual,17,"Choice beef price spread, farm to wholesale",42.9,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,"Choice beef price spread, farm to wholesale",59.2,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,"Choice beef price spread, farm to wholesale",54.7,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,"Choice beef price spread, farm to wholesale",53.2,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,"Choice beef price spread, farm to wholesale",61.2,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,"Choice beef price spread, farm to wholesale",52.5,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,"Choice beef price spread, farm to wholesale",39.4,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,"Choice beef price spread, farm to wholesale",38.3,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,"Choice beef price spread, farm to wholesale",57.0,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,"Choice beef price spread, farm to wholesale",36.9,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,"Choice beef price spread, farm to wholesale",27.4,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,"Choice beef price spread, farm to wholesale",12.7,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,"Choice beef price spread, farm to wholesale",49.4,Cents per pound of retail equivalent
+2024,December,12,"Choice beef price spread, farm to wholesale",50.0,Cents per pound of retail equivalent
+2025,January,1,"Choice beef price spread, farm to wholesale",50.0,Cents per pound of retail equivalent
+2025,February,2,"Choice beef price spread, farm to wholesale",33.2,Cents per pound of retail equivalent
+2025,March,3,"Choice beef price spread, farm to wholesale",32.4,Cents per pound of retail equivalent
+2025,April,4,"Choice beef price spread, farm to wholesale",23.5,Cents per pound of retail equivalent
+2025,May,5,"Choice beef price spread, farm to wholesale",41.6,Cents per pound of retail equivalent
+2025,June,6,"Choice beef price spread, farm to wholesale",57.0,Cents per pound of retail equivalent
+2025,July,7,"Choice beef price spread, farm to wholesale",55.9,Cents per pound of retail equivalent
+2025,August,8,"Choice beef price spread, farm to wholesale",61.7,Cents per pound of retail equivalent
+2025,September,9,"Choice beef price spread, farm to wholesale",58.5,Cents per pound of retail equivalent
+2025,October,10,"Choice beef price spread, farm to wholesale",26.5,Cents per pound of retail equivalent
+2025,November,11,"Choice beef price spread, farm to wholesale",58.6,Cents per pound of retail equivalent
+2025,December,12,"Choice beef price spread, farm to wholesale",27.2,Cents per pound of retail equivalent
+2026,January,1,"Choice beef price spread, farm to wholesale",19.5,Cents per pound of retail equivalent
+2026,February,2,"Choice beef price spread, farm to wholesale",6.7,Cents per pound of retail equivalent
+2026,March,3,"Choice beef price spread, farm to wholesale",54.6,Cents per pound of retail equivalent
+2026,April,4,"Choice beef price spread, farm to wholesale",20.1,Cents per pound of retail equivalent
+2026,May,5,"Choice beef price spread, farm to wholesale",6.5,Cents per pound of retail equivalent
+2026,June,6,"Choice beef price spread, farm to wholesale",12.9,Cents per pound of retail equivalent
+2026,July,7,"Choice beef price spread, farm to wholesale",21.2,Cents per pound of retail equivalent
+2026,August,8,"Choice beef price spread, farm to wholesale",57.0,Cents per pound of retail equivalent
+2026,September,9,"Choice beef price spread, farm to wholesale",70.9,Cents per pound of retail equivalent
+2026,October,10,"Choice beef price spread, farm to wholesale",61.0,Cents per pound of retail equivalent
+2026,November,11,"Choice beef price spread, farm to wholesale",50.8,Cents per pound of retail equivalent
+2020,Annual,17,"Choice beef price spread, wholesale to retail",290.4,Cents per pound of retail equivalent
+2021,Annual,17,"Choice beef price spread, wholesale to retail",301.0,Cents per pound of retail equivalent
+2022,Annual,17,"Choice beef price spread, wholesale to retail",360.8,Cents per pound of retail equivalent
+2023,Annual,17,"Choice beef price spread, wholesale to retail",345.4,Cents per pound of retail equivalent
+2024,Annual,17,"Choice beef price spread, wholesale to retail",354.8,Cents per pound of retail equivalent
+2025,Annual,17,"Choice beef price spread, wholesale to retail",393.5,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,"Choice beef price spread, wholesale to retail",355.4,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,"Choice beef price spread, wholesale to retail",353.9,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,"Choice beef price spread, wholesale to retail",345.1,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,"Choice beef price spread, wholesale to retail",368.7,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,"Choice beef price spread, wholesale to retail",351.6,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,"Choice beef price spread, wholesale to retail",370.9,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,"Choice beef price spread, wholesale to retail",356.7,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,"Choice beef price spread, wholesale to retail",393.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,"Choice beef price spread, wholesale to retail",453.1,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,"Choice beef price spread, wholesale to retail",437.6,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,"Choice beef price spread, wholesale to retail",461.2,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,"Choice beef price spread, wholesale to retail",465.9,Cents per pound of retail equivalent
+2024,December,12,"Choice beef price spread, wholesale to retail",359.5,Cents per pound of retail equivalent
+2025,January,1,"Choice beef price spread, wholesale to retail",352.3,Cents per pound of retail equivalent
+2025,February,2,"Choice beef price spread, wholesale to retail",380.6,Cents per pound of retail equivalent
+2025,March,3,"Choice beef price spread, wholesale to retail",383.0,Cents per pound of retail equivalent
+2025,April,4,"Choice beef price spread, wholesale to retail",370.9,Cents per pound of retail equivalent
+2025,May,5,"Choice beef price spread, wholesale to retail",342.0,Cents per pound of retail equivalent
+2025,June,6,"Choice beef price spread, wholesale to retail",349.8,Cents per pound of retail equivalent
+2025,July,7,"Choice beef price spread, wholesale to retail",397.0,Cents per pound of retail equivalent
+2025,August,8,"Choice beef price spread, wholesale to retail",385.5,Cents per pound of retail equivalent
+2025,September,9,"Choice beef price spread, wholesale to retail",392.0,Cents per pound of retail equivalent
+2025,October,10,"Choice beef price spread, wholesale to retail",449.7,Cents per pound of retail equivalent
+2025,November,11,"Choice beef price spread, wholesale to retail",441.8,Cents per pound of retail equivalent
+2025,December,12,"Choice beef price spread, wholesale to retail",465.8,Cents per pound of retail equivalent
+2026,January,1,"Choice beef price spread, wholesale to retail",442.8,Cents per pound of retail equivalent
+2026,February,2,"Choice beef price spread, wholesale to retail",451.9,Cents per pound of retail equivalent
+2026,March,3,"Choice beef price spread, wholesale to retail",418.8,Cents per pound of retail equivalent
+2026,April,4,"Choice beef price spread, wholesale to retail",471.9,Cents per pound of retail equivalent
+2026,May,5,"Choice beef price spread, wholesale to retail",452.8,Cents per pound of retail equivalent
+2026,June,6,"Choice beef price spread, wholesale to retail",457.7,Cents per pound of retail equivalent
+2026,July,7,"Choice beef price spread, wholesale to retail",491.1,Cents per pound of retail equivalent
+2026,August,8,"Choice beef price spread, wholesale to retail",460.6,Cents per pound of retail equivalent
+2026,September,9,"Choice beef price spread, wholesale to retail",432.8,Cents per pound of retail equivalent
+2026,October,10,"Choice beef price spread, wholesale to retail",440.1,Cents per pound of retail equivalent
+2026,November,11,"Choice beef price spread, wholesale to retail",473.8,Cents per pound of retail equivalent
+2020,Annual,17,Choice beef farmers' share of retail beef dollar,37.3,Percent
+2021,Annual,17,Choice beef farmers' share of retail beef dollar,36.8,Percent
+2022,Annual,17,Choice beef farmers' share of retail beef dollar,40.5,Percent
+2023,Annual,17,Choice beef farmers' share of retail beef dollar,47.8,Percent
+2024,Annual,17,Choice beef farmers' share of retail beef dollar,50.2,Percent
+2025,Annual,17,Choice beef farmers' share of retail beef dollar,53.5,Percent
+2023,"Quarter 4, October-December",16,Choice beef farmers' share of retail beef dollar,48.6,Percent
+2024,"Quarter 1, January-March",13,Choice beef farmers' share of retail beef dollar,49.5,Percent
+2024,"Quarter 2, April-June",14,Choice beef farmers' share of retail beef dollar,51.0,Percent
+2024,"Quarter 3, July-September",15,Choice beef farmers' share of retail beef dollar,49.1,Percent
+2024,"Quarter 4, October-December",16,Choice beef farmers' share of retail beef dollar,51.1,Percent
+2025,"Quarter 1, January-March",13,Choice beef farmers' share of retail beef dollar,52.5,Percent
+2025,"Quarter 2, April-June",14,Choice beef farmers' share of retail beef dollar,56.0,Percent
+2025,"Quarter 3, July-September",15,Choice beef farmers' share of retail beef dollar,54.2,Percent
+2025,"Quarter 4, October-December",16,Choice beef farmers' share of retail beef dollar,51.5,Percent
+2026,"Quarter 1, January-March",13,Choice beef farmers' share of retail beef dollar,53.7,Percent
+2026,"Quarter 2, April-June",14,Choice beef farmers' share of retail beef dollar,54.5,Percent
+2026,"Quarter 3, July-September",15,Choice beef farmers' share of retail beef dollar,49.8,Percent
+2024,December,12,Choice beef farmers' share of retail beef dollar,51.1,Percent
+2025,January,1,Choice beef farmers' share of retail beef dollar,52.8,Percent
+2025,February,2,Choice beef farmers' share of retail beef dollar,52.1,Percent
+2025,March,3,Choice beef farmers' share of retail beef dollar,52.5,Percent
+2025,April,4,Choice beef farmers' share of retail beef dollar,55.3,Percent
+2025,May,5,Choice beef farmers' share of retail beef dollar,56.5,Percent
+2025,June,6,Choice beef farmers' share of retail beef dollar,56.1,Percent
+2025,July,7,Choice beef farmers' share of retail beef dollar,53.3,Percent
+2025,August,8,Choice beef farmers' share of retail beef dollar,54.6,Percent
+2025,September,9,Choice beef farmers' share of retail beef dollar,54.6,Percent
+2025,October,10,Choice beef farmers' share of retail beef dollar,52.9,Percent
+2025,November,11,Choice beef farmers' share of retail beef dollar,50.4,Percent
+2025,December,12,Choice beef farmers' share of retail beef dollar,51.1,Percent
+2026,January,1,Choice beef farmers' share of retail beef dollar,53.4,Percent
+2026,February,2,Choice beef farmers' share of retail beef dollar,54.7,Percent
+2026,March,3,Choice beef farmers' share of retail beef dollar,53.1,Percent
+2026,April,4,Choice beef farmers' share of retail beef dollar,53.0,Percent
+2026,May,5,Choice beef farmers' share of retail beef dollar,55.6,Percent
+2026,June,6,Choice beef farmers' share of retail beef dollar,55.0,Percent
+2026,July,7,Choice beef farmers' share of retail beef dollar,51.1,Percent
+2026,August,8,Choice beef farmers' share of retail beef dollar,49.4,Percent
+2026,September,9,Choice beef farmers' share of retail beef dollar,49.3,Percent
+2026,October,10,Choice beef farmers' share of retail beef dollar,49.6,Percent
+2026,November,11,Choice beef farmers' share of retail beef dollar,48.0,Percent
+2020,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,44.4,Percent
+2021,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,41.5,Percent
+2022,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,47.6,Percent
+2023,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,43.3,Percent
+2024,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,43.1,Percent
+2025,Annual,17,Choice beef wholesale -retail spread share of retail beef dollar,42.0,Percent
+2023,"Quarter 4, October-December",16,Choice beef wholesale -retail spread share of retail beef dollar,44.0,Percent
+2024,"Quarter 1, January-March",13,Choice beef wholesale -retail spread share of retail beef dollar,43.7,Percent
+2024,"Quarter 2, April-June",14,Choice beef wholesale -retail spread share of retail beef dollar,42.5,Percent
+2024,"Quarter 3, July-September",15,Choice beef wholesale -retail spread share of retail beef dollar,43.6,Percent
+2024,"Quarter 4, October-December",16,Choice beef wholesale -retail spread share of retail beef dollar,42.5,Percent
+2025,"Quarter 1, January-March",13,Choice beef wholesale -retail spread share of retail beef dollar,43.0,Percent
+2025,"Quarter 2, April-June",14,Choice beef wholesale -retail spread share of retail beef dollar,39.8,Percent
+2025,"Quarter 3, July-September",15,Choice beef wholesale -retail spread share of retail beef dollar,40.0,Percent
+2025,"Quarter 4, October-December",16,Choice beef wholesale -retail spread share of retail beef dollar,44.9,Percent
+2026,"Quarter 1, January-March",13,Choice beef wholesale -retail spread share of retail beef dollar,43.6,Percent
+2026,"Quarter 2, April-June",14,Choice beef wholesale -retail spread share of retail beef dollar,44.2,Percent
+2026,"Quarter 3, July-September",15,Choice beef wholesale -retail spread share of retail beef dollar,45.4,Percent
+2024,December,12,Choice beef wholesale -retail spread share of retail beef dollar,42.9,Percent
+2025,January,1,Choice beef wholesale -retail spread share of retail beef dollar,41.3,Percent
+2025,February,2,Choice beef wholesale -retail spread share of retail beef dollar,44.1,Percent
+2025,March,3,Choice beef wholesale -retail spread share of retail beef dollar,43.8,Percent
+2025,April,4,Choice beef wholesale -retail spread share of retail beef dollar,42.0,Percent
+2025,May,5,Choice beef wholesale -retail spread share of retail beef dollar,38.8,Percent
+2025,June,6,Choice beef wholesale -retail spread share of retail beef dollar,37.8,Percent
+2025,July,7,Choice beef wholesale -retail spread share of retail beef dollar,41.0,Percent
+2025,August,8,Choice beef wholesale -retail spread share of retail beef dollar,39.1,Percent
+2025,September,9,Choice beef wholesale -retail spread share of retail beef dollar,39.5,Percent
+2025,October,10,Choice beef wholesale -retail spread share of retail beef dollar,44.5,Percent
+2025,November,11,Choice beef wholesale -retail spread share of retail beef dollar,43.8,Percent
+2025,December,12,Choice beef wholesale -retail spread share of retail beef dollar,46.2,Percent
+2026,January,1,Choice beef wholesale -retail spread share of retail beef dollar,44.6,Percent
+2026,February,2,Choice beef wholesale -retail spread share of retail beef dollar,44.6,Percent
+2026,March,3,Choice beef wholesale -retail spread share of retail beef dollar,41.5,Percent
+2026,April,4,Choice beef wholesale -retail spread share of retail beef dollar,45.1,Percent
+2026,May,5,Choice beef wholesale -retail spread share of retail beef dollar,43.8,Percent
+2026,June,6,Choice beef wholesale -retail spread share of retail beef dollar,43.8,Percent
+2026,July,7,Choice beef wholesale -retail spread share of retail beef dollar,46.8,Percent
+2026,August,8,Choice beef wholesale -retail spread share of retail beef dollar,45.0,Percent
+2026,September,9,Choice beef wholesale -retail spread share of retail beef dollar,43.5,Percent
+2026,October,10,Choice beef wholesale -retail spread share of retail beef dollar,44.2,Percent
+2026,November,11,Choice beef wholesale -retail spread share of retail beef dollar,47.0,Percent
+2020,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,18.3,Percent
+2021,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,21.7,Percent
+2022,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,11.9,Percent
+2023,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,8.9,Percent
+2024,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,6.7,Percent
+2025,Annual,17,Choice beef farm-wholesale spread share of retail beef dollar,4.6,Percent
+2023,"Quarter 4, October-December",16,Choice beef farm-wholesale spread share of retail beef dollar,7.3,Percent
+2024,"Quarter 1, January-March",13,Choice beef farm-wholesale spread share of retail beef dollar,6.8,Percent
+2024,"Quarter 2, April-June",14,Choice beef farm-wholesale spread share of retail beef dollar,6.5,Percent
+2024,"Quarter 3, July-September",15,Choice beef farm-wholesale spread share of retail beef dollar,7.2,Percent
+2024,"Quarter 4, October-December",16,Choice beef farm-wholesale spread share of retail beef dollar,6.3,Percent
+2025,"Quarter 1, January-March",13,Choice beef farm-wholesale spread share of retail beef dollar,4.6,Percent
+2025,"Quarter 2, April-June",14,Choice beef farm-wholesale spread share of retail beef dollar,4.3,Percent
+2025,"Quarter 3, July-September",15,Choice beef farm-wholesale spread share of retail beef dollar,5.8,Percent
+2025,"Quarter 4, October-December",16,Choice beef farm-wholesale spread share of retail beef dollar,3.7,Percent
+2026,"Quarter 1, January-March",13,Choice beef farm-wholesale spread share of retail beef dollar,2.7,Percent
+2026,"Quarter 2, April-June",14,Choice beef farm-wholesale spread share of retail beef dollar,1.2,Percent
+2026,"Quarter 3, July-September",15,Choice beef farm-wholesale spread share of retail beef dollar,4.8,Percent
+2024,December,12,Choice beef farm-wholesale spread share of retail beef dollar,6.0,Percent
+2025,January,1,Choice beef farm-wholesale spread share of retail beef dollar,5.9,Percent
+2025,February,2,Choice beef farm-wholesale spread share of retail beef dollar,3.8,Percent
+2025,March,3,Choice beef farm-wholesale spread share of retail beef dollar,3.7,Percent
+2025,April,4,Choice beef farm-wholesale spread share of retail beef dollar,2.7,Percent
+2025,May,5,Choice beef farm-wholesale spread share of retail beef dollar,4.7,Percent
+2025,June,6,Choice beef farm-wholesale spread share of retail beef dollar,6.2,Percent
+2025,July,7,Choice beef farm-wholesale spread share of retail beef dollar,5.8,Percent
+2025,August,8,Choice beef farm-wholesale spread share of retail beef dollar,6.3,Percent
+2025,September,9,Choice beef farm-wholesale spread share of retail beef dollar,5.9,Percent
+2025,October,10,Choice beef farm-wholesale spread share of retail beef dollar,2.6,Percent
+2025,November,11,Choice beef farm-wholesale spread share of retail beef dollar,5.8,Percent
+2025,December,12,Choice beef farm-wholesale spread share of retail beef dollar,2.7,Percent
+2026,January,1,Choice beef farm-wholesale spread share of retail beef dollar,2.0,Percent
+2026,February,2,Choice beef farm-wholesale spread share of retail beef dollar,0.7,Percent
+2026,March,3,Choice beef farm-wholesale spread share of retail beef dollar,5.4,Percent
+2026,April,4,Choice beef farm-wholesale spread share of retail beef dollar,1.9,Percent
+2026,May,5,Choice beef farm-wholesale spread share of retail beef dollar,0.6,Percent
+2026,June,6,Choice beef farm-wholesale spread share of retail beef dollar,1.2,Percent
+2026,July,7,Choice beef farm-wholesale spread share of retail beef dollar,2.0,Percent
+2026,August,8,Choice beef farm-wholesale spread share of retail beef dollar,5.6,Percent
+2026,September,9,Choice beef farm-wholesale spread share of retail beef dollar,7.1,Percent
+2026,October,10,Choice beef farm-wholesale spread share of retail beef dollar,6.1,Percent
+2026,November,11,Choice beef farm-wholesale spread share of retail beef dollar,5.0,Percent
+2020,Annual,17,Cattle 5-market steer price,108.65,Dollars/cwt
+2021,Annual,17,Cattle 5-market steer price,121.63,Dollars/cwt
+2022,Annual,17,Cattle 5-market steer price,142.66,Dollars/cwt
+2023,Annual,17,Cattle 5-market steer price,173.36,Dollars/cwt
+2024,Annual,17,Cattle 5-market steer price,185.01,Dollars/cwt
+2025,Annual,17,Cattle 5-market steer price,222.56,Dollars/cwt
+2023,"Quarter 4, October-December",16,Cattle 5-market steer price,177.33,Dollars/cwt
+2024,"Quarter 1, January-March",13,Cattle 5-market steer price,180.20,Dollars/cwt
+2024,"Quarter 2, April-June",14,Cattle 5-market steer price,185.42,Dollars/cwt
+2024,"Quarter 3, July-September",15,Cattle 5-market steer price,185.56,Dollars/cwt
+2024,"Quarter 4, October-December",16,Cattle 5-market steer price,188.84,Dollars/cwt
+2025,"Quarter 1, January-March",13,Cattle 5-market steer price,202.18,Dollars/cwt
+2025,"Quarter 2, April-June",14,Cattle 5-market steer price,222.63,Dollars/cwt
+2025,"Quarter 3, July-September",15,Cattle 5-market steer price,235.48,Dollars/cwt
+2025,"Quarter 4, October-December",16,Cattle 5-market steer price,229.93,Dollars/cwt
+2026,"Quarter 1, January-March",13,Cattle 5-market steer price,238.96,Dollars/cwt
+2026,"Quarter 2, April-June",14,Cattle 5-market steer price,254.72,Dollars/cwt
+2026,"Quarter 3, July-September",15,Cattle 5-market steer price,229.69,Dollars/cwt
+2024,December,12,Cattle 5-market steer price,191.49,Dollars/cwt
+2025,January,1,Cattle 5-market steer price,200.72,Dollars/cwt
+2025,February,2,Cattle 5-market steer price,201.38,Dollars/cwt
+2025,March,3,Cattle 5-market steer price,204.70,Dollars/cwt
+2025,April,4,Cattle 5-market steer price,217.82,Dollars/cwt
+2025,May,5,Cattle 5-market steer price,220.25,Dollars/cwt
+2025,June,6,Cattle 5-market steer price,229.76,Dollars/cwt
+2025,July,7,Cattle 5-market steer price,228.88,Dollars/cwt
+2025,August,8,Cattle 5-market steer price,238.08,Dollars/cwt
+2025,September,9,Cattle 5-market steer price,239.27,Dollars/cwt
+2025,October,10,Cattle 5-market steer price,236.50,Dollars/cwt
+2025,November,11,Cattle 5-market steer price,224.66,Dollars/cwt
+2025,December,12,Cattle 5-market steer price,228.79,Dollars/cwt
+2026,January,1,Cattle 5-market steer price,235.02,Dollars/cwt
+2026,February,2,Cattle 5-market steer price,245.57,Dollars/cwt
+2026,March,3,Cattle 5-market steer price,236.94,Dollars/cwt
+2026,April,4,Cattle 5-market steer price,248.16,Dollars/cwt
+2026,May,5,Cattle 5-market steer price,258.34,Dollars/cwt
+2026,June,6,Cattle 5-market steer price,257.54,Dollars/cwt
+2026,July,7,Cattle 5-market steer price,240.80,Dollars/cwt
+2026,August,8,Cattle 5-market steer price,226.95,Dollars/cwt
+2026,September,9,Cattle 5-market steer price,221.05,Dollars/cwt
+2026,October,10,Cattle 5-market steer price,222.45,Dollars/cwt
+2026,November,11,Cattle 5-market steer price,217.73,Dollars/cwt
+2020,Annual,17,All-fresh beef retail value,638.5,Cents/lb
+2021,Annual,17,All-fresh beef retail value,694.8,Cents/lb
+2022,Annual,17,All-fresh beef retail value,729.7,Cents/lb
+2023,Annual,17,All-fresh beef retail value,759.7,Cents/lb
+2024,Annual,17,All-fresh beef retail value,801.3,Cents/lb
+2025,Annual,17,All-fresh beef retail value,884.2,Cents/lb
+2023,"Quarter 4, October-December",16,All-fresh beef retail value,789.2,Cents/lb
+2024,"Quarter 1, January-March",13,All-fresh beef retail value,784.2,Cents/lb
+2024,"Quarter 2, April-June",14,All-fresh beef retail value,796.8,Cents/lb
+2024,"Quarter 3, July-September",15,All-fresh beef retail value,817.2,Cents/lb
+2024,"Quarter 4, October-December",16,All-fresh beef retail value,807.0,Cents/lb
+2025,"Quarter 1, January-March",13,All-fresh beef retail value,829.2,Cents/lb
+2025,"Quarter 2, April-June",14,All-fresh beef retail value,851.3,Cents/lb
+2025,"Quarter 3, July-September",15,All-fresh beef retail value,912.1,Cents/lb
+2025,"Quarter 4, October-December",16,All-fresh beef retail value,944.2,Cents/lb
+2026,"Quarter 1, January-March",13,All-fresh beef retail value,957.8,Cents/lb
+2026,"Quarter 2, April-June",14,All-fresh beef retail value,971.9,Cents/lb
+2026,"Quarter 3, July-September",15,All-fresh beef retail value,968.5,Cents/lb
+2024,December,12,All-fresh beef retail value,807.8,Cents/lb
+2025,January,1,All-fresh beef retail value,815.0,Cents/lb
+2025,February,2,All-fresh beef retail value,831.6,Cents/lb
+2025,March,3,All-fresh beef retail value,842.2,Cents/lb
+2025,April,4,All-fresh beef retail value,850.1,Cents/lb
+2025,May,5,All-fresh beef retail value,840.6,Cents/lb
+2025,June,6,All-fresh beef retail value,863.1,Cents/lb
+2025,July,7,All-fresh beef retail value,890.3,Cents/lb
+2025,August,8,All-fresh beef retail value,918.2,Cents/lb
+2025,September,9,All-fresh beef retail value,926.7,Cents/lb
+2025,October,10,All-fresh beef retail value,936.4,Cents/lb
+2025,November,11,All-fresh beef retail value,950.1,Cents/lb
+2025,December,12,All-fresh beef retail value,957.9,Cents/lb
+2026,January,1,All-fresh beef retail value,946.7,Cents/lb
+2026,February,2,All-fresh beef retail value,969.0,Cents/lb
+2026,March,3,All-fresh beef retail value,960.9,Cents/lb
+2026,April,4,All-fresh beef retail value,999.3,Cents/lb
+2026,May,5,All-fresh beef retail value,951.1,Cents/lb
+2026,June,6,All-fresh beef retail value,966.1,Cents/lb
+2026,July,7,All-fresh beef retail value,975.1,Cents/lb
+2026,August,8,All-fresh beef retail value,966.3,Cents/lb
+2026,September,9,All-fresh beef retail value,946.8,Cents/lb
+2026,October,10,All-fresh beef retail value,943.9,Cents/lb
+2026,November,11,All-fresh beef retail value,952.4,Cents/lb
+,,,,,
