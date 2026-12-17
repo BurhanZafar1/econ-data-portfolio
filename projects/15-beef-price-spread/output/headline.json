@@ -30,5 +30,93 @@
     "2020-05": 0.1631,
     "2020-07": 0.1,
     "1975-05": 0.0996
+  },
+  "real_terms": {
+    "base_month": "2026-11",
+    "cpi_series": "CPIAUCSL",
+    "cpi_months_filled": [
+      "2025-10"
+    ],
+    "price_level_ratio_first_to_last_month": 8.897,
+    "ratio_last_period_to_first_period_nominal": {
+      "retail": 5.6094,
+      "net_farm": 4.0843,
+      "farm_to_wholesale": 4.7746,
+      "wholesale_to_retail": 9.9366,
+      "farm_to_retail": 8.2554
+    },
+    "ratio_last_period_to_first_period_real": {
+      "retail": 0.9806,
+      "net_farm": 0.7022,
+      "farm_to_wholesale": 0.8685,
+      "wholesale_to_retail": 1.7699,
+      "farm_to_retail": 1.4703
+    },
+    "change_last_period_less_first_period_real_cents": {
+      "retail": -18.13,
+      "net_farm": -177.02,
+      "farm_to_wholesale": -14.76,
+      "wholesale_to_retail": 173.66,
+      "farm_to_retail": 158.89
+    },
+    "lowest_period_real": {
+      "retail": {
+        "first_month": "1990-01",
+        "value": 642.64
+      },
+      "net_farm": {
+        "first_month": "2000-01",
+        "value": 307.69
+      }
+    },
+    "monthly_high_real": {
+      "retail": {
+        "month": "1973-09",
+        "value": 1115.28
+      },
+      "net_farm": {
+        "month": "1973-08",
+        "value": 863.97
+      },
+      "farm_to_retail": {
+        "month": "2020-06",
+        "value": 683.3
+      }
+    },
+    "monthly_low_real": {
+      "retail": {
+        "month": "1998-09",
+        "value": 565.5
+      },
+      "net_farm": {
+        "month": "2002-08",
+        "value": 252.02
+      },
+      "farm_to_retail": {
+        "month": "1973-08",
+        "value": 250.27
+      }
+    },
+    "highest_years_real_retail": {
+      "1973": 1060.13,
+      "1979": 1034.08,
+      "2026": 1032.52,
+      "1974": 984.97
+    },
+    "highest_years_real_net_farm": {
+      "1973": 719.61,
+      "1979": 658.9,
+      "1974": 628.87,
+      "1975": 622.22
+    },
+    "latest_year_real": {
+      "retail": 1032.52,
+      "net_farm": 537.56,
+      "farm_to_wholesale": 34.97,
+      "wholesale_to_retail": 459.99,
+      "farm_to_retail": 494.96
+    },
+    "wholesale_to_retail_trend_real_cents_per_year": 3.397,
+    "wholesale_to_retail_trend_nominal_cents_per_year": 6.047
   }
 }

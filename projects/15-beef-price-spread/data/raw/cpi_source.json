@@ -1,0 +1,14 @@
+{
+  "source": "US Bureau of Labor Statistics, via FRED (Federal Reserve Bank of St. Louis)",
+  "series": "CPIAUCSL",
+  "source_page": "https://fred.stlouisfed.org/series/CPIAUCSL",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+  "retrieved": "2026-12-16",
+  "download_sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080",
+  "rows": 959,
+  "first_month": "1947-01",
+  "last_month": "2026-11",
+  "blank_months": [
+    "2025-10"
+  ]
+}

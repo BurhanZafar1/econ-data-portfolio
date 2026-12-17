@@ -19,7 +19,13 @@ USDA Economic Research Service, Meat Price Spreads, downloaded 2026-12-14 (the E
 
 The panel has 683 months, 1970-01 to 2026-11, none missing. In the 13 months that both files cover, the largest difference between them is 0.08 cent a pound, which is rounding (the current file is rounded to 0.1 cent). `run.py` stops if the two files disagree by more than 0.11 cent.
 
-All values are in nominal cents per pound of retail equivalent. Each stage is expressed per pound of beef sold at retail, so the values can be subtracted from each other.
+One more series is the deflator for the section on real terms. The source is the US Bureau of Labor Statistics and the file comes from FRED, downloaded 2026-12-16.
+
+* `CPIAUCSL`: Consumer Price Index for All Urban Consumers, all items, US city average, seasonally adjusted, 1982 to 1984 = 100. https://fred.stlouisfed.org/series/CPIAUCSL
+
+`get_cpi.py` refreshes it into `data/raw/CPIAUCSL.csv`; the URL, retrieval date and SHA-256 are in `data/raw/cpi_source.json`. The CPI has no value for 2025-10. The file as downloaded has that month blank, and the federal government shutdown of that autumn is the likely reason. The project fills that one month with the geometric mean of 2025-09 and 2025-11, as project 14 does, and records the fill in `output/headline.json`.
+
+All values are in nominal cents per pound of retail equivalent unless a table says otherwise. Each stage is expressed per pound of beef sold at retail, so the values can be subtracted from each other.
 
 * Retail value: the average value at the grocery store of the cuts from a Choice steer.
 * Wholesale value: the value of the boxed beef the packer sells.
@@ -38,7 +44,8 @@ All values are in nominal cents per pound of retail equivalent. Each stage is ex
 
    with $\Delta f^{+} = \max(\Delta f, 0)$ and $\Delta f^{-} = \min(\Delta f, 0)$. The sum of the $\beta^{+}_k$ is the long run elasticity of the retail value to a rise in the farm value, and the sum of the $\beta^{-}_k$ the elasticity to a fall. Running sums over the first months give the response after 0, 1, 2 and more months.
 3. **Uncertainty.** Newey and West (1987) standard errors, written out in numpy and checked against statsmodels in a test. The test of equal response to rises and falls uses a t reference distribution.
-4. **Checks.** The same regression with lags of 3 and 12 months, on 1970 to 1999 and 2000 onward separately, without the retail changes of 2020, and in cents in place of logs.
+4. **Real terms.** Each month's values are multiplied by the CPI of the last month of the sample and divided by the CPI of their own month, which states them in cents of 2026-11. Every value of a month is scaled by the same factor, so the three parts still add up and the shares do not change. Only the cents columns of the period table are repeated.
+5. **Checks.** The same regression with lags of 3 and 12 months, on 1970 to 1999 and 2000 onward separately, without the retail changes of 2020, and in cents in place of logs.
 
 ## How to run
 
@@ -47,8 +54,9 @@ cd projects/15-beef-price-spread
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.11+ (tested on 3.13)
 pip install -r requirements.txt
 python run.py      # rewrites output/: every table, chart and number below
-pytest             # 22 tests: hand calculations, exact recovery, statsmodels cross-check
+pytest             # 35 tests: hand calculations, exact recovery, statsmodels cross-check
 python get_data.py # optional: download the latest ERS release
+python get_cpi.py  # optional: download the latest CPI from FRED
 ```
 
 `run.py` stops if any sanity check fails.
@@ -75,6 +83,30 @@ Means of monthly values, nominal cents per retail pound (`output/summary_by_peri
 * **The farm share has since recovered.** It averaged 53.5 percent in 2025 and 52.0 percent in the first 11 months of 2026, while the farm to wholesale share fell to 3.4 percent in 2026, the lowest yearly figure in the data. Cattle have been expensive relative to boxed beef.
 
 ![Value at three stages](output/fig1_values.png)
+
+### The same values in real terms
+
+The cents columns above mix beef with the general price level: consumer prices rose by a factor of 8.9 between 1970-01 and 2026-11. Here every month is converted to 2026-11 cents with the CPI: real value = nominal value × CPI in 2026-11 ÷ CPI in that month. Means of monthly values, 2026-11 cents per retail pound (`output/summary_by_period_real.csv`):
+
+| Period | Retail value | Wholesale value | Net farm value | Farm to wholesale spread | Wholesale to retail spread | Farm to retail spread |
+|---|---|---|---|---|---|---|
+| 1970 to 1979 | 932.3 | 706.8 | 594.5 | 112.3 | 225.6 | 337.8 |
+| 1980 to 1989 | 777.4 | 531.6 | 457.4 | 74.3 | 245.8 | 320.1 |
+| 1990 to 1999 | 642.6 | 387.8 | 337.5 | 50.3 | 254.8 | 305.1 |
+| 2000 to 2009 | 667.1 | 371.8 | 307.7 | 64.1 | 295.3 | 359.4 |
+| 2010 to 2019 | 789.0 | 446.0 | 379.8 | 66.2 | 343.0 | 409.2 |
+| 2020-01 to 2026-11 | 914.2 | 515.0 | 417.5 | 97.5 | 399.2 | 496.7 |
+
+![Value at three stages in real terms](output/fig4_real_values.png)
+
+* **Beef at the store costs about what it did in the 1970s.** In nominal cents the retail value since 2020 is 5.6 times its 1970s mean. In 2026-11 cents it is 0.98 times: 914 against 932. In between it fell by 31 percent, to 643 in the 1990s, and has risen in each period since.
+* **The farm value has not come back.** The real net farm value fell by 48 percent between the 1970s and the 2000s, from 595 to 308, and its mean since 2020 is 418, which is 70 percent of the 1970s level. The retail value is 18 cents lower than in the 1970s and the farm value 177 cents lower.
+* **The wholesale to retail spread has risen in every period.** It went from 226 to 399 real cents, a factor of 1.77, and a straight line through the monthly series rises 3.4 real cents a year (a description of the series, with no test attached). The fall in the farm value (177 cents) and the rise in this spread (174 cents) are almost the same size, which is the shift in shares above seen in constant cents.
+* **The farm to wholesale spread fell and came back.** It was 112 real cents in the 1970s, 50 in the 1990s and 98 since 2020. The last figure is pulled up by 2020 and 2021, when the yearly means were 160 and 195. In the first 11 months of 2026 it is 35, the lowest year in the data.
+* **2025 and 2026 are high years at every stage but the packer's.** The real retail value averaged 1,033 in the first 11 months of 2026, the third highest year after 1973 (1,060) and 1979 (1,034). The real net farm value was 525 in 2025 and 538 in 2026, the highest since 1980 and still below every year from 1970 to 1975. The highest single months remain 1973-09 for the retail value (1,115) and 1973-08 for the farm value (864).
+* **What the deflator does and does not do.** The CPI measures what consumers pay for everything they buy. It makes cents of different years comparable in purchasing power. It is not an index of the costs of packing or retailing, such as labor, energy and transport, so a real spread is not a spread after costs. Beef is itself a small part of the CPI. The CPI is seasonally adjusted and revised and the beef values are not seasonally adjusted, which matters little for means over years. One month (2025-10) is interpolated.
+
+Every number in this section is in `output/summary_by_period_real.csv`, `output/yearly_real.csv` or under `real_terms` in `output/headline.json`. The monthly real values and the CPI are in `output/monthly_spreads_real.csv`.
 
 ### Pass through of the farm value to the retail value
 
@@ -107,7 +139,7 @@ Response of the retail value after 0, 1, 2 and 6 months, all months (`output/cum
 ## Limits
 
 * **Spreads are not profits.** A spread is the gross margin of a whole stage and covers labor, transport, energy, packaging, shrink and profit. A wider wholesale to retail spread can reflect higher costs or more services sold with the beef, and this project cannot tell those apart.
-* **Nominal values.** The spreads in cents are not adjusted for inflation, so the cents columns of the period table show growth that is partly the general price level. The shares and the log regression do not depend on the price level.
+* **Nominal values in the main tables.** The first period table and the regression in cents are not adjusted for inflation. The section on real terms repeats the period table in 2026-11 cents with the CPI, which is a consumer price index and not an index of packing or retailing costs. The shares do not depend on the price level, and the pass through regressions are run on nominal values only.
 * **The regression describes timing, not cause.** The farm value and the retail value both respond to consumer demand, so part of the measured pass through is common movement. The farm value is treated as given, which is a simplification.
 * **Constructed series.** ERS builds the three values from national average prices and conversion factors between live weight, wholesale weight and retail weight, described in the documentation on the ERS page. They are summary measures and not the prices of any one firm.
 * **Choice beef only.** Results need not hold for ground beef from cull cows, for pork or for poultry. The historical file also holds pork and broilers, which are not used here.
@@ -119,4 +151,5 @@ Response of the retail value after 0, 1, 2 and 6 months, all months (`output/cum
 * Newey, W. K. and West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica 55(3).
 * Newey, W. K. and West, K. D. (1994). Automatic lag selection in covariance matrix estimation. Review of Economic Studies 61(4).
 * Peltzman, S. (2000). Prices rise faster than they fall. Journal of Political Economy 108(3).
+* US Bureau of Labor Statistics. Consumer Price Index for All Urban Consumers: All Items in US City Average (CPIAUCSL), retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/CPIAUCSL
 * USDA Economic Research Service. Meat Price Spreads, data and documentation. https://www.ers.usda.gov/data-products/meat-price-spreads

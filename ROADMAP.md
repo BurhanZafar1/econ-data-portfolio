@@ -17,7 +17,7 @@ Started 2026-12-08.
 - [ ] 9. New project: discounted cash flow valuation of one public oilseed processor from SEC filings, with the crush margin from project 14 as the margin driver and a sensitivity table. Needs SEC EDGAR access.
 - [ ] 10. Link project 14 margins to reported segment operating profit of a public processor, quarter by quarter. Needs SEC EDGAR access.
 - [ ] 29. Project 14: repeat the biofuel comparison with the quantity of soybean oil used as biofuel feedstock (EIA Monthly Biofuels Capacity and Feedstocks Update) in place of total production.
-- [ ] 30. Project 15: express the beef spreads in real cents with the CPI, reusing the fill for the missing 2025-10 value from project 14, and repeat the period table.
+- [x] 30. Project 15: express the beef spreads in real cents with the CPI, reusing the fill for the missing 2025-10 value from project 14, and repeat the period table (2026-12-16: in 2026-11 cents the retail value since 2020 is 0.98 times its 1970s mean while the net farm value is 0.70 times; the wholesale to retail spread rose in every period, from 226 to 399 real cents, by about as much as the farm value fell).
 - [ ] 31. Project 15: repeat the shares and the pass through regression for pork from the same ERS historical file and compare with beef.
 
 ## Finance and valuation
@@ -49,6 +49,7 @@ Started 2026-12-08.
 
 ## Notes
 
+* FRED (`fred.stlouisfed.org/graph/fredgraph.csv`) was reachable with Python's urllib on 2026-12-16; `CPIAUCSL` then ran through 2026-11 with 2025-10 still blank.
 * SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
 * FRED, the World Bank API and USDA sites were reachable on 2026-12-08.
 * The World Bank Pink Sheet workbook downloaded with curl on 2026-12-09 but its file server returned HTTP 403 to Python's urllib, so `get_pink_sheet.py` in project 14 reads a workbook downloaded by hand.

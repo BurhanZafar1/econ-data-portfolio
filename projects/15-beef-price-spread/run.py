@@ -25,7 +25,8 @@ from beef_spread.passthrough import (  # noqa: E402
     log_changes,
     pass_through_table,
 )
-from beef_spread.spread import SHARE_COLUMNS, add_spreads, share_change, summary_by_period  # noqa: E402
+from beef_spread.real import CENTS_COLUMNS, CPI_SERIES, deflate_spreads, fill_gaps, load_cpi, trend_per_year  # noqa: E402
+from beef_spread.spread import SHARE_COLUMNS, add_spreads, period_label, share_change, summary_by_period  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 OUTPUT = ROOT / "output"
@@ -84,6 +85,81 @@ def figure_shares(spreads: pd.DataFrame) -> None:
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(OUTPUT / "fig2_shares.png", dpi=150)
     plt.close(fig)
+
+
+def figure_real(real: pd.DataFrame, base_month: str) -> None:
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    x = real.index.to_timestamp()
+    for column, label in [("retail", "Retail value"), ("wholesale", "Wholesale value"), ("net_farm", "Net farm value")]:
+        ax.plot(x, real[column], label=label, linewidth=1.3)
+    ax.set_ylim(bottom=0)
+    ax.set_ylabel(f"{base_month} cents per pound of retail equivalent")
+    ax.set_title("Choice beef: value at three stages in real terms, monthly")
+    ax.legend(frameon=False, loc="lower left")
+    ax.grid(alpha=0.3)
+    fig.text(
+        0.01,
+        0.01,
+        f"Sources: USDA ERS Meat Price Spreads; BLS consumer price index ({CPI_SERIES}) via FRED.",
+        fontsize=8,
+    )
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(OUTPUT / "fig4_real_values.png", dpi=150)
+    plt.close(fig)
+
+
+def real_terms(spreads: pd.DataFrame, by_period: pd.DataFrame) -> dict:
+    """Period table, chart and headline numbers in cents of the last month."""
+    base_month = str(spreads.index.max())
+    cpi, filled_months = fill_gaps(load_cpi(RAW / f"{CPI_SERIES}.csv").loc[str(spreads.index.min()) :])
+    real = deflate_spreads(spreads, cpi, base_month)
+
+    # Sanity checks: deflating keeps the identity and the shares, and changes nothing in the base month.
+    parts = real["net_farm"] + real["farm_to_wholesale"] + real["wholesale_to_retail"]
+    assert np.allclose(parts, real["retail"], atol=1e-9)
+    assert np.allclose(real[SHARE_COLUMNS], spreads[SHARE_COLUMNS], atol=1e-12)
+    assert np.allclose(real.loc[base_month, CENTS_COLUMNS], spreads.loc[base_month, CENTS_COLUMNS])
+
+    real[[*CENTS_COLUMNS, "cpi"]].to_csv(OUTPUT / "monthly_spreads_real.csv", float_format="%.4f")
+    real_by_period = summary_by_period(real, PERIODS)
+    real_by_period.insert(2, "wholesale", real.groupby([period_label(m, PERIODS) for m in real.index], sort=False)["wholesale"].mean())
+    assert np.allclose(real_by_period[SHARE_COLUMNS], by_period[SHARE_COLUMNS], atol=1e-12)
+    real_by_period.to_csv(OUTPUT / "summary_by_period_real.csv", float_format="%.4f")
+    yearly = real[CENTS_COLUMNS].groupby(real.index.year).mean()
+    yearly.index.name = "year"
+    yearly.insert(0, "months", real.groupby(real.index.year).size())
+    yearly.to_csv(OUTPUT / "yearly_real.csv", float_format="%.4f")
+    figure_real(real, base_month)
+
+    first, last = real_by_period.iloc[0], real_by_period.iloc[-1]
+    nominal_first, nominal_last = by_period.iloc[0], by_period.iloc[-1]
+    columns = ["retail", "net_farm", "farm_to_wholesale", "wholesale_to_retail", "farm_to_retail"]
+    print()
+    print(real_by_period.round(3).to_string())
+    return {
+        "base_month": base_month,
+        "cpi_series": CPI_SERIES,
+        "cpi_months_filled": [str(m) for m in filled_months],
+        "price_level_ratio_first_to_last_month": round(float(cpi.iloc[-1] / cpi.iloc[0]), 4),
+        "ratio_last_period_to_first_period_nominal": {c: round(float(nominal_last[c] / nominal_first[c]), 4) for c in columns},
+        "ratio_last_period_to_first_period_real": {c: round(float(last[c] / first[c]), 4) for c in columns},
+        "change_last_period_less_first_period_real_cents": {c: round(float(last[c] - first[c]), 2) for c in columns},
+        "lowest_period_real": {
+            c: {"first_month": str(real_by_period[c].idxmin()), "value": round(float(real_by_period[c].min()), 2)}
+            for c in ["retail", "net_farm"]
+        },
+        "monthly_high_real": {
+            c: {"month": str(real[c].idxmax()), "value": round(float(real[c].max()), 2)} for c in ["retail", "net_farm", "farm_to_retail"]
+        },
+        "monthly_low_real": {
+            c: {"month": str(real[c].idxmin()), "value": round(float(real[c].min()), 2)} for c in ["retail", "net_farm", "farm_to_retail"]
+        },
+        "highest_years_real_retail": {str(k): round(float(v), 2) for k, v in yearly["retail"].nlargest(4).items()},
+        "highest_years_real_net_farm": {str(k): round(float(v), 2) for k, v in yearly["net_farm"].nlargest(4).items()},
+        "latest_year_real": {c: round(float(yearly[c].iloc[-1]), 2) for c in columns},
+        "wholesale_to_retail_trend_real_cents_per_year": round(trend_per_year(real["wholesale_to_retail"]), 3),
+        "wholesale_to_retail_trend_nominal_cents_per_year": round(trend_per_year(spreads["wholesale_to_retail"]), 3),
+    }
 
 
 def figure_response(response: pd.DataFrame, title: str) -> None:
@@ -178,6 +254,9 @@ def main() -> None:
     (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
 
     figure_values(spreads)
+    real_headline = real_terms(spreads, by_period)
+    headline["real_terms"] = real_headline
+    (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
     figure_shares(spreads)
     figure_response(response, f"Retail response to a farm value change, {panel.index.min()} to {panel.index.max()}")
 
