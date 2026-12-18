@@ -1,0 +1,505 @@
+Year,Period,Period_Number,Data_Item,Value,Units
+2020,Annual,17,Pork retail value,402.9,Cents per pound of retail equivalent
+2021,Annual,17,Pork retail value,450.4,Cents per pound of retail equivalent
+2022,Annual,17,Pork retail value,489.7,Cents per pound of retail equivalent
+2023,Annual,17,Pork retail value,480.9,Cents per pound of retail equivalent
+2024,Annual,17,Pork retail value,487.3,Cents per pound of retail equivalent
+2025,Annual,17,Pork retail value,494.7,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork retail value,491.3,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork retail value,478.0,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork retail value,487.1,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork retail value,492.5,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork retail value,491.8,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork retail value,491.0,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork retail value,491.1,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork retail value,503.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork retail value,493.4,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork retail value,490.5,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork retail value,491.7,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork retail value,488.8,Cents per pound of retail equivalent
+2024,December,12,Pork retail value,488.3,Cents per pound of retail equivalent
+2025,January,1,Pork retail value,494.5,Cents per pound of retail equivalent
+2025,February,2,Pork retail value,483.8,Cents per pound of retail equivalent
+2025,March,3,Pork retail value,495.1,Cents per pound of retail equivalent
+2025,April,4,Pork retail value,490.7,Cents per pound of retail equivalent
+2025,May,5,Pork retail value,490.5,Cents per pound of retail equivalent
+2025,June,6,Pork retail value,492.2,Cents per pound of retail equivalent
+2025,July,7,Pork retail value,500.9,Cents per pound of retail equivalent
+2025,August,8,Pork retail value,500.5,Cents per pound of retail equivalent
+2025,September,9,Pork retail value,508.0,Cents per pound of retail equivalent
+2025,October,10,Pork retail value,502.2,Cents per pound of retail equivalent
+2025,November,11,Pork retail value,492.5,Cents per pound of retail equivalent
+2025,December,12,Pork retail value,485.6,Cents per pound of retail equivalent
+2026,January,1,Pork retail value,494.5,Cents per pound of retail equivalent
+2026,February,2,Pork retail value,490.0,Cents per pound of retail equivalent
+2026,March,3,Pork retail value,487.1,Cents per pound of retail equivalent
+2026,April,4,Pork retail value,489.2,Cents per pound of retail equivalent
+2026,May,5,Pork retail value,494.1,Cents per pound of retail equivalent
+2026,June,6,Pork retail value,491.8,Cents per pound of retail equivalent
+2026,July,7,Pork retail value,488.8,Cents per pound of retail equivalent
+2026,August,8,Pork retail value,488.7,Cents per pound of retail equivalent
+2026,September,9,Pork retail value,492.6,Cents per pound of retail equivalent
+2026,October,10,Pork retail value,485.5,Cents per pound of retail equivalent
+2026,November,11,Pork retail value,474.8,Cents per pound of retail equivalent
+2020,Annual,17,Pork wholesale value,147.4,Cents per pound of retail equivalent
+2021,Annual,17,Pork wholesale value,200.9,Cents per pound of retail equivalent
+2022,Annual,17,Pork wholesale value,199.9,Cents per pound of retail equivalent
+2023,Annual,17,Pork wholesale value,166.8,Cents per pound of retail equivalent
+2024,Annual,17,Pork wholesale value,179.2,Cents per pound of retail equivalent
+2025,Annual,17,Pork wholesale value,195.8,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork wholesale value,156.6,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork wholesale value,170.7,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork wholesale value,182.5,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork wholesale value,184.0,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork wholesale value,179.7,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork wholesale value,184.3,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork wholesale value,196.2,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork wholesale value,220.3,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork wholesale value,182.2,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork wholesale value,177.8,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork wholesale value,170.6,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork wholesale value,168.9,Cents per pound of retail equivalent
+2024,December,12,Pork wholesale value,172.2,Cents per pound of retail equivalent
+2025,January,1,Pork wholesale value,175.9,Cents per pound of retail equivalent
+2025,February,2,Pork wholesale value,191.4,Cents per pound of retail equivalent
+2025,March,3,Pork wholesale value,187.7,Cents per pound of retail equivalent
+2025,April,4,Pork wholesale value,183.0,Cents per pound of retail equivalent
+2025,May,5,Pork wholesale value,189.6,Cents per pound of retail equivalent
+2025,June,6,Pork wholesale value,219.4,Cents per pound of retail equivalent
+2025,July,7,Pork wholesale value,222.3,Cents per pound of retail equivalent
+2025,August,8,Pork wholesale value,220.8,Cents per pound of retail equivalent
+2025,September,9,Pork wholesale value,217.3,Cents per pound of retail equivalent
+2025,October,10,Pork wholesale value,192.6,Cents per pound of retail equivalent
+2025,November,11,Pork wholesale value,178.0,Cents per pound of retail equivalent
+2025,December,12,Pork wholesale value,175.1,Cents per pound of retail equivalent
+2026,January,1,Pork wholesale value,173.3,Cents per pound of retail equivalent
+2026,February,2,Pork wholesale value,176.9,Cents per pound of retail equivalent
+2026,March,3,Pork wholesale value,183.2,Cents per pound of retail equivalent
+2026,April,4,Pork wholesale value,174.8,Cents per pound of retail equivalent
+2026,May,5,Pork wholesale value,167.9,Cents per pound of retail equivalent
+2026,June,6,Pork wholesale value,168.2,Cents per pound of retail equivalent
+2026,July,7,Pork wholesale value,172.1,Cents per pound of retail equivalent
+2026,August,8,Pork wholesale value,182.6,Cents per pound of retail equivalent
+2026,September,9,Pork wholesale value,154.9,Cents per pound of retail equivalent
+2026,October,10,Pork wholesale value,131.9,Cents per pound of retail equivalent
+2026,November,11,Pork wholesale value,113.4,Cents per pound of retail equivalent
+2020,Annual,17,Pork gross farm value,80.7,Cents per pound of retail equivalent
+2021,Annual,17,Pork gross farm value,125.8,Cents per pound of retail equivalent
+2022,Annual,17,Pork gross farm value,133.0,Cents per pound of retail equivalent
+2023,Annual,17,Pork gross farm value,109.5,Cents per pound of retail equivalent
+2024,Annual,17,Pork gross farm value,115.1,Cents per pound of retail equivalent
+2025,Annual,17,Pork gross farm value,127.9,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork gross farm value,100.2,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork gross farm value,102.6,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork gross farm value,122.5,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork gross farm value,119.1,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork gross farm value,116.0,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork gross farm value,116.9,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork gross farm value,129.2,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork gross farm value,144.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork gross farm value,121.3,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork gross farm value,120.6,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork gross farm value,126.8,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork gross farm value,127.0,Cents per pound of retail equivalent
+2024,December,12,Pork gross farm value,113.8,Cents per pound of retail equivalent
+2025,January,1,Pork gross farm value,111.0,Cents per pound of retail equivalent
+2025,February,2,Pork gross farm value,119.4,Cents per pound of retail equivalent
+2025,March,3,Pork gross farm value,120.6,Cents per pound of retail equivalent
+2025,April,4,Pork gross farm value,117.7,Cents per pound of retail equivalent
+2025,May,5,Pork gross farm value,127.2,Cents per pound of retail equivalent
+2025,June,6,Pork gross farm value,142.8,Cents per pound of retail equivalent
+2025,July,7,Pork gross farm value,146.2,Cents per pound of retail equivalent
+2025,August,8,Pork gross farm value,145.1,Cents per pound of retail equivalent
+2025,September,9,Pork gross farm value,140.9,Cents per pound of retail equivalent
+2025,October,10,Pork gross farm value,130.1,Cents per pound of retail equivalent
+2025,November,11,Pork gross farm value,118.8,Cents per pound of retail equivalent
+2025,December,12,Pork gross farm value,115.1,Cents per pound of retail equivalent
+2026,January,1,Pork gross farm value,115.0,Cents per pound of retail equivalent
+2026,February,2,Pork gross farm value,121.1,Cents per pound of retail equivalent
+2026,March,3,Pork gross farm value,125.8,Cents per pound of retail equivalent
+2026,April,4,Pork gross farm value,125.4,Cents per pound of retail equivalent
+2026,May,5,Pork gross farm value,126.6,Cents per pound of retail equivalent
+2026,June,6,Pork gross farm value,128.3,Cents per pound of retail equivalent
+2026,July,7,Pork gross farm value,132.4,Cents per pound of retail equivalent
+2026,August,8,Pork gross farm value,129.8,Cents per pound of retail equivalent
+2026,September,9,Pork gross farm value,118.4,Cents per pound of retail equivalent
+2026,October,10,Pork gross farm value,104.1,Cents per pound of retail equivalent
+2026,November,11,Pork gross farm value,85.9,Cents per pound of retail equivalent
+2020,Annual,17,Pork byproduct allowance,6.2,Cents per pound of retail equivalent
+2021,Annual,17,Pork byproduct allowance,9.8,Cents per pound of retail equivalent
+2022,Annual,17,Pork byproduct allowance,11.6,Cents per pound of retail equivalent
+2023,Annual,17,Pork byproduct allowance,10.2,Cents per pound of retail equivalent
+2024,Annual,17,Pork byproduct allowance,8.7,Cents per pound of retail equivalent
+2025,Annual,17,Pork byproduct allowance,9.2,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork byproduct allowance,9.5,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork byproduct allowance,7.7,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork byproduct allowance,8.9,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork byproduct allowance,9.1,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork byproduct allowance,8.9,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork byproduct allowance,8.5,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork byproduct allowance,9.0,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork byproduct allowance,9.7,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork byproduct allowance,9.6,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork byproduct allowance,9.1,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork byproduct allowance,11.1,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork byproduct allowance,11.6,Cents per pound of retail equivalent
+2024,December,12,Pork byproduct allowance,9.0,Cents per pound of retail equivalent
+2025,January,1,Pork byproduct allowance,8.5,Cents per pound of retail equivalent
+2025,February,2,Pork byproduct allowance,8.4,Cents per pound of retail equivalent
+2025,March,3,Pork byproduct allowance,8.5,Cents per pound of retail equivalent
+2025,April,4,Pork byproduct allowance,8.7,Cents per pound of retail equivalent
+2025,May,5,Pork byproduct allowance,9.0,Cents per pound of retail equivalent
+2025,June,6,Pork byproduct allowance,9.4,Cents per pound of retail equivalent
+2025,July,7,Pork byproduct allowance,9.6,Cents per pound of retail equivalent
+2025,August,8,Pork byproduct allowance,9.8,Cents per pound of retail equivalent
+2025,September,9,Pork byproduct allowance,9.5,Cents per pound of retail equivalent
+2025,October,10,Pork byproduct allowance,10.1,Cents per pound of retail equivalent
+2025,November,11,Pork byproduct allowance,9.8,Cents per pound of retail equivalent
+2025,December,12,Pork byproduct allowance,9.0,Cents per pound of retail equivalent
+2026,January,1,Pork byproduct allowance,8.7,Cents per pound of retail equivalent
+2026,February,2,Pork byproduct allowance,9.2,Cents per pound of retail equivalent
+2026,March,3,Pork byproduct allowance,9.5,Cents per pound of retail equivalent
+2026,April,4,Pork byproduct allowance,10.4,Cents per pound of retail equivalent
+2026,May,5,Pork byproduct allowance,11.3,Cents per pound of retail equivalent
+2026,June,6,Pork byproduct allowance,11.6,Cents per pound of retail equivalent
+2026,July,7,Pork byproduct allowance,11.6,Cents per pound of retail equivalent
+2026,August,8,Pork byproduct allowance,11.2,Cents per pound of retail equivalent
+2026,September,9,Pork byproduct allowance,11.7,Cents per pound of retail equivalent
+2026,October,10,Pork byproduct allowance,11.5,Cents per pound of retail equivalent
+2026,November,11,Pork byproduct allowance,10.3,Cents per pound of retail equivalent
+2020,Annual,17,Pork net farm value,74.5,Cents per pound of retail equivalent
+2021,Annual,17,Pork net farm value,116.0,Cents per pound of retail equivalent
+2022,Annual,17,Pork net farm value,121.4,Cents per pound of retail equivalent
+2023,Annual,17,Pork net farm value,99.3,Cents per pound of retail equivalent
+2024,Annual,17,Pork net farm value,106.4,Cents per pound of retail equivalent
+2025,Annual,17,Pork net farm value,118.7,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork net farm value,90.7,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork net farm value,94.9,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork net farm value,113.6,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork net farm value,110.0,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork net farm value,107.1,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork net farm value,108.4,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork net farm value,120.2,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork net farm value,134.4,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork net farm value,111.7,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork net farm value,111.5,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork net farm value,115.7,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork net farm value,115.4,Cents per pound of retail equivalent
+2024,December,12,Pork net farm value,104.8,Cents per pound of retail equivalent
+2025,January,1,Pork net farm value,102.5,Cents per pound of retail equivalent
+2025,February,2,Pork net farm value,111.0,Cents per pound of retail equivalent
+2025,March,3,Pork net farm value,112.1,Cents per pound of retail equivalent
+2025,April,4,Pork net farm value,109.0,Cents per pound of retail equivalent
+2025,May,5,Pork net farm value,118.2,Cents per pound of retail equivalent
+2025,June,6,Pork net farm value,133.4,Cents per pound of retail equivalent
+2025,July,7,Pork net farm value,136.6,Cents per pound of retail equivalent
+2025,August,8,Pork net farm value,135.3,Cents per pound of retail equivalent
+2025,September,9,Pork net farm value,131.4,Cents per pound of retail equivalent
+2025,October,10,Pork net farm value,120.0,Cents per pound of retail equivalent
+2025,November,11,Pork net farm value,109.0,Cents per pound of retail equivalent
+2025,December,12,Pork net farm value,106.1,Cents per pound of retail equivalent
+2026,January,1,Pork net farm value,106.3,Cents per pound of retail equivalent
+2026,February,2,Pork net farm value,111.9,Cents per pound of retail equivalent
+2026,March,3,Pork net farm value,116.3,Cents per pound of retail equivalent
+2026,April,4,Pork net farm value,115.0,Cents per pound of retail equivalent
+2026,May,5,Pork net farm value,115.3,Cents per pound of retail equivalent
+2026,June,6,Pork net farm value,116.7,Cents per pound of retail equivalent
+2026,July,7,Pork net farm value,120.8,Cents per pound of retail equivalent
+2026,August,8,Pork net farm value,118.6,Cents per pound of retail equivalent
+2026,September,9,Pork net farm value,106.7,Cents per pound of retail equivalent
+2026,October,10,Pork net farm value,92.6,Cents per pound of retail equivalent
+2026,November,11,Pork net farm value,75.6,Cents per pound of retail equivalent
+2020,Annual,17,Pork price spread: farm to retail,328.4,Cents per pound of retail equivalent
+2021,Annual,17,Pork price spread: farm to retail,334.4,Cents per pound of retail equivalent
+2022,Annual,17,Pork price spread: farm to retail,368.3,Cents per pound of retail equivalent
+2023,Annual,17,Pork price spread: farm to retail,381.6,Cents per pound of retail equivalent
+2024,Annual,17,Pork price spread: farm to retail,380.9,Cents per pound of retail equivalent
+2025,Annual,17,Pork price spread: farm to retail,376.0,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork price spread: farm to retail,400.6,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork price spread: farm to retail,383.1,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork price spread: farm to retail,373.5,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork price spread: farm to retail,382.5,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork price spread: farm to retail,384.7,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork price spread: farm to retail,382.6,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork price spread: farm to retail,370.9,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork price spread: farm to retail,368.7,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork price spread: farm to retail,381.7,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork price spread: farm to retail,379.0,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork price spread: farm to retail,376.0,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork price spread: farm to retail,373.4,Cents per pound of retail equivalent
+2024,December,12,Pork price spread: farm to retail,383.5,Cents per pound of retail equivalent
+2025,January,1,Pork price spread: farm to retail,392.0,Cents per pound of retail equivalent
+2025,February,2,Pork price spread: farm to retail,372.8,Cents per pound of retail equivalent
+2025,March,3,Pork price spread: farm to retail,383.0,Cents per pound of retail equivalent
+2025,April,4,Pork price spread: farm to retail,381.7,Cents per pound of retail equivalent
+2025,May,5,Pork price spread: farm to retail,372.3,Cents per pound of retail equivalent
+2025,June,6,Pork price spread: farm to retail,358.8,Cents per pound of retail equivalent
+2025,July,7,Pork price spread: farm to retail,364.3,Cents per pound of retail equivalent
+2025,August,8,Pork price spread: farm to retail,365.2,Cents per pound of retail equivalent
+2025,September,9,Pork price spread: farm to retail,376.6,Cents per pound of retail equivalent
+2025,October,10,Pork price spread: farm to retail,382.2,Cents per pound of retail equivalent
+2025,November,11,Pork price spread: farm to retail,383.5,Cents per pound of retail equivalent
+2025,December,12,Pork price spread: farm to retail,379.5,Cents per pound of retail equivalent
+2026,January,1,Pork price spread: farm to retail,388.2,Cents per pound of retail equivalent
+2026,February,2,Pork price spread: farm to retail,378.1,Cents per pound of retail equivalent
+2026,March,3,Pork price spread: farm to retail,370.8,Cents per pound of retail equivalent
+2026,April,4,Pork price spread: farm to retail,374.2,Cents per pound of retail equivalent
+2026,May,5,Pork price spread: farm to retail,378.8,Cents per pound of retail equivalent
+2026,June,6,Pork price spread: farm to retail,375.1,Cents per pound of retail equivalent
+2026,July,7,Pork price spread: farm to retail,368.0,Cents per pound of retail equivalent
+2026,August,8,Pork price spread: farm to retail,370.1,Cents per pound of retail equivalent
+2026,September,9,Pork price spread: farm to retail,385.9,Cents per pound of retail equivalent
+2026,October,10,Pork price spread: farm to retail,392.9,Cents per pound of retail equivalent
+2026,November,11,Pork price spread: farm to retail,399.2,Cents per pound of retail equivalent
+2020,Annual,17,Pork price spread: farm to wholesale,18.1,Cents per pound of retail equivalent
+2021,Annual,17,Pork price spread: farm to wholesale,18.8,Cents per pound of retail equivalent
+2022,Annual,17,Pork price spread: farm to wholesale,16.0,Cents per pound of retail equivalent
+2023,Annual,17,Pork price spread: farm to wholesale,14.0,Cents per pound of retail equivalent
+2024,Annual,17,Pork price spread: farm to wholesale,14.9,Cents per pound of retail equivalent
+2025,Annual,17,Pork price spread: farm to wholesale,15.6,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork price spread: farm to wholesale,13.4,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork price spread: farm to wholesale,15.9,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork price spread: farm to wholesale,14.1,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork price spread: farm to wholesale,15.0,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork price spread: farm to wholesale,14.8,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork price spread: farm to wholesale,15.5,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork price spread: farm to wholesale,15.5,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork price spread: farm to wholesale,17.1,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork price spread: farm to wholesale,14.3,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork price spread: farm to wholesale,13.5,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork price spread: farm to wholesale,11.2,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork price spread: farm to wholesale,10.9,Cents per pound of retail equivalent
+2024,December,12,Pork price spread: farm to wholesale,13.8,Cents per pound of retail equivalent
+2025,January,1,Pork price spread: farm to wholesale,14.8,Cents per pound of retail equivalent
+2025,February,2,Pork price spread: farm to wholesale,16.6,Cents per pound of retail equivalent
+2025,March,3,Pork price spread: farm to wholesale,15.3,Cents per pound of retail equivalent
+2025,April,4,Pork price spread: farm to wholesale,15.1,Cents per pound of retail equivalent
+2025,May,5,Pork price spread: farm to wholesale,14.6,Cents per pound of retail equivalent
+2025,June,6,Pork price spread: farm to wholesale,17.5,Cents per pound of retail equivalent
+2025,July,7,Pork price spread: farm to wholesale,17.1,Cents per pound of retail equivalent
+2025,August,8,Pork price spread: farm to wholesale,17.1,Cents per pound of retail equivalent
+2025,September,9,Pork price spread: farm to wholesale,16.9,Cents per pound of retail equivalent
+2025,October,10,Pork price spread: farm to wholesale,14.5,Cents per pound of retail equivalent
+2025,November,11,Pork price spread: farm to wholesale,14.0,Cents per pound of retail equivalent
+2025,December,12,Pork price spread: farm to wholesale,14.2,Cents per pound of retail equivalent
+2026,January,1,Pork price spread: farm to wholesale,13.5,Cents per pound of retail equivalent
+2026,February,2,Pork price spread: farm to wholesale,13.3,Cents per pound of retail equivalent
+2026,March,3,Pork price spread: farm to wholesale,13.7,Cents per pound of retail equivalent
+2026,April,4,Pork price spread: farm to wholesale,12.2,Cents per pound of retail equivalent
+2026,May,5,Pork price spread: farm to wholesale,10.6,Cents per pound of retail equivalent
+2026,June,6,Pork price spread: farm to wholesale,10.5,Cents per pound of retail equivalent
+2026,July,7,Pork price spread: farm to wholesale,10.5,Cents per pound of retail equivalent
+2026,August,8,Pork price spread: farm to wholesale,13.1,Cents per pound of retail equivalent
+2026,September,9,Pork price spread: farm to wholesale,9.8,Cents per pound of retail equivalent
+2026,October,10,Pork price spread: farm to wholesale,8.1,Cents per pound of retail equivalent
+2026,November,11,Pork price spread: farm to wholesale,8.0,Cents per pound of retail equivalent
+2020,Annual,17,Pork price spread: wholesale to retail,255.5,Cents per pound of retail equivalent
+2021,Annual,17,Pork price spread: wholesale to retail,249.5,Cents per pound of retail equivalent
+2022,Annual,17,Pork price spread: wholesale to retail,289.8,Cents per pound of retail equivalent
+2023,Annual,17,Pork price spread: wholesale to retail,314.1,Cents per pound of retail equivalent
+2024,Annual,17,Pork price spread: wholesale to retail,308.1,Cents per pound of retail equivalent
+2025,Annual,17,Pork price spread: wholesale to retail,298.9,Cents per pound of retail equivalent
+2023,"Quarter 4, October-December",16,Pork price spread: wholesale to retail,334.7,Cents per pound of retail equivalent
+2024,"Quarter 1, January-March",13,Pork price spread: wholesale to retail,307.3,Cents per pound of retail equivalent
+2024,"Quarter 2, April-June",14,Pork price spread: wholesale to retail,304.6,Cents per pound of retail equivalent
+2024,"Quarter 3, July-September",15,Pork price spread: wholesale to retail,308.5,Cents per pound of retail equivalent
+2024,"Quarter 4, October-December",16,Pork price spread: wholesale to retail,312.1,Cents per pound of retail equivalent
+2025,"Quarter 1, January-March",13,Pork price spread: wholesale to retail,306.7,Cents per pound of retail equivalent
+2025,"Quarter 2, April-June",14,Pork price spread: wholesale to retail,294.9,Cents per pound of retail equivalent
+2025,"Quarter 3, July-September",15,Pork price spread: wholesale to retail,282.8,Cents per pound of retail equivalent
+2025,"Quarter 4, October-December",16,Pork price spread: wholesale to retail,311.2,Cents per pound of retail equivalent
+2026,"Quarter 1, January-March",13,Pork price spread: wholesale to retail,312.7,Cents per pound of retail equivalent
+2026,"Quarter 2, April-June",14,Pork price spread: wholesale to retail,321.1,Cents per pound of retail equivalent
+2026,"Quarter 3, July-September",15,Pork price spread: wholesale to retail,319.9,Cents per pound of retail equivalent
+2024,December,12,Pork price spread: wholesale to retail,316.1,Cents per pound of retail equivalent
+2025,January,1,Pork price spread: wholesale to retail,318.6,Cents per pound of retail equivalent
+2025,February,2,Pork price spread: wholesale to retail,292.4,Cents per pound of retail equivalent
+2025,March,3,Pork price spread: wholesale to retail,307.4,Cents per pound of retail equivalent
+2025,April,4,Pork price spread: wholesale to retail,307.7,Cents per pound of retail equivalent
+2025,May,5,Pork price spread: wholesale to retail,300.9,Cents per pound of retail equivalent
+2025,June,6,Pork price spread: wholesale to retail,272.8,Cents per pound of retail equivalent
+2025,July,7,Pork price spread: wholesale to retail,278.6,Cents per pound of retail equivalent
+2025,August,8,Pork price spread: wholesale to retail,279.7,Cents per pound of retail equivalent
+2025,September,9,Pork price spread: wholesale to retail,290.7,Cents per pound of retail equivalent
+2025,October,10,Pork price spread: wholesale to retail,309.6,Cents per pound of retail equivalent
+2025,November,11,Pork price spread: wholesale to retail,314.5,Cents per pound of retail equivalent
+2025,December,12,Pork price spread: wholesale to retail,310.5,Cents per pound of retail equivalent
+2026,January,1,Pork price spread: wholesale to retail,321.2,Cents per pound of retail equivalent
+2026,February,2,Pork price spread: wholesale to retail,313.1,Cents per pound of retail equivalent
+2026,March,3,Pork price spread: wholesale to retail,303.9,Cents per pound of retail equivalent
+2026,April,4,Pork price spread: wholesale to retail,314.4,Cents per pound of retail equivalent
+2026,May,5,Pork price spread: wholesale to retail,326.2,Cents per pound of retail equivalent
+2026,June,6,Pork price spread: wholesale to retail,323.6,Cents per pound of retail equivalent
+2026,July,7,Pork price spread: wholesale to retail,316.7,Cents per pound of retail equivalent
+2026,August,8,Pork price spread: wholesale to retail,306.1,Cents per pound of retail equivalent
+2026,September,9,Pork price spread: wholesale to retail,337.7,Cents per pound of retail equivalent
+2026,October,10,Pork price spread: wholesale to retail,353.6,Cents per pound of retail equivalent
+2026,November,11,Pork price spread: wholesale to retail,361.4,Cents per pound of retail equivalent
+2020,Annual,17,Pork wholesale-retail spread share of retail value,63.4,Percent
+2021,Annual,17,Pork wholesale-retail spread share of retail value,55.4,Percent
+2022,Annual,17,Pork wholesale-retail spread share of retail value,59.2,Percent
+2023,Annual,17,Pork wholesale-retail spread share of retail value,65.3,Percent
+2024,Annual,17,Pork wholesale-retail spread share of retail value,63.2,Percent
+2025,Annual,17,Pork wholesale-retail spread share of retail value,60.4,Percent
+2023,"Quarter 4, October-December",16,Pork wholesale-retail spread share of retail value,68.1,Percent
+2024,"Quarter 1, January-March",13,Pork wholesale-retail spread share of retail value,64.3,Percent
+2024,"Quarter 2, April-June",14,Pork wholesale-retail spread share of retail value,62.5,Percent
+2024,"Quarter 3, July-September",15,Pork wholesale-retail spread share of retail value,62.6,Percent
+2024,"Quarter 4, October-December",16,Pork wholesale-retail spread share of retail value,63.5,Percent
+2025,"Quarter 1, January-March",13,Pork wholesale-retail spread share of retail value,62.5,Percent
+2025,"Quarter 2, April-June",14,Pork wholesale-retail spread share of retail value,60.0,Percent
+2025,"Quarter 3, July-September",15,Pork wholesale-retail spread share of retail value,56.2,Percent
+2025,"Quarter 4, October-December",16,Pork wholesale-retail spread share of retail value,63.1,Percent
+2026,"Quarter 1, January-March",13,Pork wholesale-retail spread share of retail value,63.8,Percent
+2026,"Quarter 2, April-June",14,Pork wholesale-retail spread share of retail value,65.3,Percent
+2026,"Quarter 3, July-September",15,Pork wholesale-retail spread share of retail value,65.4,Percent
+2024,December,12,Pork wholesale-retail spread share of retail value,64.7,Percent
+2025,January,1,Pork wholesale-retail spread share of retail value,64.4,Percent
+2025,February,2,Pork wholesale-retail spread share of retail value,60.4,Percent
+2025,March,3,Pork wholesale-retail spread share of retail value,62.1,Percent
+2025,April,4,Pork wholesale-retail spread share of retail value,62.7,Percent
+2025,May,5,Pork wholesale-retail spread share of retail value,61.3,Percent
+2025,June,6,Pork wholesale-retail spread share of retail value,55.4,Percent
+2025,July,7,Pork wholesale-retail spread share of retail value,55.6,Percent
+2025,August,8,Pork wholesale-retail spread share of retail value,55.9,Percent
+2025,September,9,Pork wholesale-retail spread share of retail value,57.2,Percent
+2025,October,10,Pork wholesale-retail spread share of retail value,61.6,Percent
+2025,November,11,Pork wholesale-retail spread share of retail value,63.9,Percent
+2025,December,12,Pork wholesale-retail spread share of retail value,63.9,Percent
+2026,January,1,Pork wholesale-retail spread share of retail value,65.0,Percent
+2026,February,2,Pork wholesale-retail spread share of retail value,63.9,Percent
+2026,March,3,Pork wholesale-retail spread share of retail value,62.4,Percent
+2026,April,4,Pork wholesale-retail spread share of retail value,64.3,Percent
+2026,May,5,Pork wholesale-retail spread share of retail value,66.0,Percent
+2026,June,6,Pork wholesale-retail spread share of retail value,65.8,Percent
+2026,July,7,Pork wholesale-retail spread share of retail value,64.8,Percent
+2026,August,8,Pork wholesale-retail spread share of retail value,62.6,Percent
+2026,September,9,Pork wholesale-retail spread share of retail value,68.6,Percent
+2026,October,10,Pork wholesale-retail spread share of retail value,72.8,Percent
+2026,November,11,Pork wholesale-retail spread share of retail value,76.1,Percent
+2020,Annual,17,Pork farm-wholesale spread share of retail value,18.1,Percent
+2021,Annual,17,Pork farm-wholesale spread share of retail value,18.8,Percent
+2022,Annual,17,Pork farm-wholesale spread share of retail value,16.0,Percent
+2023,Annual,17,Pork farm-wholesale spread share of retail value,14.0,Percent
+2024,Annual,17,Pork farm-wholesale spread share of retail value,14.9,Percent
+2025,Annual,17,Pork farm-wholesale spread share of retail value,15.6,Percent
+2023,"Quarter 4, October-December",16,Pork farm-wholesale spread share of retail value,13.4,Percent
+2024,"Quarter 1, January-March",13,Pork farm-wholesale spread share of retail value,15.9,Percent
+2024,"Quarter 2, April-June",14,Pork farm-wholesale spread share of retail value,14.1,Percent
+2024,"Quarter 3, July-September",15,Pork farm-wholesale spread share of retail value,15.0,Percent
+2024,"Quarter 4, October-December",16,Pork farm-wholesale spread share of retail value,14.8,Percent
+2025,"Quarter 1, January-March",13,Pork farm-wholesale spread share of retail value,15.5,Percent
+2025,"Quarter 2, April-June",14,Pork farm-wholesale spread share of retail value,15.5,Percent
+2025,"Quarter 3, July-September",15,Pork farm-wholesale spread share of retail value,17.1,Percent
+2025,"Quarter 4, October-December",16,Pork farm-wholesale spread share of retail value,14.3,Percent
+2026,"Quarter 1, January-March",13,Pork farm-wholesale spread share of retail value,13.5,Percent
+2026,"Quarter 2, April-June",14,Pork farm-wholesale spread share of retail value,11.2,Percent
+2026,"Quarter 3, July-September",15,Pork farm-wholesale spread share of retail value,10.9,Percent
+2024,December,12,Pork farm-wholesale spread share of retail value,13.8,Percent
+2025,January,1,Pork farm-wholesale spread share of retail value,14.8,Percent
+2025,February,2,Pork farm-wholesale spread share of retail value,16.6,Percent
+2025,March,3,Pork farm-wholesale spread share of retail value,15.3,Percent
+2025,April,4,Pork farm-wholesale spread share of retail value,15.1,Percent
+2025,May,5,Pork farm-wholesale spread share of retail value,14.6,Percent
+2025,June,6,Pork farm-wholesale spread share of retail value,17.5,Percent
+2025,July,7,Pork farm-wholesale spread share of retail value,17.1,Percent
+2025,August,8,Pork farm-wholesale spread share of retail value,17.1,Percent
+2025,September,9,Pork farm-wholesale spread share of retail value,16.9,Percent
+2025,October,10,Pork farm-wholesale spread share of retail value,14.5,Percent
+2025,November,11,Pork farm-wholesale spread share of retail value,14.0,Percent
+2025,December,12,Pork farm-wholesale spread share of retail value,14.2,Percent
+2026,January,1,Pork farm-wholesale spread share of retail value,13.5,Percent
+2026,February,2,Pork farm-wholesale spread share of retail value,13.3,Percent
+2026,March,3,Pork farm-wholesale spread share of retail value,13.7,Percent
+2026,April,4,Pork farm-wholesale spread share of retail value,12.2,Percent
+2026,May,5,Pork farm-wholesale spread share of retail value,10.6,Percent
+2026,June,6,Pork farm-wholesale spread share of retail value,10.5,Percent
+2026,July,7,Pork farm-wholesale spread share of retail value,10.5,Percent
+2026,August,8,Pork farm-wholesale spread share of retail value,13.1,Percent
+2026,September,9,Pork farm-wholesale spread share of retail value,9.8,Percent
+2026,October,10,Pork farm-wholesale spread share of retail value,8.1,Percent
+2026,November,11,Pork farm-wholesale spread share of retail value,8.0,Percent
+2020,Annual,17,Pork farmers' share of retail value,18.5,Percent
+2021,Annual,17,Pork farmers' share of retail value,25.8,Percent
+2022,Annual,17,Pork farmers' share of retail value,24.8,Percent
+2023,Annual,17,Pork farmers' share of retail value,20.6,Percent
+2024,Annual,17,Pork farmers' share of retail value,21.8,Percent
+2025,Annual,17,Pork farmers' share of retail value,24.0,Percent
+2023,"Quarter 4, October-December",16,Pork farmers' share of retail value,18.5,Percent
+2024,"Quarter 1, January-March",13,Pork farmers' share of retail value,19.9,Percent
+2024,"Quarter 2, April-June",14,Pork farmers' share of retail value,23.3,Percent
+2024,"Quarter 3, July-September",15,Pork farmers' share of retail value,22.3,Percent
+2024,"Quarter 4, October-December",16,Pork farmers' share of retail value,21.8,Percent
+2025,"Quarter 1, January-March",13,Pork farmers' share of retail value,22.1,Percent
+2025,"Quarter 2, April-June",14,Pork farmers' share of retail value,24.5,Percent
+2025,"Quarter 3, July-September",15,Pork farmers' share of retail value,26.7,Percent
+2025,"Quarter 4, October-December",16,Pork farmers' share of retail value,22.6,Percent
+2026,"Quarter 1, January-March",13,Pork farmers' share of retail value,22.7,Percent
+2026,"Quarter 2, April-June",14,Pork farmers' share of retail value,23.5,Percent
+2026,"Quarter 3, July-September",15,Pork farmers' share of retail value,23.6,Percent
+2024,December,12,Pork farmers' share of retail value,21.5,Percent
+2025,January,1,Pork farmers' share of retail value,20.7,Percent
+2025,February,2,Pork farmers' share of retail value,22.9,Percent
+2025,March,3,Pork farmers' share of retail value,22.6,Percent
+2025,April,4,Pork farmers' share of retail value,22.2,Percent
+2025,May,5,Pork farmers' share of retail value,24.1,Percent
+2025,June,6,Pork farmers' share of retail value,27.1,Percent
+2025,July,7,Pork farmers' share of retail value,27.3,Percent
+2025,August,8,Pork farmers' share of retail value,27.0,Percent
+2025,September,9,Pork farmers' share of retail value,25.9,Percent
+2025,October,10,Pork farmers' share of retail value,23.9,Percent
+2025,November,11,Pork farmers' share of retail value,22.1,Percent
+2025,December,12,Pork farmers' share of retail value,21.8,Percent
+2026,January,1,Pork farmers' share of retail value,21.5,Percent
+2026,February,2,Pork farmers' share of retail value,22.8,Percent
+2026,March,3,Pork farmers' share of retail value,23.9,Percent
+2026,April,4,Pork farmers' share of retail value,23.5,Percent
+2026,May,5,Pork farmers' share of retail value,23.3,Percent
+2026,June,6,Pork farmers' share of retail value,23.7,Percent
+2026,July,7,Pork farmers' share of retail value,24.7,Percent
+2026,August,8,Pork farmers' share of retail value,24.3,Percent
+2026,September,9,Pork farmers' share of retail value,21.7,Percent
+2026,October,10,Pork farmers' share of retail value,19.1,Percent
+2026,November,11,Pork farmers' share of retail value,15.9,Percent
+2020,Annual,17,51-52 percent lean hogs live weight value,43.15,Dollars per hundred pounds live weight
+2021,Annual,17,51-52 percent lean hogs live weight value,67.28,Dollars per hundred pounds live weight
+2022,Annual,17,51-52 percent lean hogs live weight value,71.13,Dollars per hundred pounds live weight
+2023,Annual,17,51-52 percent lean hogs live weight value,58.57,Dollars per hundred pounds live weight
+2024,Annual,17,51-52 percent lean hogs live weight value,61.53,Dollars per hundred pounds live weight
+2025,Annual,17,51-52 percent lean hogs live weight value,68.38,Dollars per hundred pounds live weight
+2023,"Quarter 4, October-December",16,51-52 percent lean hogs live weight value,53.58,Dollars per hundred pounds live weight
+2024,"Quarter 1, January-March",13,51-52 percent lean hogs live weight value,54.86,Dollars per hundred pounds live weight
+2024,"Quarter 2, April-June",14,51-52 percent lean hogs live weight value,65.52,Dollars per hundred pounds live weight
+2024,"Quarter 3, July-September",15,51-52 percent lean hogs live weight value,63.70,Dollars per hundred pounds live weight
+2024,"Quarter 4, October-December",16,51-52 percent lean hogs live weight value,62.05,Dollars per hundred pounds live weight
+2025,"Quarter 1, January-March",13,51-52 percent lean hogs live weight value,62.51,Dollars per hundred pounds live weight
+2025,"Quarter 2, April-June",14,51-52 percent lean hogs live weight value,69.11,Dollars per hundred pounds live weight
+2025,"Quarter 3, July-September",15,51-52 percent lean hogs live weight value,77.04,Dollars per hundred pounds live weight
+2025,"Quarter 4, October-December",16,51-52 percent lean hogs live weight value,64.87,Dollars per hundred pounds live weight
+2026,"Quarter 1, January-March",13,51-52 percent lean hogs live weight value,64.50,Dollars per hundred pounds live weight
+2026,"Quarter 2, April-June",14,51-52 percent lean hogs live weight value,67.79,Dollars per hundred pounds live weight
+2026,"Quarter 3, July-September",15,51-52 percent lean hogs live weight value,67.90,Dollars per hundred pounds live weight
+2024,December,12,51-52 percent lean hogs live weight value,60.87,Dollars per hundred pounds live weight
+2025,January,1,51-52 percent lean hogs live weight value,59.34,Dollars per hundred pounds live weight
+2025,February,2,51-52 percent lean hogs live weight value,63.87,Dollars per hundred pounds live weight
+2025,March,3,51-52 percent lean hogs live weight value,64.51,Dollars per hundred pounds live weight
+2025,April,4,51-52 percent lean hogs live weight value,62.94,Dollars per hundred pounds live weight
+2025,May,5,51-52 percent lean hogs live weight value,68.01,Dollars per hundred pounds live weight
+2025,June,6,51-52 percent lean hogs live weight value,76.34,Dollars per hundred pounds live weight
+2025,July,7,51-52 percent lean hogs live weight value,78.20,Dollars per hundred pounds live weight
+2025,August,8,51-52 percent lean hogs live weight value,77.61,Dollars per hundred pounds live weight
+2025,September,9,51-52 percent lean hogs live weight value,75.34,Dollars per hundred pounds live weight
+2025,October,10,51-52 percent lean hogs live weight value,69.57,Dollars per hundred pounds live weight
+2025,November,11,51-52 percent lean hogs live weight value,63.53,Dollars per hundred pounds live weight
+2025,December,12,51-52 percent lean hogs live weight value,61.56,Dollars per hundred pounds live weight
+2026,January,1,51-52 percent lean hogs live weight value,61.49,Dollars per hundred pounds live weight
+2026,February,2,51-52 percent lean hogs live weight value,64.75,Dollars per hundred pounds live weight
+2026,March,3,51-52 percent lean hogs live weight value,67.27,Dollars per hundred pounds live weight
+2026,April,4,51-52 percent lean hogs live weight value,67.04,Dollars per hundred pounds live weight
+2026,May,5,51-52 percent lean hogs live weight value,67.72,Dollars per hundred pounds live weight
+2026,June,6,51-52 percent lean hogs live weight value,68.62,Dollars per hundred pounds live weight
+2026,July,7,51-52 percent lean hogs live weight value,70.80,Dollars per hundred pounds live weight
+2026,August,8,51-52 percent lean hogs live weight value,69.43,Dollars per hundred pounds live weight
+2026,September,9,51-52 percent lean hogs live weight value,63.31,Dollars per hundred pounds live weight
+2026,October,10,51-52 percent lean hogs live weight value,55.69,Dollars per hundred pounds live weight
+2026,November,11,51-52 percent lean hogs live weight value,45.95,Dollars per hundred pounds live weight

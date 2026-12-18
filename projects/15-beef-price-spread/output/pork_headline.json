@@ -1,0 +1,81 @@
+{
+  "first_month": "1970-01",
+  "last_month": "2026-11",
+  "months": 683,
+  "months_from_current_file": 11,
+  "largest_gap_between_files_cents": {
+    "beef": 0.0769,
+    "pork": 0.0789
+  },
+  "largest_gap_to_published_pork_farm_share_points": 0.0505,
+  "pork_farm_share_first_period": 0.5355,
+  "pork_farm_share_last_period": 0.2255,
+  "pork_share_change_first_to_last_period": {
+    "farm_share": -0.31,
+    "packer_share": -0.1121,
+    "retail_share": 0.4222
+  },
+  "pork_farm_share_low_month": {
+    "month": "1998-12",
+    "value": 0.1231
+  },
+  "pork_farm_share_low_year": {
+    "year": 2020,
+    "value": 0.1851
+  },
+  "pork_farm_share_latest_years": {
+    "2024": 0.2183,
+    "2025": 0.2398,
+    "2026": 0.2222
+  },
+  "pork_farm_share_latest_month": 0.1592,
+  "mean_farm_share": {
+    "beef": 0.5271,
+    "pork": 0.3702
+  },
+  "std_monthly_log_change": {
+    "beef": {
+      "d_retail": 0.0201,
+      "d_farm": 0.0441
+    },
+    "pork": {
+      "d_retail": 0.0214,
+      "d_farm": 0.0954
+    }
+  },
+  "main_lag": 6,
+  "all_months": {
+    "beef": {
+      "elasticity_up": 0.5844,
+      "se_up": 0.0594,
+      "elasticity_down": 0.6011,
+      "se_down": 0.068,
+      "asymmetry_p": 0.8532,
+      "same_month_up": 0.2069,
+      "same_month_down": 0.1306,
+      "r_squared": 0.4236,
+      "nobs": 676
+    },
+    "pork": {
+      "elasticity_up": 0.3054,
+      "se_up": 0.0383,
+      "elasticity_down": 0.3177,
+      "se_down": 0.0402,
+      "asymmetry_p": 0.7814,
+      "same_month_up": 0.0933,
+      "same_month_down": 0.024,
+      "r_squared": 0.3867,
+      "nobs": 676
+    }
+  },
+  "largest_pork_retail_log_changes": {
+    "1973-08": 0.2016,
+    "1974-07": 0.1018,
+    "1986-07": 0.0967
+  },
+  "largest_pork_farm_log_changes": {
+    "1999-01": 0.5483,
+    "1998-11": 0.3978,
+    "2018-08": 0.3953
+  }
+}

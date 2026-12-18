@@ -18,7 +18,8 @@ Started 2026-12-08.
 - [ ] 10. Link project 14 margins to reported segment operating profit of a public processor, quarter by quarter. Needs SEC EDGAR access.
 - [ ] 29. Project 14: repeat the biofuel comparison with the quantity of soybean oil used as biofuel feedstock (EIA Monthly Biofuels Capacity and Feedstocks Update) in place of total production.
 - [x] 30. Project 15: express the beef spreads in real cents with the CPI, reusing the fill for the missing 2025-10 value from project 14, and repeat the period table (2026-12-16: in 2026-11 cents the retail value since 2020 is 0.98 times its 1970s mean while the net farm value is 0.70 times; the wholesale to retail spread rose in every period, from 226 to 399 real cents, by about as much as the farm value fell).
-- [ ] 31. Project 15: repeat the shares and the pass through regression for pork from the same ERS historical file and compare with beef.
+- [x] 31. Project 15: repeat the shares and the pass through regression for pork from the same ERS historical file and compare with beef (2026-12-17: the pork farm share fell from 54 percent in the 1970s to 23 percent since 2020, against 64 to 45 for beef, and has not recovered as beef has; a 10 percent change in the farm value moves the pork retail value about 3 percent within seven months against 6 for beef; in cents the pork pass through was near one for one before 2000 and is 0.5 to 0.7 since; rises reach the store faster than falls in both).
+- [ ] 32. Project 15: express the pork values and spreads in real cents with the CPI and set the real wholesale to retail spread beside the beef one.
 
 ## Finance and valuation
 
@@ -55,5 +56,5 @@ Started 2026-12-08.
 * The World Bank Pink Sheet workbook downloaded with curl on 2026-12-09 but its file server returned HTTP 403 to Python's urllib, so `get_pink_sheet.py` in project 14 reads a workbook downloaded by hand.
 * EIA Monthly Energy Review CSV tables (`www.eia.gov/totalenergy/data/browser/csv.php`) were reachable with Python's urllib on 2026-12-12 and need no API key.
 * The IMF benchmark prices on FRED are monthly averages. Changes in averages are smoother than changes in month end prices and are positively autocorrelated (Working, 1960), so volatility from these series is understated; project 14 `src/crush_margin/volatility.py` documents and tests the effect.
-* USDA ERS files (`www.ers.usda.gov/media/...`) were reachable on 2026-12-14 with Python's urllib when the request carries a browser style user agent. The ERS Price Spreads from Farm to Consumer files are annual, so the monthly pass through work in project 15 uses the ERS Meat Price Spreads files.
+* USDA ERS files (`www.ers.usda.gov/media/...`) were reachable on 2026-12-14 and 2026-12-17 with Python's urllib when the request carries a browser style user agent. The ERS Price Spreads from Farm to Consumer files are annual, so the monthly pass through work in project 15 uses the ERS Meat Price Spreads files.
 * FRED `CPIAUCSL` has no value for 2025-10 (downloaded 2026-12-10). Any project that deflates monthly data across that month has to fill it and say so; project 14 has a tested helper in `src/crush_margin/real.py`.
