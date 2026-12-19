@@ -1,0 +1,205 @@
+{
+  "base_month": "2026-11",
+  "cpi_series": "CPIAUCSL",
+  "cpi_months_filled": [
+    "2025-10"
+  ],
+  "pork_ratio_last_period_to_first_period_nominal": {
+    "retail": 4.1379,
+    "net_farm": 1.7341,
+    "farm_to_wholesale": 2.4974,
+    "wholesale_to_retail": 12.5892,
+    "farm_to_retail": 6.9579
+  },
+  "ratio_last_period_to_first_period_real": {
+    "beef": {
+      "retail": 0.9806,
+      "net_farm": 0.7022,
+      "farm_to_wholesale": 0.8685,
+      "wholesale_to_retail": 1.7699,
+      "farm_to_retail": 1.4703
+    },
+    "pork": {
+      "retail": 0.731,
+      "net_farm": 0.3055,
+      "farm_to_wholesale": 0.4333,
+      "wholesale_to_retail": 2.3167,
+      "farm_to_retail": 1.2321
+    }
+  },
+  "change_last_period_less_first_period_real_cents": {
+    "beef": {
+      "retail": -18.13,
+      "net_farm": -177.02,
+      "farm_to_wholesale": -14.76,
+      "wholesale_to_retail": 173.66,
+      "farm_to_retail": 158.89
+    },
+    "pork": {
+      "retail": -195.64,
+      "net_farm": -273.14,
+      "farm_to_wholesale": -108.99,
+      "wholesale_to_retail": 186.49,
+      "farm_to_retail": 77.5
+    }
+  },
+  "pork_lowest_period_real": {
+    "retail": {
+      "first_month": "2000-01",
+      "value": 484.6
+    },
+    "net_farm": {
+      "first_month": "2020-01",
+      "value": 120.15
+    },
+    "farm_to_wholesale": {
+      "first_month": "1990-01",
+      "value": 61.14
+    },
+    "wholesale_to_retail": {
+      "first_month": "1970-01",
+      "value": 141.63
+    },
+    "farm_to_retail": {
+      "first_month": "1980-01",
+      "value": 292.47
+    }
+  },
+  "pork_highest_period_real": {
+    "retail": {
+      "first_month": "1970-01",
+      "value": 727.25
+    },
+    "net_farm": {
+      "first_month": "1970-01",
+      "value": 393.29
+    },
+    "farm_to_wholesale": {
+      "first_month": "1970-01",
+      "value": 192.33
+    },
+    "wholesale_to_retail": {
+      "first_month": "2020-01",
+      "value": 328.12
+    },
+    "farm_to_retail": {
+      "first_month": "2020-01",
+      "value": 411.46
+    }
+  },
+  "pork_monthly_high_real": {
+    "retail": {
+      "month": "1973-08",
+      "value": 980.87
+    },
+    "net_farm": {
+      "month": "1973-08",
+      "value": 699.87
+    },
+    "farm_to_wholesale": {
+      "month": "1975-11",
+      "value": 272.56
+    },
+    "wholesale_to_retail": {
+      "month": "2020-06",
+      "value": 373.54
+    },
+    "farm_to_retail": {
+      "month": "2020-06",
+      "value": 479.47
+    }
+  },
+  "pork_monthly_low_real": {
+    "retail": {
+      "month": "2009-11",
+      "value": 437.39
+    },
+    "net_farm": {
+      "month": "1998-12",
+      "value": 60.1
+    },
+    "farm_to_wholesale": {
+      "month": "2026-11",
+      "value": 37.8
+    },
+    "wholesale_to_retail": {
+      "month": "1973-07",
+      "value": 15.26
+    },
+    "farm_to_retail": {
+      "month": "1986-06",
+      "value": 218.45
+    }
+  },
+  "pork_highest_years_real_retail": {
+    "1975": 841.82,
+    "1973": 827.78,
+    "1976": 794.77
+  },
+  "pork_lowest_years_real_retail": {
+    "1995": 456.0,
+    "2009": 458.94,
+    "2008": 460.0
+  },
+  "pork_lowest_years_real_net_farm": {
+    "2020": 97.01,
+    "2018": 106.35,
+    "2019": 109.4
+  },
+  "pork_highest_years_real_wholesale_to_retail": {
+    "2023": 347.6,
+    "2015": 340.87,
+    "2022": 334.22
+  },
+  "pork_first_year_wholesale_to_retail_above_net_farm": 1988,
+  "pork_wholesale_to_retail_above_net_farm_in_every_year_from": 1991,
+  "beef_years_wholesale_to_retail_above_net_farm": [
+    2002,
+    2004,
+    2008,
+    2009,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "pork_latest_years_real": {
+    "2025": {
+      "retail": 517.76,
+      "net_farm": 124.23,
+      "farm_to_wholesale": 81.01,
+      "wholesale_to_retail": 312.52,
+      "farm_to_retail": 393.53
+    },
+    "2026": {
+      "retail": 495.31,
+      "net_farm": 110.21,
+      "farm_to_wholesale": 55.67,
+      "wholesale_to_retail": 329.43,
+      "farm_to_retail": 385.1
+    }
+  },
+  "wholesale_to_retail_trend_real_cents_per_year": {
+    "beef": 3.397,
+    "pork": 3.679
+  },
+  "wholesale_to_retail_real_pork_less_beef_by_period": {
+    "1970-01": -83.92,
+    "1980-01": -33.51,
+    "1990-01": 2.16,
+    "2000-01": -15.5,
+    "2010-01": -39.97,
+    "2020-01": -71.09
+  },
+  "retail_real_pork_as_share_of_beef_by_period": {
+    "1970-01": 0.78,
+    "1980-01": 0.7461,
+    "1990-01": 0.7885,
+    "2000-01": 0.7264,
+    "2010-01": 0.6603,
+    "2020-01": 0.5815
+  }
+}

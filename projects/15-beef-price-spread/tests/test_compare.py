@@ -81,3 +81,36 @@ def test_yearly_means_counts_the_months_of_an_incomplete_year():
     assert yearly.loc[2025, "farm_share"] == pytest.approx(0.3)
     assert yearly.loc[2026, "farm_share"] == pytest.approx(0.2)
     assert set(SHARE_COLUMNS) == {"farm_share", "packer_share", "retail_share"}
+
+
+def test_ratio_to_first_by_hand():
+    from beef_spread.compare import ratio_to_first
+
+    table = pd.DataFrame({"a": [200.0, 100.0, 300.0], "b": [4.0, 5.0, 2.0], "other": [0.0, 1.0, 2.0]}, index=["x", "y", "z"])
+    out = ratio_to_first(table, ["a", "b"])
+    assert list(out.columns) == ["a", "b"]
+    assert out.index.equals(table.index)
+    np.testing.assert_allclose(out["a"], [1.0, 0.5, 1.5])
+    np.testing.assert_allclose(out["b"], [1.0, 1.25, 0.5])
+
+
+def test_ratio_to_first_is_unchanged_by_a_common_scale():
+    from beef_spread.compare import ratio_to_first
+
+    table = pd.DataFrame({"a": [3.0, 7.0, 11.0]})
+    np.testing.assert_allclose(ratio_to_first(table * 8.9, ["a"]), ratio_to_first(table, ["a"]))
+
+
+@pytest.mark.parametrize("first", [0.0, -1.0, float("nan")])
+def test_ratio_to_first_rejects_a_bad_base(first):
+    from beef_spread.compare import ratio_to_first
+
+    with pytest.raises(ValueError):
+        ratio_to_first(pd.DataFrame({"a": [first, 2.0]}), ["a"])
+
+
+def test_ratio_to_first_rejects_an_empty_table():
+    from beef_spread.compare import ratio_to_first
+
+    with pytest.raises(ValueError):
+        ratio_to_first(pd.DataFrame({"a": []}), ["a"])

@@ -44,3 +44,18 @@ def yearly_means(monthly: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
 def gap(table: pd.DataFrame, column: str, first: str, second: str) -> pd.Series:
     """first_column minus second_column for a table made by side_by_side."""
     return table[f"{first}_{column}"] - table[f"{second}_{column}"]
+
+
+def ratio_to_first(table: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    """Each row of the chosen columns divided by the first row, so the first row is one.
+
+    Used to read a period table as "times the level of the first period". Raises
+    ValueError if the table is empty or a first row value is zero, negative or
+    missing, since a ratio to such a base says nothing.
+    """
+    if table.empty:
+        raise ValueError("the table has no rows")
+    base = table[columns].iloc[0]
+    if base.isna().any() or (base <= 0).any():
+        raise ValueError("the first row must be positive in every chosen column")
+    return table[columns] / base

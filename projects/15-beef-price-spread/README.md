@@ -60,12 +60,13 @@ python3 -m venv .venv && source .venv/bin/activate   # Python 3.11+ (tested on 3
 pip install -r requirements.txt
 python run.py      # rewrites output/: every beef table, chart and number below
 python run_pork.py # run after run.py: the pork tables and the comparison with beef
-pytest             # 42 tests: hand calculations, exact recovery, statsmodels cross-check
+python run_pork_real.py # run after run.py: pork in real cents, set beside beef
+pytest             # 48 tests: hand calculations, exact recovery, statsmodels cross-check
 python get_data.py # optional: download the latest ERS release
 python get_cpi.py  # optional: download the latest CPI from FRED
 ```
 
-`run.py` and `run_pork.py` stop if any sanity check fails.
+`run.py`, `run_pork.py` and `run_pork_real.py` stop if any sanity check fails.
 
 ## Results
 
@@ -184,13 +185,51 @@ No formal test of the difference between the beef and pork elasticities is repor
 
 Every number in this section is in `output/beef_pork_by_period.csv`, `output/beef_pork_yearly_shares.csv`, `output/beef_pork_pass_through.csv`, `output/beef_pork_cumulative_response.csv` or `output/pork_headline.json`.
 
+### Pork in real terms, beside beef
+
+The pork values converted to 2026-11 cents with the same CPI file, the same fill for 2025-10 and the same base month as the beef table above (`run_pork_real.py`). The script recomputes the real beef table and stops if it differs from the one `run.py` wrote, so the two species are in the same cents. Means of monthly values, 2026-11 cents per retail pound (`output/pork_real_summary_by_period.csv`):
+
+| Period | Retail value | Wholesale value | Net farm value | Farm to wholesale spread | Wholesale to retail spread | Farm to retail spread |
+|---|---|---|---|---|---|---|
+| 1970 to 1979 | 727.3 | 585.6 | 393.3 | 192.3 | 141.6 | 334.0 |
+| 1980 to 1989 | 580.1 | 367.7 | 287.6 | 80.2 | 212.3 | 292.5 |
+| 1990 to 1999 | 506.7 | 249.7 | 188.6 | 61.1 | 257.0 | 318.1 |
+| 2000 to 2009 | 484.6 | 204.8 | 138.4 | 66.3 | 279.8 | 346.1 |
+| 2010 to 2019 | 521.0 | 218.0 | 139.3 | 78.7 | 303.0 | 381.7 |
+| 2020-01 to 2026-11 | 531.6 | 203.5 | 120.2 | 83.3 | 328.1 | 411.5 |
+
+The real wholesale to retail spread and net farm value of the two species side by side (`output/beef_pork_real_by_period.csv`), with the mean since 2020 as a multiple of the 1970s mean in the last row (`output/beef_pork_real_ratio_to_1970s.csv`):
+
+| Period | Beef wholesale to retail | Pork wholesale to retail | Beef net farm value | Pork net farm value |
+|---|---|---|---|---|
+| 1970 to 1979 | 225.6 | 141.6 | 594.5 | 393.3 |
+| 1980 to 1989 | 245.8 | 212.3 | 457.4 | 287.6 |
+| 1990 to 1999 | 254.8 | 257.0 | 337.5 | 188.6 |
+| 2000 to 2009 | 295.3 | 279.8 | 307.7 | 138.4 |
+| 2010 to 2019 | 343.0 | 303.0 | 379.8 | 139.3 |
+| 2020-01 to 2026-11 | 399.2 | 328.1 | 417.5 | 120.2 |
+| Since 2020 as a multiple of the 1970s | 1.77 | 2.32 | 0.70 | 0.31 |
+
+![Real wholesale to retail spread and net farm value, beef and pork](output/fig7_real_spread_beef_pork.png)
+
+* **Pork at the store is cheaper than in the 1970s and beef is not.** The real retail value of pork since 2020 is 532 cents against 727 in the 1970s, 0.73 times, while beef is at 0.98 times. Pork cost 78 percent as much as beef per retail pound in the 1970s and 58 percent since 2020. The lowest period for pork is the 2000s at 485, and the three lowest years are 1995, 2009 and 2008, all near 458.
+* **The real hog value fell by more than two thirds and has not turned.** The real net farm value of pork went from 393 cents in the 1970s to 120 since 2020, 0.31 times, against 0.70 times for beef. It fell in every period except from the 2000s to the 2010s, when it was flat (138 and 139). The lowest year in the data is 2020 at 97, and 2026 so far is 110. Beef turned up after the 2000s and pork did not.
+* **The real wholesale to retail spread rose by nearly the same number of cents for both.** It rose 186 cents for pork (142 to 328) and 174 for beef (226 to 399). A straight line through the monthly series rises 3.7 real cents a year for pork and 3.4 for beef (a description, with no test attached). Because pork started lower, the same rise is a factor of 2.32 against 1.77.
+* **The pork spread is below the beef spread in five of the six periods.** The two met in the 1990s (257 for pork, 255 for beef) and beef has pulled ahead since, by 71 cents since 2020. So the higher wholesale to retail share of pork in the shares table (62 percent against 44) comes from the lower retail and farm values of pork and not from a wider spread in cents.
+* **Where the retail change came from.** Between the 1970s and the period since 2020 the real retail value of pork fell 196 cents: the farm value fell 273 and the farm to wholesale spread fell 109, while the wholesale to retail spread rose 186. For beef the retail value fell 18, the farm value fell 177, the farm to wholesale spread fell 15 and the wholesale to retail spread rose 174. In both, the farm value fell by more than the retail value. The retail value of pork fell by 72 percent as many cents as the farm value, and that of beef by 10 percent as many. This is arithmetic on period means and does not say what caused either change.
+* **Since 1991 the stage after the packer has taken more real cents per pound of pork than the hog producer in every year.** That first happened in 1988. For beef it has happened in 11 years, all between 2002 and 2022, and not in 2023 to 2026.
+* **The total farm to retail spread was the same for the two in the 1970s and is not now.** It was 334 real cents for pork and 338 for beef. Since 2020 it is 411 and 497.
+* **Read the pork spreads of the 1970s with care.** The pork farm to wholesale spread was 192 real cents in the 1970s and 80 in the 1980s, and most of that fall came between 1977 and 1982, while the wholesale to retail spread rose from 142 to 212. The farm to retail spread, which does not use the wholesale value, moved much less (334 to 292). This project has not checked whether ERS built the pork wholesale value the same way throughout the 1970s, so the split between the two pork spreads in that decade is less certain than their sum.
+
+The limits of the CPI as a deflator stated in the beef section apply here unchanged. Every number in this section is in `output/pork_real_summary_by_period.csv`, `output/pork_real_yearly.csv`, `output/beef_pork_real_by_period.csv`, `output/beef_pork_real_ratio_to_1970s.csv` or `output/pork_real_headline.json`. The monthly real pork values are in `output/pork_real_monthly_spreads.csv`.
+
 ## Limits
 
 * **Spreads are not profits.** A spread is the gross margin of a whole stage and covers labor, transport, energy, packaging, shrink and profit. A wider wholesale to retail spread can reflect higher costs or more services sold with the beef, and this project cannot tell those apart.
-* **Nominal values in the main tables.** The first period table and the regression in cents are not adjusted for inflation. The section on real terms repeats the period table in 2026-11 cents with the CPI, which is a consumer price index and not an index of packing or retailing costs. The shares do not depend on the price level, and the pass through regressions are run on nominal values only.
+* **Nominal values in the main tables.** The first period table and the regression in cents are not adjusted for inflation. The sections on real terms repeat the beef and pork period tables in 2026-11 cents with the CPI, which is a consumer price index and not an index of packing or retailing costs. The shares do not depend on the price level, and the pass through regressions are run on nominal values only.
 * **The regression describes timing, not cause.** The farm value and the retail value both respond to consumer demand, so part of the measured pass through is common movement. The farm value is treated as given, which is a simplification.
 * **Constructed series.** ERS builds the three values from national average prices and conversion factors between live weight, wholesale weight and retail weight, described in the documentation on the ERS page. They are summary measures and not the prices of any one firm.
-* **Choice beef and pork only.** Results need not hold for ground beef from cull cows or for poultry. The historical file also holds broilers, which are not used here. The pork section repeats the shares and the regressions in nominal terms; the real terms table is for beef only.
+* **Choice beef and pork only.** Results need not hold for ground beef from cull cows or for poultry. The historical file also holds broilers, which are not used here. The pass through regressions for pork, as for beef, are run on nominal values.
 * **The pork and beef retail values are different kinds of basket.** Each is an ERS composite of retail cuts for that species, described in the ERS documentation. The two baskets need not involve the same amount of cutting, curing and processing after the packer, so a wider pork spread can reflect more work done on the product and need not mean a wider margin on the same service. This project does not measure that.
 * **The 2026 months are preliminary** and rounded to 0.1 cent; ERS revises recent months.
 * **Seven months may be too short** for the full response. With 12 lags the long run elasticities are 0.64 for rises and 0.54 for falls over all months, within one standard error of the six lag figures.
