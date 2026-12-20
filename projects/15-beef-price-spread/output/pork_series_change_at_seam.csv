@@ -1,0 +1,11 @@
+species,series,log_change,in_sd,rank,reference_months
+beef,retail,0.0567,2.9159,7,347
+beef,wholesale,0.0970,2.3271,11,347
+beef,gross_farm,0.0807,1.7744,21,347
+beef,net_farm,0.0859,1.8077,24,347
+beef,byproduct,0.0423,0.7707,117,347
+pork,retail,0.0807,3.0138,6,347
+pork,wholesale,0.0830,1.7479,26,347
+pork,gross_farm,0.2039,2.4814,5,347
+pork,net_farm,0.2104,2.5460,4,347
+pork,byproduct,0.1119,1.2464,61,347

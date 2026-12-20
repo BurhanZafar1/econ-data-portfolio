@@ -1,0 +1,7 @@
+species,spread,nominal_first,real_first,nominal_last,real_last,log_change_nominal,log_change_real,log_change_price_level
+beef,farm_to_wholesale,17.2500,95.9339,24.7917,86.6689,0.3627,-0.1016,0.4643
+beef,wholesale_to_retail,42.6083,237.1877,72.4333,252.7200,0.5306,0.0634,0.4672
+beef,farm_to_retail,59.8583,333.1216,97.2250,339.3889,0.4850,0.0186,0.4664
+pork,farm_to_wholesale,33.3917,185.6896,24.5727,85.7974,-0.3067,-0.7721,0.4654
+pork,wholesale_to_retail,26.3833,146.7578,57.5350,200.8437,0.7797,0.3137,0.4659
+pork,farm_to_retail,59.7750,332.4473,82.1077,286.6412,0.3174,-0.1483,0.4657

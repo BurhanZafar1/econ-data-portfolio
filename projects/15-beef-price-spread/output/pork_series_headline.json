@@ -1,0 +1,345 @@
+{
+  "base_month": "2026-11",
+  "years_compared": [
+    1977,
+    1982
+  ],
+  "window": [
+    "1974-01",
+    "1986-12"
+  ],
+  "max_length_months": 120,
+  "close_factor": 1.05,
+  "cpi_log_change_between_yearly_means": 0.4653,
+  "pork_farm_to_wholesale": {
+    "nominal_cents": [
+      33.39,
+      24.57
+    ],
+    "real_cents": [
+      185.69,
+      85.8
+    ],
+    "log_change_real": -0.7721,
+    "log_change_nominal": -0.3067,
+    "log_change_price_level": 0.4654,
+    "share_of_real_fall_from_price_level": 0.6028,
+    "nominal_yearly_means_1974_1986": {
+      "1974": 28.28,
+      "1975": 35.46,
+      "1976": 34.3,
+      "1977": 33.39,
+      "1978": 31.12,
+      "1979": 27.06,
+      "1980": 28.72,
+      "1981": 29.46,
+      "1982": 24.57,
+      "1983": 24.67,
+      "1984": 24.72,
+      "1985": 22.61,
+      "1986": 19.87
+    },
+    "nominal_yearly_min_max_1970_1986": [
+      19.87,
+      35.46
+    ],
+    "january_changes_nominal_mean": -2.87,
+    "january_changes_negative": 10,
+    "january_changes_count": 12
+  },
+  "file_seam": {
+    "pork_first_month_with_more_than_one_decimal": {
+      "Pork Wholesale to retail price spread": "1979-01",
+      "Pork byproduct value": "1979-01",
+      "Pork farm to retail price spread": "1979-01",
+      "Pork farm to wholesale price spread": "1979-01",
+      "Pork gross farm value": "1979-01",
+      "Pork net farm value": "1979-01",
+      "Pork retail value": "1979-01",
+      "Pork wholesale value": "1979-01"
+    },
+    "beef_first_month_with_more_than_one_decimal": {
+      "Choice beef byproduct value": "1999-12",
+      "Choice beef farm to retail price spread": "1999-09",
+      "Choice beef farm to wholesale price spread": "1999-12",
+      "Choice beef gross farm value": "1999-12",
+      "Choice beef net farm value": "1999-12",
+      "Choice beef retail value": "1999-09",
+      "Choice beef wholesale to retail price spread": "1999-09",
+      "Choice beef wholesale value": "1999-12"
+    },
+    "seam_month": "1979-01",
+    "pork_farm_to_wholesale_nominal": {
+      "1978-12": 33.7,
+      "1979-01": 25.03
+    },
+    "reference_months": [
+      "1970-02",
+      "1998-12"
+    ],
+    "change_at_seam": {
+      "beef_retail": {
+        "log_change": 0.0567,
+        "in_sd": 2.92,
+        "rank": 7
+      },
+      "beef_wholesale": {
+        "log_change": 0.097,
+        "in_sd": 2.33,
+        "rank": 11
+      },
+      "beef_gross_farm": {
+        "log_change": 0.0807,
+        "in_sd": 1.77,
+        "rank": 21
+      },
+      "beef_net_farm": {
+        "log_change": 0.0859,
+        "in_sd": 1.81,
+        "rank": 24
+      },
+      "beef_byproduct": {
+        "log_change": 0.0423,
+        "in_sd": 0.77,
+        "rank": 117
+      },
+      "pork_retail": {
+        "log_change": 0.0807,
+        "in_sd": 3.01,
+        "rank": 6
+      },
+      "pork_wholesale": {
+        "log_change": 0.083,
+        "in_sd": 1.75,
+        "rank": 26
+      },
+      "pork_gross_farm": {
+        "log_change": 0.2039,
+        "in_sd": 2.48,
+        "rank": 5
+      },
+      "pork_net_farm": {
+        "log_change": 0.2104,
+        "in_sd": 2.55,
+        "rank": 4
+      },
+      "pork_byproduct": {
+        "log_change": 0.1119,
+        "in_sd": 1.25,
+        "rank": 61
+      }
+    },
+    "largest_one_month_changes_pork_farm_to_wholesale_nominal": [
+      {
+        "month": "1979-01",
+        "change": -8.67,
+        "in_sd": -3.15
+      },
+      {
+        "month": "1985-08",
+        "change": -7.88,
+        "in_sd": -2.86
+      },
+      {
+        "month": "1978-01",
+        "change": -7.7,
+        "in_sd": -2.8
+      },
+      {
+        "month": "1982-01",
+        "change": -7.02,
+        "in_sd": -2.55
+      },
+      {
+        "month": "1986-07",
+        "change": 6.38,
+        "in_sd": 2.32
+      },
+      {
+        "month": "1984-03",
+        "change": -6.34,
+        "in_sd": -2.3
+      },
+      {
+        "month": "1983-12",
+        "change": -6.13,
+        "in_sd": -2.23
+      },
+      {
+        "month": "1983-11",
+        "change": 5.74,
+        "in_sd": 2.08
+      }
+    ]
+  },
+  "ramp_fits": {
+    "beef_farm_to_wholesale_nominal": {
+      "length": 19,
+      "last_old_month": "1977-11",
+      "first_new_month": "1979-06",
+      "size": 5.57,
+      "mean_before_move": 17.87,
+      "ssr_step_ratio": 1.053,
+      "r2_gain": 0.638,
+      "r2_gain_step": 0.619,
+      "close_lengths": [
+        2,
+        33
+      ]
+    },
+    "beef_farm_to_wholesale_real": {
+      "length": 120,
+      "last_old_month": "1975-05",
+      "first_new_month": "1985-05",
+      "size": -49.36,
+      "mean_before_move": 122.57,
+      "ssr_step_ratio": 1.321,
+      "r2_gain": 0.729,
+      "r2_gain_step": 0.642,
+      "close_lengths": [
+        42,
+        120
+      ]
+    },
+    "beef_wholesale_to_retail_nominal": {
+      "length": 92,
+      "last_old_month": "1975-05",
+      "first_new_month": "1983-01",
+      "size": 43.39,
+      "mean_before_move": 33.16,
+      "ssr_step_ratio": 1.989,
+      "r2_gain": 0.883,
+      "r2_gain_step": 0.767,
+      "close_lengths": [
+        80,
+        113
+      ]
+    },
+    "beef_wholesale_to_retail_real": {
+      "length": 3,
+      "last_old_month": "1975-10",
+      "first_new_month": "1976-01",
+      "size": 34.16,
+      "mean_before_move": 217.0,
+      "ssr_step_ratio": 1.003,
+      "r2_gain": 0.201,
+      "r2_gain_step": 0.199,
+      "close_lengths": [
+        1,
+        14
+      ]
+    },
+    "beef_farm_to_retail_nominal": {
+      "length": 58,
+      "last_old_month": "1976-12",
+      "first_new_month": "1981-10",
+      "size": 43.3,
+      "mean_before_move": 55.34,
+      "ssr_step_ratio": 1.799,
+      "r2_gain": 0.91,
+      "r2_gain_step": 0.838,
+      "close_lengths": [
+        38,
+        90
+      ]
+    },
+    "beef_farm_to_retail_real": {
+      "length": 15,
+      "last_old_month": "1982-10",
+      "first_new_month": "1984-01",
+      "size": -37.81,
+      "mean_before_move": 350.75,
+      "ssr_step_ratio": 1.017,
+      "r2_gain": 0.309,
+      "r2_gain_step": 0.298,
+      "close_lengths": [
+        1,
+        77
+      ]
+    },
+    "pork_farm_to_wholesale_nominal": {
+      "length": 105,
+      "last_old_month": "1977-03",
+      "first_new_month": "1985-12",
+      "size": -11.33,
+      "mean_before_move": 32.71,
+      "ssr_step_ratio": 1.321,
+      "r2_gain": 0.667,
+      "r2_gain_step": 0.56,
+      "close_lengths": [
+        90,
+        120
+      ]
+    },
+    "pork_farm_to_wholesale_real": {
+      "length": 83,
+      "last_old_month": "1976-01",
+      "first_new_month": "1982-12",
+      "size": -133.99,
+      "mean_before_move": 208.24,
+      "ssr_step_ratio": 3.0,
+      "r2_gain": 0.94,
+      "r2_gain_step": 0.82,
+      "close_lengths": [
+        72,
+        92
+      ]
+    },
+    "pork_wholesale_to_retail_nominal": {
+      "length": 120,
+      "last_old_month": "1975-07",
+      "first_new_month": "1985-07",
+      "size": 46.87,
+      "mean_before_move": 20.38,
+      "ssr_step_ratio": 2.322,
+      "r2_gain": 0.882,
+      "r2_gain_step": 0.726,
+      "close_lengths": [
+        83,
+        120
+      ]
+    },
+    "pork_wholesale_to_retail_real": {
+      "length": 6,
+      "last_old_month": "1977-12",
+      "first_new_month": "1978-06",
+      "size": 52.66,
+      "mean_before_move": 147.83,
+      "ssr_step_ratio": 1.009,
+      "r2_gain": 0.485,
+      "r2_gain_step": 0.48,
+      "close_lengths": [
+        1,
+        56
+      ]
+    },
+    "pork_farm_to_retail_nominal": {
+      "length": 101,
+      "last_old_month": "1974-12",
+      "first_new_month": "1983-05",
+      "size": 34.65,
+      "mean_before_move": 50.61,
+      "ssr_step_ratio": 1.854,
+      "r2_gain": 0.824,
+      "r2_gain_step": 0.674,
+      "close_lengths": [
+        90,
+        110
+      ]
+    },
+    "pork_farm_to_retail_real": {
+      "length": 13,
+      "last_old_month": "1979-07",
+      "first_new_month": "1980-08",
+      "size": -65.43,
+      "mean_before_move": 348.84,
+      "ssr_step_ratio": 1.054,
+      "r2_gain": 0.616,
+      "r2_gain_step": 0.596,
+      "close_lengths": [
+        2,
+        37
+      ]
+    }
+  }
+}

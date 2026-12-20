@@ -61,12 +61,13 @@ pip install -r requirements.txt
 python run.py      # rewrites output/: every beef table, chart and number below
 python run_pork.py # run after run.py: the pork tables and the comparison with beef
 python run_pork_real.py # run after run.py: pork in real cents, set beside beef
-pytest             # 48 tests: hand calculations, exact recovery, statsmodels cross-check
+python run_pork_series.py # run after run_pork_real.py: the check on the 1977 to 1982 fall in the pork packer spread
+pytest             # 62 tests: hand calculations, exact recovery, statsmodels cross-check
 python get_data.py # optional: download the latest ERS release
 python get_cpi.py  # optional: download the latest CPI from FRED
 ```
 
-`run.py`, `run_pork.py` and `run_pork_real.py` stop if any sanity check fails.
+`run.py`, `run_pork.py`, `run_pork_real.py` and `run_pork_series.py` stop if any sanity check fails.
 
 ## Results
 
@@ -219,9 +220,53 @@ The real wholesale to retail spread and net farm value of the two species side b
 * **Where the retail change came from.** Between the 1970s and the period since 2020 the real retail value of pork fell 196 cents: the farm value fell 273 and the farm to wholesale spread fell 109, while the wholesale to retail spread rose 186. For beef the retail value fell 18, the farm value fell 177, the farm to wholesale spread fell 15 and the wholesale to retail spread rose 174. In both, the farm value fell by more than the retail value. The retail value of pork fell by 72 percent as many cents as the farm value, and that of beef by 10 percent as many. This is arithmetic on period means and does not say what caused either change.
 * **Since 1991 the stage after the packer has taken more real cents per pound of pork than the hog producer in every year.** That first happened in 1988. For beef it has happened in 11 years, all between 2002 and 2022, and not in 2023 to 2026.
 * **The total farm to retail spread was the same for the two in the 1970s and is not now.** It was 334 real cents for pork and 338 for beef. Since 2020 it is 411 and 497.
-* **Read the pork spreads of the 1970s with care.** The pork farm to wholesale spread was 192 real cents in the 1970s and 80 in the 1980s, and most of that fall came between 1977 and 1982, while the wholesale to retail spread rose from 142 to 212. The farm to retail spread, which does not use the wholesale value, moved much less (334 to 292). This project has not checked whether ERS built the pork wholesale value the same way throughout the 1970s, so the split between the two pork spreads in that decade is less certain than their sum.
+* **Read the pork spreads of the 1970s with care.** The pork farm to wholesale spread was 192 real cents in the 1970s and 80 in the 1980s, and most of that fall came between 1977 and 1982, while the wholesale to retail spread rose from 142 to 212. The farm to retail spread, which does not use the wholesale value, moved much less (334 to 292). The next section looks at whether that fall is a change in how the series was built. It finds no single break, but the published file is put together differently before and after 1979-01, so the split between the two pork spreads in the 1970s stays less certain than their sum.
 
 The limits of the CPI as a deflator stated in the beef section apply here unchanged. Every number in this section is in `output/pork_real_summary_by_period.csv`, `output/pork_real_yearly.csv`, `output/beef_pork_real_by_period.csv`, `output/beef_pork_real_ratio_to_1970s.csv` or `output/pork_real_headline.json`. The monthly real pork values are in `output/pork_real_monthly_spreads.csv`.
+
+### Is the 1977 to 1982 fall in the pork packer spread a change in the series or in the market?
+
+The real pork farm to wholesale spread fell from 185.7 cents in 1977 to 85.8 in 1982 (yearly means, 2026-11 cents). `run_pork_series.py` asks whether that is something ERS did to the series or something that happened in the market. It reads the ERS documentation, splits the fall into the price level and the spread in the cents of the day, fits the shape of the fall, and looks at how the published file itself was put together.
+
+**What the ERS documentation says.** Two sources were read on 2026-12-19: the documentation page of the data product (marked as updated 5/7/2026) and the ERS report it points to for detail (Hahn, 2004).
+
+* The pork values come from a standard hog with fixed conversion factors: 1.869 pounds of live hog and 1.04 pounds of wholesale cuts for each pound of retail cuts. The wholesale value is a composite of primal cuts.
+* ERS changes its standard animals and cuts from time to time and then recalculates the earlier values to match. The report says the standard retail product now has fewer bones and less fat than that of the 1970s.
+* Before 1980 the retail prices came from a group of cooperating grocery chains and were weighted by sales. Since 1980 they come from the Bureau of Labor Statistics.
+* In the late 1970s the standard wholesale beef changed from a carcass to a mix of boxed cuts.
+* Neither source says when, or whether, the pork wholesale composite was changed in the 1970s, or how far back any recalculation of pork went. So the documentation does not answer the question.
+
+**Most of the real fall is the price level.** The spread in the cents of the day fell from 33.4 in 1977 to 24.6 in 1982, which is 26 percent, while the CPI rose 59 percent. In logs the real spread fell 0.772: 0.307 from the nominal spread and 0.465 from the price level, so 60 percent of the real fall is a nominal spread that did not keep up with inflation (`output/pork_series_log_change_1977_1982.csv`). The beef farm to wholesale spread went the other way in nominal cents over the same years, from 17.3 to 24.8, and fell 10 percent in real cents.
+
+Yearly means of the pork farm to wholesale spread in the cents of the day:
+
+| 1975 | 1976 | 1977 | 1978 | 1979 | 1980 | 1981 | 1982 | 1983 | 1984 | 1985 | 1986 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 35.5 | 34.3 | 33.4 | 31.1 | 27.1 | 28.7 | 29.5 | 24.6 | 24.7 | 24.7 | 22.6 | 19.9 |
+
+**The fall is a slow move and not one step.** A single move from one level to another was fitted to the monthly spread over 1974-01 to 1986-12, with month of year means, trying every starting month and every length from 1 to 120 months. A length of one month is a step. For the real spread the best fit is a fall of 134 cents that takes 83 months, from 1976-01 to 1982-12. It accounts for 94 percent of the variation left after the month of year means, against 82 percent for the best single step, whose sum of squared residuals is 3.0 times as large. Every length that fits within 5 percent of the best is between 72 and 92 months. For the spread in the cents of the day the best fit is a fall of 11 cents over 105 months, and the lengths that fit about as well run from 90 months to the 120 month limit of the search (`output/pork_series_ramp_fit.csv`).
+
+![Pork farm to wholesale spread in nominal and real cents, 1974 to 1986, with the best single move](output/fig8_pork_farm_to_wholesale_1974_1986.png)
+
+**The published file has a seam at 1979-01.** Every pork value in the historical file is printed with one decimal through 1978-12 and with four to eight decimals from 1979-01. The beef values keep one decimal until late 1999 (`output/pork_series_printed_decimals_pork.csv` and `output/pork_series_printed_decimals_beef.csv`). Values with one decimal look like figures taken from a printed table, and values with many decimals look like the output of a calculation, so the pork series before and after 1979-01 was put into the file in two different ways. That is a fact about the file. It does not by itself show that the method changed.
+
+What the data do at that seam (`output/pork_series_change_at_seam.csv`, ranks among the 347 one month changes from 1970-02 to 1998-12):
+
+| Value | Pork, change in 1979-01 | Rank | Beef, change in 1979-01 | Rank |
+|---|---|---|---|---|
+| Retail value | 8.4 percent | 6 | 5.8 percent | 7 |
+| Wholesale value | 8.7 percent | 26 | 10.2 percent | 11 |
+| Gross farm value | 22.6 percent | 5 | 8.4 percent | 21 |
+
+* The pork farm to wholesale spread fell from 33.7 to 25.0 cents in that month. That is the largest one month change in the spread between 1974 and 1986, 3.1 times the standard deviation of its monthly changes, and it came because the farm value rose 22.6 percent while the wholesale value rose 8.7.
+* Three things keep this from being evidence of a break. Beef has no seam in 1979 and its retail and wholesale values also made some of their largest one month rises in that month, so early 1979 was a month of sharply rising meat prices in any case. The pork spread fell in 10 of the 12 Januaries from 1975 to 1986, by 2.9 cents on average, and by 7.7 in 1978-01 and 7.0 in 1982-01. And the spread partly came back: its yearly mean was 31.1 cents in 1978, 27.1 in 1979 and 29.5 in 1981.
+* Even if the whole change across the seam were put down to the series, it would be a small part of the fall. The real spread fell 35 cents between the yearly means of 1978 and 1979 and 100 cents between 1977 and 1982.
+
+**Finding.** The fall in the real pork farm to wholesale spread between 1977 and 1982 is not a single break in the series. Six tenths of it is inflation running ahead of a nominal spread that fell by a quarter, and the fall is spread over about seven years. The ERS documentation does not settle whether the pork wholesale value was built the same way throughout, and the published file changes form at 1979-01, where the spread also makes its largest one month fall. A change of method at that point cannot be ruled out, but it could account for about a third of the fall at most, and the same month looks unusual for beef, which has no seam there.
+
+**Limits of this check.** The fitted move is a description of shape with no test attached, and a method change that was phased in or smoothed afterwards would look like a slow move. The number of printed decimals shows how the file was assembled and not how the values were computed. The 22.6 percent rise in the pork farm value in 1979-01 has not been checked against the hog prices that USDA reported at the time; that check would show whether the conversion from the hog price to the farm value changed at the seam. A falling nominal packer spread during fast inflation is what rising productivity in packing would produce, but this project does not measure productivity and makes no claim about the cause.
+
+Every number in this section is in the files named above, in `output/pork_series_headline.json` or in `output/pork_series_largest_monthly_moves.csv`.
 
 ## Limits
 
@@ -236,8 +281,9 @@ The limits of the CPI as a deflator stated in the beef section apply here unchan
 
 ## References
 
+* Hahn, W. (2004). Beef and Pork Values and Price Spreads Explained. USDA Economic Research Service, LDP-M-118-01. https://www.ers.usda.gov/publications/pub-details/?pubid=37370 (PDF retrieved 2026-12-19, SHA-256 070b4ea1dda859d27c5469c31434eeda8885a430168fd8e1ef58cbc3f673a599).
 * Newey, W. K. and West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica 55(3).
 * Newey, W. K. and West, K. D. (1994). Automatic lag selection in covariance matrix estimation. Review of Economic Studies 61(4).
 * Peltzman, S. (2000). Prices rise faster than they fall. Journal of Political Economy 108(3).
 * US Bureau of Labor Statistics. Consumer Price Index for All Urban Consumers: All Items in US City Average (CPIAUCSL), retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/CPIAUCSL
-* USDA Economic Research Service. Meat Price Spreads, data and documentation. https://www.ers.usda.gov/data-products/meat-price-spreads
+* USDA Economic Research Service. Meat Price Spreads, data and documentation. https://www.ers.usda.gov/data-products/meat-price-spreads (documentation page https://www.ers.usda.gov/data-products/meat-price-spreads/documentation, marked as updated 5/7/2026, read 2026-12-19).
