@@ -25,7 +25,7 @@ Started 2026-12-08.
 
 ## Finance and valuation
 
-- [ ] 11. Project 07: add a short note comparing the regression betas with the cycle betas when the lag length is 3, 6 and 9, using the existing output files.
+- [x] 11. Project 07: add a short note comparing the regression betas with the cycle betas when the lag length is 3, 6 and 9, using the existing output files (2026-12-20: the up betas move at most 0.017 across the lag lengths and stay within 0.028 of the 2022-2023 cycle betas; the 12-month CD down beta is 0.21, 0.24 and 0.17 with standard errors of 0.09 to 0.17, so it cannot be told apart from either cycle beta of the 2024-2025 cuts; the savings asymmetry has p = 0.04 with three lags and 0.76 with nine, so the main sample does not show that rates rise faster than they fall).
 - [ ] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data.
 - [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference.
 - [ ] 14. Papers queue 5: deflated Sharpe ratio as a small shared module with known answer tests, then point projects 10 and 12 at it.
@@ -52,6 +52,7 @@ Started 2026-12-08.
 
 ## Notes
 
+* FRED returned HTTP 403 (access denied) to nearly every request from the automated environment on 2026-12-20, with curl and with Python's urllib, so step 34 was not attempted that day. The BLS producer price index for slaughter hogs (`WPU0132` on FRED) is a candidate series for it, not yet downloaded or checked.
 * FRED (`fred.stlouisfed.org/graph/fredgraph.csv`) was reachable with Python's urllib on 2026-12-16; `CPIAUCSL` then ran through 2026-11 with 2025-10 still blank.
 * SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
 * FRED, the World Bank API and USDA sites were reachable on 2026-12-08.

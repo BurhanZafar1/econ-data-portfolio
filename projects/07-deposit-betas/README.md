@@ -35,7 +35,8 @@ cd projects/07-deposit-betas
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.11+ (tested on 3.13)
 pip install -r requirements.txt
 python run.py      # rewrites output/: every table, chart and number below
-pytest             # 18 tests: hand calculations, exact recovery, statsmodels cross-check
+python run_lag_note.py   # lag length note below, from the files run.py wrote
+pytest             # 27 tests: hand calculations, exact recovery, statsmodels cross-check
 python get_data.py # optional: download the latest FRED vintage
 ```
 
@@ -58,9 +59,28 @@ python get_data.py # optional: download the latest FRED vintage
 * **Betas were higher in 2022 than in 2015.** CDs went from 0.17 to 0.33 and savings from 0.017 to 0.076. Part of this gap may come from the FDIC's switch to deposit weighting between the two cycles.
 * **Up beats down, but weakly in the main sample.** Up betas exceed down betas for savings, money market and CDs (Wald p 0.24, 0.06, 0.70, t with 51 df). The pooled sample gives p < 0.001 for all three, but includes 2020, when near zero deposit rates could not fall, so it is an upper bound.
 * **The 2024-2025 cut betas depend on the end month.** Measured at the last cut (2026-01), money market is 0.047 (not 0.006) and CDs 0.14 (not 0.082), because those rates rose during the 2026 hold.
-* **The two methods agree.** Regression up betas are within 0.03 of the 2022 cycle betas and move at most 0.02 with three or nine lags (`output/pass_through_all.csv`).
+* **The two methods agree.** Regression up betas are within 0.03 of the 2022 cycle betas and move at most 0.02 with three or nine lags (`output/pass_through_all.csv`). The down betas are less stable; see the lag length note below.
 
 ![Cumulative beta paths](output/fig2_beta_paths.png)
+
+### Does the lag length change the answer?
+
+`run.py` fits the regression with three, six and nine lags. `run_lag_note.py` sets all three beside the cycle betas, using only the output files (`output/lag_sensitivity.csv`). The up beta is compared with the 2022-2023 hikes and the down beta with the 2024-2025 cuts, the two full cycles inside the main sample.
+
+| Product | Up beta, 3 lags (SE) | 6 lags (SE) | 9 lags (SE) | Cycle beta, hikes | Down beta, 3 lags (SE) | 6 lags (SE) | 9 lags (SE) | Cycle beta, cuts |
+|---|---|---|---|---|---|---|---|---|
+| Interest checking | 0.006 (0.002) | 0.008 (0.002) | 0.005 (0.002) | 0.010 | 0.017 (0.008) | 0.011 (0.008) | 0.017 (0.009) | 0.006 |
+| Savings | 0.075 (0.007) | 0.079 (0.005) | 0.073 (0.007) | 0.076 | 0.038 (0.014) | 0.050 (0.022) | 0.064 (0.028) | 0.047 |
+| Money market | 0.104 (0.019) | 0.121 (0.014) | 0.112 (0.016) | 0.107 | 0.025 (0.039) | 0.010 (0.050) | 0.019 (0.077) | 0.006 |
+| 12-month CD | 0.301 (0.028) | 0.298 (0.031) | 0.304 (0.031) | 0.326 | 0.207 (0.089) | 0.242 (0.132) | 0.166 (0.170) | 0.082 |
+
+![Regression betas at three lag lengths beside the cycle betas](output/fig3_lag_sensitivity.png)
+
+* **The up betas do not depend on the lag length.** Across the three lag lengths the up beta moves by 0.003 for checking, 0.006 for savings, 0.017 for money market and 0.006 for CDs, and it is never more than 0.028 from the cycle beta of the 2022-2023 hikes. That cycle beta is inside the 95 percent interval at every lag length for savings, money market and CDs. For checking with three lags it is 0.0095 against an interval that ends at 0.0094, a gap smaller than the rounding of the output files.
+* **The down betas are not pinned down.** The CD down beta is 0.21, 0.24 and 0.17 with three, six and nine lags, and its standard error grows from 0.09 to 0.17. Every one of those intervals contains the cycle beta of the 2024-2025 cuts measured either way (0.082 at the end of the window, 0.142 at the last cut), so the regression cannot tell the two apart. The CD interval excludes zero only with three lags, the money market interval never does, and the savings interval does at all three.
+* **The reason is the sample.** In the 66 months the funds rate rose by more than 0.05 points in 18 months, 5.4 points in all, and fell in 10 months, 1.7 points in all. The model has 9, 15 and 21 coefficients at the three lag lengths, half of them for decreases. Down standard errors are 2 to 5.5 times the up ones for the same product and lag length.
+* **The asymmetry result for savings depends on the lag length.** The up minus down difference for savings has p = 0.04 with three lags, 0.24 with six and 0.76 with nine, while the difference itself shrinks from 0.037 to 0.009. No product has p below 0.05 at all three lag lengths (`output/lag_sensitivity_asymmetry.csv`). Money market is the closest to consistent, with p of 0.11, 0.06 and 0.29 and a difference near 0.09 each time. One p below 0.05 among twelve tests is about what chance would give, so the main sample does not show that rates rise faster than they fall.
+* **What this comparison cannot show.** The regression and the cycle betas come from the same months, so their agreement checks the arithmetic and the lag length. It is not a second source of evidence. The cycle beta has no standard error of its own, and all inputs here are rounded to four decimals.
 
 **Scenario per $1 billion of interest bearing deposits** (assumed mix: 30% checking, 25% savings, 25% money market, 20% CDs). Annual interest cost is $6.26 million at October 2026 rates. After 12 months it is $6.51 million if the Fed holds (the September 2026 hike is still passing through), $5.93 million after four quarter point cuts and $7.07 million after two quarter point hikes.
 

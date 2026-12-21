@@ -97,3 +97,48 @@ def headline_table(cycles: pd.DataFrame, pass_through: pd.DataFrame) -> str:
             f"{fit.beta_down:.3f} ({fit.se_down:.3f}) |"
         )
     return "\n".join(lines) + "\n"
+
+
+def plot_lag_sensitivity(comparison: pd.DataFrame, path: Path) -> None:
+    """Regression betas with 95 percent intervals at each lag length, beside the cycle betas.
+
+    One panel per product, because the betas differ by a factor of thirty across
+    products. In each panel the left group is the up beta and the right group the
+    down beta. The solid line is the cycle beta at the end of the cycle window and
+    the dotted line the cycle beta at the Fed's last move.
+    """
+    fig, axes = plt.subplots(1, len(PRODUCTS), figsize=(12, 4.2), dpi=150)
+    for ax, product in zip(axes, PRODUCTS):
+        rows = comparison[comparison["product"] == product]
+        ticks, labels = [], []
+        for offset, direction in enumerate(("up", "down")):
+            part = rows[rows["direction"] == direction].sort_values("max_lag")
+            x = [offset * (len(part) + 1) + i for i in range(len(part))]
+            beta = part["regression_beta"].to_numpy()
+            ax.errorbar(
+                x, beta, yerr=[beta - part["ci_low"].to_numpy(), part["ci_high"].to_numpy() - beta],
+                fmt="o", color=COLORS[product], ecolor=COLORS[product], elinewidth=1.5, capsize=3, markersize=6,
+                markerfacecolor=COLORS[product] if direction == "up" else "white",
+            )
+            span = (x[0] - 0.4, x[-1] + 0.4)
+            ax.hlines(part["cycle_beta"].iloc[0], *span, color=INK, linewidth=1.5)
+            ax.hlines(part["cycle_beta_last_move"].iloc[0], *span, color=INK, linewidth=1.5, linestyle=":")
+            ticks += x
+            labels += [f"{k}" for k in part["max_lag"]]
+            ax.text(sum(span) / 2, 1.0, "Up" if direction == "up" else "Down", transform=ax.get_xaxis_transform(),
+                    ha="center", va="bottom", fontsize=9, color=MUTED)
+        _style(ax)
+        ax.axhline(0, color=MUTED, linewidth=0.8)
+        ax.set_xticks(ticks, labels)
+        ax.set_xlabel("Lags in the regression", color=MUTED)
+        ax.set_title(PRODUCT_LABELS[product], loc="left", fontsize=10, pad=16)
+    axes[0].set_ylabel("Long run beta", color=MUTED)
+    fig.suptitle(
+        "Up betas hold steady across lag lengths; down betas are wide and move\n"
+        "Points: regression beta with 95 percent interval. Solid line: cycle beta at the end of the window. "
+        "Dotted: at the Fed's last move.",
+        x=0.01, ha="left", fontsize=10,
+    )
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)

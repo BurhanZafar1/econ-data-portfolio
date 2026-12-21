@@ -1,0 +1,45 @@
+{
+  "sample": "fdic_2021_method",
+  "nobs": 66,
+  "funds_rate_moves": {
+    "first_month": "2021-05",
+    "last_month": "2026-10",
+    "months_up": 18,
+    "months_down": 10,
+    "points_up": 5.44,
+    "points_down": -1.69
+  },
+  "coefficients_by_lag": {
+    "3": 9,
+    "6": 15,
+    "9": 21
+  },
+  "up_range_max": 0.017,
+  "up_largest_abs_gap_to_cycle": 0.0279,
+  "up_cycle_beta_inside_every_interval": {
+    "checking": false,
+    "savings": true,
+    "money_market": true,
+    "cd_12m": true
+  },
+  "down_range_max": 0.0764,
+  "down_range_max_product": "cd_12m",
+  "down_largest_abs_gap_to_cycle": 0.1599,
+  "down_cycle_beta_inside_every_interval": {
+    "checking": true,
+    "savings": true,
+    "money_market": true,
+    "cd_12m": true
+  },
+  "down_se_over_up_se": {
+    "3": 2.69,
+    "6": 4.02,
+    "9": 5.1
+  },
+  "asymmetry_verdicts_agree": {
+    "checking": true,
+    "savings": false,
+    "money_market": true,
+    "cd_12m": true
+  }
+}

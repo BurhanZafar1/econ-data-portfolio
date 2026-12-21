@@ -1,0 +1,5 @@
+product,diff_lag_3,diff_lag_6,diff_lag_9,p_lag_3,p_lag_6,p_lag_9,verdicts_agree
+checking,-0.0106,-0.0025,-0.0117,0.2244,0.783,0.3035,True
+savings,0.0373,0.0293,0.0094,0.0378,0.2402,0.7607,False
+money_market,0.0796,0.1106,0.0931,0.1076,0.055,0.293,True
+cd_12m,0.0936,0.0555,0.1379,0.3772,0.7046,0.4611,True
