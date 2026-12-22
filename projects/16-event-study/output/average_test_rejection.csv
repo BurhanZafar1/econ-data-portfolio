@@ -1,0 +1,13 @@
+scenario,abnormal_return,variance_ratio,test,replications,reject,se,mean_car
+"no effect, variance unchanged",0.0,1.0,cross sectional t,2000,0.048,0.00478,-6e-05
+"no effect, variance unchanged",0.0,1.0,Patell,2000,0.0475,0.00476,-6e-05
+"no effect, variance unchanged",0.0,1.0,BMP,2000,0.0505,0.0049,-6e-05
+"no effect, variance doubles on average",0.0,2.0,cross sectional t,2000,0.0485,0.0048,-0.00011
+"no effect, variance doubles on average",0.0,2.0,Patell,2000,0.1645,0.00829,-0.00011
+"no effect, variance doubles on average",0.0,2.0,BMP,2000,0.0535,0.00503,-0.00011
+"1 percent effect, variance unchanged",0.01,1.0,cross sectional t,2000,0.4905,0.01118,0.01006
+"1 percent effect, variance unchanged",0.01,1.0,Patell,2000,0.6035,0.01094,0.01006
+"1 percent effect, variance unchanged",0.01,1.0,BMP,2000,0.584,0.01102,0.01006
+"1 percent effect, variance doubles on average",0.01,2.0,cross sectional t,2000,0.278,0.01002,0.00993
+"1 percent effect, variance doubles on average",0.01,2.0,Patell,2000,0.5695,0.01107,0.00993
+"1 percent effect, variance doubles on average",0.01,2.0,BMP,2000,0.3345,0.01055,0.00993

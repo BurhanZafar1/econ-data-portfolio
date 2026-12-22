@@ -9,7 +9,7 @@
 | 05 | Price fixing overcharge damages model | Litigation teams must estimate how much a cartel overcharged buyers | Before during after regression, yardstick comparison, robustness | Econ consulting (damages) | DONE (2026-11-12) |
 | 06 | Credit scorecard for small business loans | Lenders must rank default risk and set approval cutoffs | Weight of evidence, logistic regression, AUC and KS, calibration, out of time validation | Banking, ratings | TODO |
 | 07 | Administrative boundary crosswalk library | Panels break when districts split or merge over time | Population weighted crosswalks, conservation checks, constant boundary units | Development econ predoc | TODO |
-| 08 | Event study of stock returns | Analysts must measure how announcements move prices | Market model, abnormal and cumulative abnormal returns, inference | Asset management research, finance PhD | TODO |
+| 08 | Event study of stock returns | Analysts must measure how announcements move prices | Market model, abnormal and cumulative abnormal returns, inference | Asset management research, finance PhD | STARTED (2026-12-21), step one is projects/16-event-study |
 | 09 | Regression discontinuity walkthrough | Evaluating programs with eligibility cutoffs | Local linear RD, bandwidth choice, McCrary density test, placebo cutoffs | Predoc / PhD | TODO |
 | 10 | Shift share (Bartik) instrument builder | Estimating local effects of national shocks | Shift share construction, Rotemberg weights, exposure diagnostics | Predoc (labor, trade) | TODO |
 | 11 | Loan pool cash flow waterfall | Investors must value asset backed securities under prepayment and default | Cash flow projection, CPR and CDR scenarios, tranche waterfall | Banking, ABS | TODO |

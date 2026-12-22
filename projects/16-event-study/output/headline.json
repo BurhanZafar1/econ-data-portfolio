@@ -1,0 +1,47 @@
+{
+  "data": "simulated returns only, no market data",
+  "seed": 20261221,
+  "level": 0.05,
+  "single_event": {
+    "events_per_cell": 20000,
+    "exact_min": 0.0473,
+    "exact_max": 0.0522,
+    "shortcut_min": 0.0498,
+    "shortcut_max": 0.2009,
+    "shortcut_max_at": {
+      "estimation_days": 30,
+      "event_days": 41
+    },
+    "shortcut_at_120_and_3": 0.052,
+    "largest_monte_carlo_se": 0.0028
+  },
+  "average_tests": {
+    "replications": 2000,
+    "events": 50,
+    "estimation_days": 120,
+    "event_days": 3,
+    "rejection": {
+      "no effect, variance unchanged": {
+        "cross sectional t": 0.048,
+        "Patell": 0.0475,
+        "BMP": 0.0505
+      },
+      "no effect, variance doubles on average": {
+        "cross sectional t": 0.0485,
+        "Patell": 0.1645,
+        "BMP": 0.0535
+      },
+      "1 percent effect, variance unchanged": {
+        "cross sectional t": 0.4905,
+        "Patell": 0.6035,
+        "BMP": 0.584
+      },
+      "1 percent effect, variance doubles on average": {
+        "cross sectional t": 0.278,
+        "Patell": 0.5695,
+        "BMP": 0.3345
+      }
+    },
+    "largest_monte_carlo_se": 0.0112
+  }
+}

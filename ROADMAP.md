@@ -26,8 +26,8 @@ Started 2026-12-08.
 ## Finance and valuation
 
 - [x] 11. Project 07: add a short note comparing the regression betas with the cycle betas when the lag length is 3, 6 and 9, using the existing output files (2026-12-20: the up betas move at most 0.017 across the lag lengths and stay within 0.028 of the 2022-2023 cycle betas; the 12-month CD down beta is 0.21, 0.24 and 0.17 with standard errors of 0.09 to 0.17, so it cannot be told apart from either cycle beta of the 2024-2025 cuts; the savings asymmetry has p = 0.04 with three lags and 0.76 with nine, so the main sample does not show that rates rise faster than they fall).
-- [ ] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data.
-- [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference.
+- [x] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data (2026-12-21, project 16, simulated returns only: with the exact variance the single event test rejects 4.7 to 5.2 percent of the time when there is no effect; the shortcut that ignores the error in alpha and beta rejects 5.2 percent for a 3 day window after 120 estimation days but 9.3 percent for a 41 day window and 20.1 percent after 30 estimation days; when the event raises the variance the Patell test of the average rejects 16.5 percent of the time with no effect, while the cross sectional t and BMP tests stay near 5).
+- [ ] 13. Backlog 08: step two, apply the project 16 functions to a set of dated public announcements with daily returns from a public source, with inference. Needs a daily return source that is reachable; the events must not share dates, or the tests need a correction for that.
 - [ ] 14. Papers queue 5: deflated Sharpe ratio as a small shared module with known answer tests, then point projects 10 and 12 at it.
 - [ ] 15. Papers queue 12: volatility managed portfolios on Ken French factors, replication table first.
 - [ ] 16. Backlog 06: credit scorecard. Step one, weight of evidence binning function with tests.
@@ -52,6 +52,7 @@ Started 2026-12-08.
 
 ## Notes
 
+* FRED was unreachable again from the automated environment on 2026-12-21 (the connection was closed before any response, with curl and with Python's urllib), so step 34 was not attempted and step 12, which needs no download, was done instead.
 * FRED returned HTTP 403 (access denied) to nearly every request from the automated environment on 2026-12-20, with curl and with Python's urllib, so step 34 was not attempted that day. The BLS producer price index for slaughter hogs (`WPU0132` on FRED) is a candidate series for it, not yet downloaded or checked.
 * FRED (`fred.stlouisfed.org/graph/fredgraph.csv`) was reachable with Python's urllib on 2026-12-16; `CPIAUCSL` then ran through 2026-11 with 2025-10 still blank.
 * SEC EDGAR (`data.sec.gov`) returned HTTP 403 from the automated environment on 2026-12-08. The SEC asks every client to send a contact address in its request header. Steps 8 to 10 wait until a contact address is provided for that purpose, or the filings are downloaded by hand into the project's `data/raw/` folder.
