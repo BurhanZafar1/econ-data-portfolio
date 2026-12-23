@@ -26,8 +26,8 @@ Started 2026-12-08.
 ## Finance and valuation
 
 - [x] 11. Project 07: add a short note comparing the regression betas with the cycle betas when the lag length is 3, 6 and 9, using the existing output files (2026-12-20: the up betas move at most 0.017 across the lag lengths and stay within 0.028 of the 2022-2023 cycle betas; the 12-month CD down beta is 0.21, 0.24 and 0.17 with standard errors of 0.09 to 0.17, so it cannot be told apart from either cycle beta of the 2024-2025 cuts; the savings asymmetry has p = 0.04 with three lags and 0.76 with nine, so the main sample does not show that rates rise faster than they fall).
-- [ ] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data.
-- [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference.
+- [x] 12. Backlog 08: event study of stock returns. Step one, market model and abnormal return functions with known answer tests on simulated data (2026-12-22, project 16, simulated data only: with no effect all three tests reject in 5 to 6 percent of 2,000 simulated studies; when the event doubles the variance the Patell test rejects in 17.6 percent and the cross sectional t and BMP tests stay near 5; with a 1 percent effect and no change in variance BMP rejects in 58.9 percent against 48.6 for the cross sectional t; events on a shared date are not handled).
+- [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference. Report the BMP test first and the cross sectional t beside it, and check for events that share a date.
 - [ ] 14. Papers queue 5: deflated Sharpe ratio as a small shared module with known answer tests, then point projects 10 and 12 at it.
 - [ ] 15. Papers queue 12: volatility managed portfolios on Ken French factors, replication table first.
 - [ ] 16. Backlog 06: credit scorecard. Step one, weight of evidence binning function with tests.
