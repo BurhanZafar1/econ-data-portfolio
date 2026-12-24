@@ -33,6 +33,8 @@ bash build/run_all.sh  # project 02 (project 04: bash code/run_all.sh); each REA
 pytest
 ```
 
+Code used by more than one project is in [shared/](shared): the probabilistic and deflated Sharpe ratio functions behind projects 10 and 12, with known answer tests against the worked example in Bailey and Lopez de Prado (2014).
+
 Planned next steps are in [ROADMAP.md](ROADMAP.md).
 
 Licensed under the MIT License (see `LICENSE`).

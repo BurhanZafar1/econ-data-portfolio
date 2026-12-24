@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats as st
 
-EULER = 0.5772156649015329
+# The probabilistic and deflated Sharpe ratio functions live in the repository's shared module
+# so that projects 10 and 12 use one tested copy. They take per period ratios, not annualized.
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "shared"))
+from backtest_stats import (  # noqa: E402, F401
+    deflated_sharpe,
+    expected_max_sharpe,
+    probabilistic_sharpe,
+)
 
 
 @dataclass
@@ -86,27 +94,3 @@ def block_bootstrap_sharpe(x: np.ndarray, block: int, n_boot: int, rng: np.rando
         idx = (starts[:, None] + np.arange(block)[None, :]).ravel()[:n]
         out[b] = sharpe(x[idx], periods)
     return out
-
-
-def probabilistic_sharpe(sr: float, sr_star: float, n: int, skew: float, kurt: float) -> float:
-    """Bailey and Lopez de Prado PSR, P(true SR > sr_star), per period SR; kurt is raw (normal = 3)."""
-    denom = np.sqrt(1.0 - skew * sr + (kurt - 1.0) / 4.0 * sr**2)
-    return float(st.norm.cdf((sr - sr_star) * np.sqrt(n - 1.0) / denom))
-
-
-def expected_max_sharpe(var_sr: float, n_trials: int) -> float:
-    """Expected maximum of n_trials per period Sharpe ratios with zero mean and variance var_sr."""
-    z1 = st.norm.ppf(1.0 - 1.0 / n_trials)
-    z2 = st.norm.ppf(1.0 - 1.0 / (n_trials * np.e))
-    return float(np.sqrt(var_sr) * ((1.0 - EULER) * z1 + EULER * z2))
-
-
-def deflated_sharpe(x: np.ndarray, trial_srs: np.ndarray, n_trials: int | None = None) -> tuple[float, float]:
-    """DSR of per period returns x given the per period Sharpe ratios of all trials. Returns (DSR, SR0)."""
-    x = np.asarray(x, dtype=float)
-    trial_srs = np.asarray(trial_srs, dtype=float)
-    n_trials = len(trial_srs) if n_trials is None else n_trials
-    sr0 = expected_max_sharpe(float(np.var(trial_srs, ddof=1)), n_trials)
-    sr = float(x.mean() / x.std(ddof=1))
-    dsr = probabilistic_sharpe(sr, sr0, len(x), float(st.skew(x)), float(st.kurtosis(x, fisher=False)))
-    return dsr, sr0
