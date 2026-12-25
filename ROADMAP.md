@@ -37,8 +37,9 @@ Started 2026-12-08.
 ## Health data
 
 - [ ] 18. Health backlog H7: health spending growth decomposition from World Bank WDI indicators, one country group, with the identity checked to the cent.
-- [ ] 19. Health backlog H4: abridged life table function with known answer tests against a published table.
-- [ ] 20. Health backlog H4: Arriaga decomposition of a change in life expectancy between two years.
+- [x] 19. Health backlog H4: abridged life table function with known answer tests against a published table (2026-12-24, project 17: rebuilt from their own death rates, 18 WHO Global Health Observatory tables for the United States, Pakistan and Japan in 2000 and 2019 are reproduced to 0.0000003 of a year of life expectancy when the expectation of life at 85 is taken from the table; the published tables imply 1.6 years lived by those who die at ages 1 to 4, 2.5 in each five year group, and 0.1 of a year for infants in 116 countries against 0.3 in 69; closing the table with one over the published death rate at 85 and over overstates life expectancy at birth by 0.01 to 1.48 years, most where most people reach 85; the reason is not established).
+- [ ] 20. Health backlog H4: Arriaga decomposition of a change in life expectancy between two years. Use the project 17 tables for 2000 and 2019, with a test that the age contributions add up to the change in life expectancy at birth.
+- [ ] 36. Project 17: read the WHO methods document for the Global Health Estimates life tables and record in the README how the 85 and over group is closed and how the infant value of 0.1 or 0.3 is assigned to a country.
 - [ ] 21. Health backlog H11: Pakistan and South Asia NCD indicators from the World Bank API, one comparison table and chart.
 - [ ] 22. Project 06: add a table of hypertension prevalence by sex with confidence intervals from the existing output files.
 
@@ -53,6 +54,7 @@ Started 2026-12-08.
 
 ## Notes
 
+* The WHO Global Health Observatory OData API (`ghoapi.azureedge.net/api/`) was reachable with curl and with Python's urllib on 2026-12-24 and needs no key. `www.ssa.gov` returned HTTP 403 that day.
 * The journal text of Bailey and Lopez de Prado (2014) was not reachable from the automated environment on 2026-12-23; the worked example's inputs and results were read from a published walk through (`interactiveml.org/blog/deflated-sharpe-ratio`) and reproduced by the code. AQR's time series momentum files downloaded with `get_data.py aqr` in project 12 that day.
 
 * FRED returned HTTP 403 (access denied) to nearly every request from the automated environment on 2026-12-20, with curl and with Python's urllib, so step 34 was not attempted that day. The BLS producer price index for slaughter hogs (`WPU0132` on FRED) is a candidate series for it, not yet downloaded or checked.

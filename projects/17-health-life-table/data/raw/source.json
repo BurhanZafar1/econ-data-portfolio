@@ -1,0 +1,28 @@
+{
+  "source": "World Health Organization, Global Health Observatory, life tables by country",
+  "source_page": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-ghe-life-tables",
+  "api_urls": {
+    "mx": "https://ghoapi.azureedge.net/api/LIFE_0000000029?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "qx": "https://ghoapi.azureedge.net/api/LIFE_0000000030?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "lx": "https://ghoapi.azureedge.net/api/LIFE_0000000031?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "dx": "https://ghoapi.azureedge.net/api/LIFE_0000000032?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "Lx": "https://ghoapi.azureedge.net/api/LIFE_0000000033?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "Tx": "https://ghoapi.azureedge.net/api/LIFE_0000000034?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "ex": "https://ghoapi.azureedge.net/api/LIFE_0000000035?$filter=%28SpatialDim%20eq%20%27USA%27%20or%20SpatialDim%20eq%20%27PAK%27%20or%20SpatialDim%20eq%20%27JPN%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29"
+  },
+  "retrieved": "2026-12-24",
+  "who_record_dates": [
+    "2024-09-09",
+    "2026-10-01",
+    "2026-10-02"
+  ],
+  "rows": 342,
+  "sha256": "cd9563128e3c114bbe8d6c04b942acd6e66b55e508f1ca136145857fc44d12fb",
+  "infant_file_api_urls": {
+    "lx": "https://ghoapi.azureedge.net/api/LIFE_0000000031?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27%20and%20%28Dim2%20eq%20%27AGEGROUP_YEARS00-01%27%20or%20Dim2%20eq%20%27AGEGROUP_YEARS01-04%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "dx": "https://ghoapi.azureedge.net/api/LIFE_0000000032?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27%20and%20%28Dim2%20eq%20%27AGEGROUP_YEARS00-01%27%20or%20Dim2%20eq%20%27AGEGROUP_YEARS01-04%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29",
+    "Lx": "https://ghoapi.azureedge.net/api/LIFE_0000000033?$filter=SpatialDimType%20eq%20%27COUNTRY%27%20and%20Dim1%20eq%20%27SEX_BTSX%27%20and%20%28Dim2%20eq%20%27AGEGROUP_YEARS00-01%27%20or%20Dim2%20eq%20%27AGEGROUP_YEARS01-04%27%29%20and%20%28TimeDim%20eq%202000%20or%20TimeDim%20eq%202019%29"
+  },
+  "infant_file_rows": 370,
+  "infant_file_sha256": "7f6aef8b7e7aab7a4b76508e92b6c9e3b7fb18161c079877efa9a5a6e754892f"
+}

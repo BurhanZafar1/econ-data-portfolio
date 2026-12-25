@@ -1,0 +1,33 @@
+{
+  "tables": 18,
+  "max_abs_diff_qx": 2.8229354340214563e-09,
+  "max_rel_diff_qx": 3.759760193955408e-06,
+  "max_abs_diff_lx_per_100k": 0.0004854608414461836,
+  "max_abs_diff_ex_years_open_group_from_table": 3.1693335245108756e-07,
+  "e0_gap_years_when_closed_with_1_over_m": {
+    "min": 0.009579085436634216,
+    "max": 1.476941595292942
+  },
+  "open_ex_gap_years": {
+    "min": 0.07911861819650845,
+    "max": 2.088886806140832
+  },
+  "published_open_mx_over_life_table_mx": {
+    "min": 0.7855716459154118,
+    "max": 0.9794968074339776
+  },
+  "countries_in_infant_file": 185,
+  "countries_with_infant_ax_0.1": 116,
+  "countries_with_infant_ax_0.3": 69,
+  "countries_whose_infant_ax_differs_between_2000_and_2019": 0,
+  "infant_death_rate_range_by_infant_ax": {
+    "0.1": {
+      "min": 0.001866592627315158,
+      "max": 0.06105268816089452
+    },
+    "0.3": {
+      "min": 0.006112284688225967,
+      "max": 0.13875849467280305
+    }
+  }
+}
