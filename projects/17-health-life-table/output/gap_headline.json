@@ -1,0 +1,101 @@
+{
+  "gap_is": "JPN minus USA",
+  "max_abs_gap_between_sum_and_published_gap_years": 4.561977462458344e-10,
+  "max_abs_diff_between_directions_years": 0.27867407734090544,
+  "by_year_and_sex": {
+    "2000": {
+      "both": {
+        "e0_USA": 76.661,
+        "e0_JPN": 81.3246,
+        "gap": 4.6636,
+        "sum_of_contributions": 4.6636,
+        "under_5": 0.3188,
+        "5_to_24": 0.2741,
+        "25_to_44": 0.5594,
+        "45_to_64": 1.1795,
+        "65_to_84": 1.8556,
+        "85_and_over": 0.4761,
+        "under_65": 2.3319,
+        "share_under_65": 0.5,
+        "max_abs_diff_between_directions": 0.1565
+      },
+      "female": {
+        "e0_USA": 79.095,
+        "e0_JPN": 84.5718,
+        "gap": 5.4768,
+        "sum_of_contributions": 5.4768,
+        "under_5": 0.2916,
+        "5_to_24": 0.1661,
+        "25_to_44": 0.4137,
+        "45_to_64": 1.334,
+        "65_to_84": 2.5085,
+        "85_and_over": 0.7629,
+        "under_65": 2.2054,
+        "share_under_65": 0.4027,
+        "max_abs_diff_between_directions": 0.271
+      },
+      "male": {
+        "e0_USA": 74.1607,
+        "e0_JPN": 77.8981,
+        "gap": 3.7374,
+        "sum_of_contributions": 3.7374,
+        "under_5": 0.3413,
+        "5_to_24": 0.3597,
+        "25_to_44": 0.6752,
+        "45_to_64": 1.049,
+        "65_to_84": 1.1622,
+        "85_and_over": 0.15,
+        "under_65": 2.4252,
+        "share_under_65": 0.6489,
+        "max_abs_diff_between_directions": 0.0405
+      }
+    },
+    "2019": {
+      "both": {
+        "e0_USA": 78.7566,
+        "e0_JPN": 84.2338,
+        "gap": 5.4772,
+        "sum_of_contributions": 5.4772,
+        "under_5": 0.316,
+        "5_to_24": 0.2854,
+        "25_to_44": 0.9221,
+        "45_to_64": 1.5364,
+        "65_to_84": 1.8475,
+        "85_and_over": 0.5698,
+        "under_65": 3.0599,
+        "share_under_65": 0.5587,
+        "max_abs_diff_between_directions": 0.1739
+      },
+      "female": {
+        "e0_USA": 80.9448,
+        "e0_JPN": 86.8542,
+        "gap": 5.9094,
+        "sum_of_contributions": 5.9094,
+        "under_5": 0.2823,
+        "5_to_24": 0.1582,
+        "25_to_44": 0.6375,
+        "45_to_64": 1.478,
+        "65_to_84": 2.5158,
+        "85_and_over": 0.8376,
+        "under_65": 2.556,
+        "share_under_65": 0.4325,
+        "max_abs_diff_between_directions": 0.2787
+      },
+      "male": {
+        "e0_USA": 76.636,
+        "e0_JPN": 81.5449,
+        "gap": 4.9089,
+        "sum_of_contributions": 4.9089,
+        "under_5": 0.3455,
+        "5_to_24": 0.3924,
+        "25_to_44": 1.1519,
+        "45_to_64": 1.5738,
+        "65_to_84": 1.2209,
+        "85_and_over": 0.2243,
+        "under_65": 3.4636,
+        "share_under_65": 0.7056,
+        "max_abs_diff_between_directions": 0.0591
+      }
+    }
+  }
+}
