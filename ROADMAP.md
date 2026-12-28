@@ -47,7 +47,8 @@ Started 2026-12-08.
 
 ## Tests, documentation and cleanup
 
-- [ ] 23. Add a root level script that runs every project's test suite and prints one line per project.
+- [x] 23. Add a root level script that runs every project's test suite and prints one line per project. (2026-12-27, `run_tests.py`: 19 suites, 607 tests passed, 6 skipped in project 12 and none failed, on Python 3.13 with newer packages than the pinned ones; the runner also flags a suite that passes but changes files in its folder, which caught project 05, whose tests reran the pipeline into `output/` and rewrote the two committed charts; that test now writes to a temporary folder and compares the fresh tables with the committed ones.)
+- [ ] 39. Run each project's tests in an environment built from its own `requirements.txt` (pinned versions), one project at a time, and record which pass; the 2026-12-27 run used newer versions only.
 - [ ] 24. Add a GitHub Actions workflow that runs the test suites of the projects whose data is committed.
 - [ ] 25. Check every project README for a data retrieval date and source URL; add any that are missing.
 - [ ] 26. Project 12: document in the README which tests are skipped until `get_data.py` has downloaded the AQR files, and why.

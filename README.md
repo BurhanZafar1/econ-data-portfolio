@@ -34,6 +34,15 @@ bash build/run_all.sh  # project 02 (project 04: bash code/run_all.sh); each REA
 pytest
 ```
 
+To run every test suite at once, from the repository root, with the packages of every project installed:
+
+```bash
+python run_tests.py             # one line per suite: counts, seconds, status
+python run_tests.py --skip 08   # leave out the slowest suite (project 08, over a minute)
+```
+
+On 2026-12-27 this ran 19 suites (the runner's own tests, `shared/` and the 17 projects): 607 tests passed, 6 were skipped (project 12, which needs the AQR files) and none failed, in a little over two minutes. That run used Python 3.13 with newer package versions than the ones pinned in the projects' `requirements.txt` files, so it shows the tests pass there; it is not a check of the pinned versions. The runner also reports a suite that passes but leaves modified or new files in its folder.
+
 Code used by more than one project is in [shared/](shared): the probabilistic and deflated Sharpe ratio functions behind projects 10 and 12, with known answer tests against the worked example in Bailey and Lopez de Prado (2014).
 
 Planned next steps are in [ROADMAP.md](ROADMAP.md).
