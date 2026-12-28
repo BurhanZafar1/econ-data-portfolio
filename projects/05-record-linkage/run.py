@@ -1,7 +1,13 @@
-"""Reproduce every table, chart and number in the README: python run.py."""
+"""Reproduce every table, chart and number in the README: python run.py.
+
+`python run.py --output some/folder` writes the same files to another folder
+and leaves `output/` alone; the tests use it so that running them does not
+rewrite the committed charts.
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -45,8 +51,9 @@ def blocking_table(left: pd.DataFrame, right: pd.DataFrame, links: pd.MultiIndex
     return pd.DataFrame(rows)
 
 
-def main() -> None:
-    OUTPUT.mkdir(exist_ok=True)
+def main(output: Path = OUTPUT) -> None:
+    """Run the pipeline and write every table and chart to `output`."""
+    output.mkdir(parents=True, exist_ok=True)
     left = load_file(DATA / "febrl4_a.csv")
     right = load_file(DATA / "febrl4_b.csv")
     links = true_links(left, right)
@@ -107,17 +114,17 @@ def main() -> None:
         "match_weight_cutoff_bits": cutoff_weight,
     }
 
-    comparison.drop(columns="true_links_total").to_csv(OUTPUT / "method_comparison.csv", index=False)
-    (OUTPUT / "method_comparison.md").write_text(
+    comparison.drop(columns="true_links_total").to_csv(output / "method_comparison.csv", index=False)
+    (output / "method_comparison.md").write_text(
         report.markdown_table(comparison.drop(columns="true_links_total")))
-    blocking_table(left, right, links).to_csv(OUTPUT / "blocking_passes.csv", index=False)
-    fellegi_sunter.parameter_table(model).to_csv(OUTPUT / "m_u_parameters.csv", index=False)
+    blocking_table(left, right, links).to_csv(output / "blocking_passes.csv", index=False)
+    fellegi_sunter.parameter_table(model).to_csv(output / "m_u_parameters.csv", index=False)
     threshold_curve(posterior, links, CURVE_THRESHOLDS).to_csv(
-        OUTPUT / "threshold_curve.csv", index=False)
-    (OUTPUT / "headline.json").write_text(json.dumps(headline, indent=2) + "\n")
+        output / "threshold_curve.csv", index=False)
+    (output / "headline.json").write_text(json.dumps(headline, indent=2) + "\n")
 
-    report.weight_histogram(weights, is_true, cutoff_weight, OUTPUT / "match_weights.png")
-    report.method_chart(comparison, OUTPUT / "method_comparison.png")
+    report.weight_histogram(weights, is_true, cutoff_weight, output / "match_weights.png")
+    report.method_chart(comparison, output / "method_comparison.png")
 
     print(report.markdown_table(comparison.drop(columns="true_links_total")))
     for key, value in headline.items():
@@ -125,4 +132,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT,
+                        help="folder to write the tables and charts to (default: output/)")
+    main(parser.parse_args().output)

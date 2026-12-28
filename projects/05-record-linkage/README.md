@@ -40,7 +40,7 @@ python run.py
 pytest
 ```
 
-Tests include known answers (published Jaro-Winkler values, Soundex codes, hand computed posteriors) and EM recovery of simulated m and u.
+Tests include known answers (published Jaro-Winkler values, Soundex codes, hand computed posteriors) and EM recovery of simulated m and u. One test file runs the whole pipeline into a temporary folder (`python run.py --output <folder>`) and checks the tables it writes against the committed ones, so running the tests does not rewrite anything in `output/`. The two charts are not compared, because their bytes differ between matplotlib versions.
 
 ## Results
 

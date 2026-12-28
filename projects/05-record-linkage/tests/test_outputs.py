@@ -12,13 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
-def fresh_run():
-    subprocess.run([sys.executable, str(ROOT / "run.py")], check=True, capture_output=True)
+def fresh_run(tmp_path_factory):
+    # Written to a temporary folder: the charts differ byte for byte between
+    # matplotlib versions, so a run into output/ would modify committed files.
+    out = tmp_path_factory.mktemp("output")
+    subprocess.run([sys.executable, str(ROOT / "run.py"), "--output", str(out)],
+                   check=True, capture_output=True)
     return {
-        "headline": json.loads((ROOT / "output" / "headline.json").read_text()),
-        "methods": pd.read_csv(ROOT / "output" / "method_comparison.csv"),
-        "params": pd.read_csv(ROOT / "output" / "m_u_parameters.csv"),
-        "blocking": pd.read_csv(ROOT / "output" / "blocking_passes.csv"),
+        "out": out,
+        "headline": json.loads((out / "headline.json").read_text()),
+        "methods": pd.read_csv(out / "method_comparison.csv"),
+        "params": pd.read_csv(out / "m_u_parameters.csv"),
+        "blocking": pd.read_csv(out / "blocking_passes.csv"),
     }
 
 
@@ -55,3 +60,14 @@ def test_headline_numbers(fresh_run):
     assert methods.loc["Exact merge on name and birth date", "true_links_found"] == 2_079
     assert methods.loc["Fellegi-Sunter, all fields, one to one", "true_links_found"] == 4_974
     assert methods.loc["Fellegi-Sunter, all fields, one to one", "false_links"] == 0
+
+
+def test_fresh_tables_match_the_committed_ones(fresh_run):
+    for name in ["method_comparison.csv", "m_u_parameters.csv", "blocking_passes.csv", "threshold_curve.csv"]:
+        fresh = pd.read_csv(fresh_run["out"] / name)
+        committed = pd.read_csv(ROOT / "output" / name)
+        pd.testing.assert_frame_equal(fresh, committed, check_exact=False, rtol=1e-9)
+    committed_headline = json.loads((ROOT / "output" / "headline.json").read_text())
+    assert fresh_run["headline"].keys() == committed_headline.keys()
+    for key, value in committed_headline.items():
+        assert fresh_run["headline"][key] == pytest.approx(value, rel=1e-9)
