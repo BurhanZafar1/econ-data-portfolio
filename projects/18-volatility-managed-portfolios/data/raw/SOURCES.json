@@ -1,0 +1,48 @@
+{
+  "retrieved": "2026-12-28",
+  "base_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/",
+  "files": {
+    "F-F_Research_Data_Factors_CSV.zip": {
+      "sha256_of_zip": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+      "first_line": "This file was created using the 202610 CRSP database.",
+      "rows": 1204,
+      "first": "1926-07-31",
+      "last": "2026-10-31"
+    },
+    "F-F_Research_Data_Factors_daily_CSV.zip": {
+      "sha256_of_zip": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+      "first_line": "This file was created by using the 202610 CRSP database.",
+      "rows": 26360,
+      "first": "1926-07-01",
+      "last": "2026-10-30"
+    },
+    "F-F_Momentum_Factor_CSV.zip": {
+      "sha256_of_zip": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+      "first_line": "This file was created using the 202610 CRSP database.  It",
+      "rows": 1198,
+      "first": "1927-01-31",
+      "last": "2026-10-31"
+    },
+    "F-F_Momentum_Factor_daily_CSV.zip": {
+      "sha256_of_zip": "f85df2c620ed02244006c06f6f69d04f745265a2dcc6464ff840faf30e017b41",
+      "first_line": "This file was created by using the 202610 CRSP database.  It",
+      "rows": 26259,
+      "first": "1926-11-03",
+      "last": "2026-10-30"
+    },
+    "F-F_Research_Data_5_Factors_2x3_CSV.zip": {
+      "sha256_of_zip": "d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422",
+      "first_line": "This file was created using the 202610 CRSP database.",
+      "rows": 760,
+      "first": "1963-07-31",
+      "last": "2026-10-31"
+    },
+    "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip": {
+      "sha256_of_zip": "29ab4cd571e8bf181e2ec4146223f086bd335a74c42890bfdef51b966fa7e69e",
+      "first_line": "This file was created by using the 202610 CRSP database.",
+      "rows": 15940,
+      "first": "1963-07-01",
+      "last": "2026-10-30"
+    }
+  }
+}

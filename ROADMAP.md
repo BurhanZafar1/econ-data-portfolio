@@ -30,7 +30,9 @@ Started 2026-12-08.
 - [ ] 13. Backlog 08: step two, apply to a set of dated public announcements with daily returns from a public source, with inference. Report the BMP test first and the cross sectional t beside it, and check for events that share a date.
 - [x] 14. Papers queue 5: deflated Sharpe ratio as a small shared module with known answer tests, then point projects 10 and 12 at it (2026-12-23, `shared/`, no market data: the module reproduces the worked example in Bailey and Lopez de Prado (2014), a deflated ratio of 0.9004 at 100 trials and 0.9505 at 46; the standard error that assumes normal returns is 23 percent too small for simulated returns with skewness -2 and kurtosis 9; the best of 50 useless strategies passes a plain test in 91 percent of 200 simulated studies and the deflated ratio in none, so the method is conservative there; projects 10 and 12 give the same deflated ratios as before; trials are assumed independent and returns uncorrelated over time).
 - [ ] 35. Shared module: estimate the number of independent trials from the correlation of the trial returns, after reading how Bailey and Lopez de Prado (2014) treat dependent trials, with a simulation check, and report the deflated ratios of projects 10 and 12 at that count beside the current ones.
-- [ ] 15. Papers queue 12: volatility managed portfolios on Ken French factors, replication table first.
+- [x] 15. Papers queue 12: volatility managed portfolios on Ken French factors, replication table first. (2026-12-28, project 18: with the French files built from the 2026-10 CRSP database and a sample ending 2015-04, the observation counts of Moreira and Muir (2017), Table I, Panel A are met exactly for the six factors the library provides and every alpha is within 0.37 of a percentage point a year of the published one, under half its published standard error; market 4.93 against 4.86, momentum 12.83 against 12.51, profitability 2.80 against 2.44; the reason for the remaining gaps is not established; in sample only, no costs, and the market weight reaches 16.8.)
+- [ ] 40. Project 18: out of sample from 2015-05 to 2026-10. Repeat the regression on the months after the paper's sample, with c fixed at its value from the paper's sample, and report the alpha with its interval and the Sharpe ratios beside the in sample ones.
+- [ ] 41. Project 18: the real time check of Cederburg, O'Doherty, Wang and Yan (2020). Read the paper first, then compare an investor who mixes the managed and the original factor with weights estimated only from past data against one who holds the original factor, and add a cap on the weight (for example 1.5 and 3).
 - [ ] 16. Backlog 06: credit scorecard. Step one, weight of evidence binning function with tests.
 - [ ] 17. Backlog 15: inflation nowcast. Step one, data pull from FRED and an out of sample benchmark (random walk and AR).
 
@@ -57,6 +59,7 @@ Started 2026-12-08.
 
 ## Notes
 
+* The Kenneth R. French Data Library (`mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/`) was reachable with curl and with Python's urllib on 2026-12-28 and needs no key. The published version of Moreira and Muir (2017) was readable that day on the first author's page.
 * The WHO Global Health Observatory OData API (`ghoapi.azureedge.net/api/`) was reachable with curl and with Python's urllib on 2026-12-24 and needs no key. `www.ssa.gov` returned HTTP 403 that day.
 * The journal text of Bailey and Lopez de Prado (2014) was not reachable from the automated environment on 2026-12-23; the worked example's inputs and results were read from a published walk through (`interactiveml.org/blog/deflated-sharpe-ratio`) and reproduced by the code. AQR's time series momentum files downloaded with `get_data.py aqr` in project 12 that day.
 
