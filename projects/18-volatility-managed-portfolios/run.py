@@ -1,4 +1,5 @@
-"""Replicate Table I, Panel A of Moreira and Muir (2017) for the six factors in the French library.
+"""Replicate Table I, Panel A of Moreira and Muir (2017) for the six factors in the French library,
+then repeat the regression on the months after the paper's sample.
 
 Reads the committed files in data/raw (written by get_data.py) and writes the tables
 and the chart to output/. Run from this folder:  python run.py
@@ -18,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from volman.managed import alpha_regression, managed_returns, realized_variance, sharpe_ratio
+from volman.oos import split_sample
 from volman.paper import END, FACTORS, TABLE1_PANEL_A
 
 RAW = ROOT / "data" / "raw"
@@ -71,6 +73,68 @@ def variance_definition_table(monthly: pd.DataFrame, daily: pd.DataFrame, end=EN
     return pd.DataFrame(rows).set_index("factor")
 
 
+def out_of_sample_table(monthly: pd.DataFrame, daily: pd.DataFrame, cut=END) -> pd.DataFrame:
+    """One row per factor: the regression on the months after `cut`, with c set on the months up to it."""
+    rows = []
+    for factor in FACTORS:
+        res = split_sample(monthly[factor], realized_variance(daily[factor]), cut)
+        a, b = res["in"], res["out"]
+        rows.append({
+            "factor": factor,
+            "first_month": b["first_month"], "last_month": b["last_month"], "n": b["n"],
+            "c": res["c"],
+            "alpha": b["alpha"], "alpha_se": b["alpha_se"], "alpha_low": b["alpha_low"], "alpha_high": b["alpha_high"],
+            "alpha_t": b["alpha_t"], "beta": b["beta"], "r2": b["r2"], "rmse": b["rmse"],
+            "appraisal": b["appraisal"],
+            "sharpe_original": b["sharpe_original"], "sharpe_managed": b["sharpe_managed"],
+            "sd_original": b["sd_original"], "sd_managed": b["sd_managed"],
+            "weight_median": b["weight_median"], "weight_max": b["weight_max"],
+            "n_in": a["n"], "alpha_in": a["alpha"], "alpha_t_in": a["alpha_t"], "appraisal_in": a["appraisal"],
+            "sharpe_original_in": a["sharpe_original"], "sharpe_managed_in": a["sharpe_managed"],
+            "weight_median_in": a["weight_median"],
+            "expected_t": res["expected_t"], "gap": res["gap"],
+        })
+    return pd.DataFrame(rows).set_index("factor")
+
+
+def oos_to_markdown(table: pd.DataFrame) -> str:
+    lines = [
+        "| Factor | Months | Alpha | 95 percent interval | t | t expected | Gap | Appraisal ratio | In sample "
+        "| Sharpe, original | Sharpe, managed |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for factor, r in table.iterrows():
+        lines.append(
+            f"| {factor} | {r.n} | {r.alpha:.2f} | {r.alpha_low:.2f} to {r.alpha_high:.2f} | {r.alpha_t:.2f} "
+            f"| {r.expected_t:.2f} | {r.gap:.2f} | {r.appraisal:.2f} | {r.appraisal_in:.2f} "
+            f"| {r.sharpe_original:.2f} | {r.sharpe_managed:.2f} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def oos_chart(table: pd.DataFrame, path: Path):
+    """The t statistic after the cut beside the one expected if the earlier effect had continued."""
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    x = np.arange(len(table))
+    n_ratio = table["n"] / table["n_in"]
+    ax.errorbar(x - 0.12, table["expected_t"], yerr=1.96 * np.sqrt(1 + n_ratio), fmt="s", color="#c55a11",
+                capsize=3, label="Expected if the effect up to 2015-04 had continued, with 95 percent band")
+    ax.plot(x + 0.12, table["alpha_t"], "o", color="#1f4e79", label="Observed, 2015-05 to 2026-10")
+    ax.axhline(0, color="black", linewidth=0.8)
+    for level in (-1.96, 1.96):
+        ax.axhline(level, color="grey", linewidth=0.6, linestyle=":")
+    ax.set_xticks(x)
+    ax.set_xticklabels(table.index)
+    ax.set_ylabel("t statistic of the alpha")
+    ax.set_title("Volatility managed factors after the paper's sample, c fixed at its value up to 2015-04", fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def to_markdown(table: pd.DataFrame) -> str:
     lines = [
         "| Factor | Months | Alpha | Paper | Standard error | Paper | Beta | Paper | R squared | Paper | RMSE | Paper |",
@@ -112,9 +176,14 @@ def main():
     (OUT / "table1_replication.md").write_text(to_markdown(table))
     variance_definition_table(monthly, daily).to_csv(OUT / "alpha_by_variance_definition.csv", float_format="%.4f")
     chart(table, OUT / "fig1_alpha_replication.png")
+    oos = out_of_sample_table(monthly, daily)
+    oos.to_csv(OUT / "table2_out_of_sample.csv", float_format="%.4f")
+    (OUT / "table2_out_of_sample.md").write_text(oos_to_markdown(oos))
+    oos_chart(oos, OUT / "fig2_out_of_sample_t.png")
     show = table[["n", "alpha", "alpha_paper", "alpha_se", "alpha_se_paper", "alpha_t",
                   "sharpe_original", "sharpe_managed", "weight_median", "weight_share_above_3", "weight_max", "weight_max_month"]]
     print(show.round(2).to_string())
+    print(oos.drop(columns=["first_month", "last_month"]).round(2).T.to_string())
 
 
 if __name__ == "__main__":

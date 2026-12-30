@@ -33,12 +33,15 @@ def realized_variance(daily: pd.Series, min_days: int = 10, average: bool = Fals
     return rv
 
 
-def managed_returns(monthly: pd.Series, rv: pd.Series, start=None, end=None) -> pd.DataFrame:
+def managed_returns(monthly: pd.Series, rv: pd.Series, start=None, end=None, c=None) -> pd.DataFrame:
     """Original and volatility managed monthly returns over [start, end].
 
     Returns a frame with columns `f` (the original factor), `weight` (c / RV of the
-    month before) and `managed`. The constant c is set on the returned sample so
-    that the two series have the same standard deviation; it is in `attrs["c"]`.
+    month before) and `managed`. With `c=None` the constant c is set on the returned
+    sample so that the two series have the same standard deviation. A value passed
+    as `c` is used as it is, which is how a constant set on one period is carried
+    to a later one; the two standard deviations then differ. The constant used is
+    in `attrs["c"]`.
     """
     lagged = rv.shift(1).reindex(monthly.index)
     frame = pd.DataFrame({"f": monthly, "rv_lag": lagged}).dropna()
@@ -46,7 +49,10 @@ def managed_returns(monthly: pd.Series, rv: pd.Series, start=None, end=None) -> 
     if (frame["rv_lag"] <= 0).any():
         raise ValueError("realized variance must be positive")
     raw = frame["f"] / frame["rv_lag"]
-    c = frame["f"].std(ddof=1) / raw.std(ddof=1)
+    if c is None:
+        c = frame["f"].std(ddof=1) / raw.std(ddof=1)
+    elif not c > 0:
+        raise ValueError("c must be positive")
     out = pd.DataFrame({"f": frame["f"], "weight": c / frame["rv_lag"], "managed": c * raw})
     out.attrs["c"] = float(c)
     return out

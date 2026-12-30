@@ -1,10 +1,10 @@
-# 18 · Volatility managed portfolios: replicating Moreira and Muir (2017), Table I
+# 18 · Volatility managed portfolios: replicating Moreira and Muir (2017), Table I, and the years since
 
 ## The problem
 
 Moreira and Muir (2017) report that an investor who holds less of a risk factor after a volatile month and more after a calm one earns a higher return for the same risk than one who holds a fixed amount. The claim is surprising because the standard view is that risk and expected return move together, so cutting risk should cut return in proportion.
 
-This folder is step one: rebuild the first panel of their first table from public data, with tests, and say how close the rebuilt numbers are to the published ones. It makes no claim yet about whether the strategy can be run in practice or whether it has worked since the paper's sample ended. Those are the next steps on the roadmap.
+This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
 
 ## Why it matters
 
@@ -57,13 +57,50 @@ What the table shows:
 
 The match is not exact and the reason is not established. French rebuilds the factor history when CRSP is updated and when the construction changes, and the files used here are from 2026-10 while the paper used files from about 2015. That would explain small gaps, but the 2015 files were not available to check it. One choice in the method was checked: if realized variance is the average of the squared deviations and not their sum, which differs only because months have different numbers of trading days, the alphas become 4.85, -0.48, 1.77, 12.44, 2.88 and 0.33 (`output/alpha_by_variance_definition.csv`). That moves the market and momentum closer to the paper and size and profitability further away, so it does not account for the gaps either.
 
+## After the paper's sample: 2015-05 to 2026-10
+
+The paper's sample ends in 2015-04. The French files run to 2026-10, which leaves 138 months the authors did not have. For each factor the constant c is kept at the value set on the paper's sample, so the managed return in each later month uses only the realized variance of the month before and a number fixed in 2015. The regression is then run on the 138 months alone. The code is `src/volman/oos.py` and the full table is `output/table2_out_of_sample.csv`.
+
+Alpha in percent a year, with a 95 percent interval from robust standard errors:
+
+| Factor | Months | Alpha | 95 percent interval | t | t expected | Gap | Appraisal ratio | In sample | Sharpe, original | Sharpe, managed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mkt-RF | 138 | 1.17 | -6.98 to 9.33 | 0.28 | 1.13 | -0.80 | 0.10 | 0.33 | 0.76 | 0.54 |
+| SMB | 138 | -0.76 | -2.34 to 0.82 | -0.95 | -0.23 | -0.67 | -0.28 | -0.07 | -0.22 | -0.34 |
+| HML | 138 | -1.52 | -3.40 to 0.36 | -1.58 | 0.59 | -2.04 | -0.47 | 0.17 | 0.01 | -0.30 |
+| Mom | 138 | 1.38 | -1.13 to 3.89 | 1.07 | 2.69 | -1.52 | 0.31 | 0.87 | 0.19 | 0.35 |
+| RMW | 138 | 0.61 | -0.38 to 1.60 | 1.21 | 1.48 | -0.24 | 0.34 | 0.44 | 0.20 | 0.39 |
+| CMA | 138 | -1.15 | -2.78 to 0.49 | -1.38 | 0.25 | -1.47 | -0.41 | 0.07 | 0.01 | -0.27 |
+
+![The t statistic after 2015-04 beside the one expected](output/fig2_out_of_sample_t.png)
+
+How to read the columns:
+
+* The alpha in percent depends on the size of the position, and with c fixed the positions were small. The median monthly realized variance of the five long and short factors was 2.3 to 4.0 times as large after 2015-04 as over the long sample that set c (1.3 times for the market), so their median weight fell from between 0.73 and 1.09 to between 0.25 and 0.34, and their managed versions ran at 28 to 51 percent of the factor's own standard deviation. For the market the median weight was 0.71 and the two standard deviations were about equal (4.40 and 4.48 percent a month). An alpha of 1.38 for momentum after 2015 is therefore not on the same scale as 12.83 before.
+* The appraisal ratio is the alpha divided by the standard deviation of the regression residual, both annual. It does not depend on c, so it can be compared across the two periods. The column "In sample" is the same ratio up to 2015-04.
+* "t expected" is the t statistic that 138 months would be expected to give if the appraisal ratio up to 2015-04 had continued: the in sample t times the square root of 138 over the in sample number of months. "Gap" is the observed t less the expected one, divided by the square root of one plus that ratio of months, so it is in standard errors.
+
+What the table shows:
+
+* No alpha after 2015-04 can be told apart from zero. The largest t statistic is 1.21 (profitability) and the most negative is -1.58 (value).
+* The sample is too short to settle the market result in either direction. Had the in sample effect continued unchanged, the expected t for the market would have been 1.13, well short of 2. The observed 0.28 is 0.8 of a standard error below that. The interval for the market alpha runs from -6.98 to 9.33 and contains both zero and the paper's 4.86.
+* Momentum is the one factor where 138 months could have confirmed the result: the expected t was 2.69 and the observed one is 1.07, a gap of 1.5 standard errors. The appraisal ratio fell from 0.87 to 0.31. That is weaker than before but not clearly different from it.
+* Every factor came in below what its in sample effect implies. Value is the furthest, at 2.0 standard errors, with an appraisal ratio of -0.47 against 0.17 before. The six factors are correlated and share the same months, so this is not six separate pieces of evidence.
+* Sharpe ratios over the 138 months: for the market the managed version had the lower one, 0.54 against 0.76, in a period when the market earned 11.9 percent a year over bills. For momentum and profitability the managed version had the higher one, 0.35 against 0.19 and 0.39 against 0.20. For size, value and investment both are near zero or negative and the managed one is lower.
+
+A check on the gap itself: in `tests/test_oos.py`, 120 samples are simulated in which the effect is the same before and after the cut. The gap there has a standard deviation of 1.03, as assumed, but averages -0.23 and not zero. So small negative gaps are partly a property of the measure, and the 2.0 for value is weaker evidence than it looks.
+
+In short, the months since the paper do not confirm the result and do not overturn it. The managed market factor did not beat the market after 2015, but eleven and a half years is too few to say the published alpha has gone.
+
 ## Limits
 
-* This is an in sample result on the paper's own period. Nothing here is out of sample.
-* The constant c uses the standard deviation over the whole sample, which no investor knew in advance. It does not change the Sharpe ratio or the t statistic of the alpha, but the size of the alpha in percent depends on it.
+* The in sample table is on the paper's own period. The out of sample table uses 138 months, which is short: only an effect as strong as the one for momentum would be expected to show up clearly.
+* Keeping c fixed is one honest way to run the strategy after 2015, but it leaves the managed factors at well under the risk of the original ones. An investor who reset c each year from past data would have held larger positions. That would change the alpha in percent and not the appraisal ratio or the t statistic.
+* The reading of the gap against 2 assumes the t statistic has a standard error of one and that returns in different months are independent.
+* In the first table the constant c uses the standard deviation over the whole sample, which no investor knew in advance. It does not change the Sharpe ratio or the t statistic of the alpha, but the size of the alpha in percent depends on it.
 * The weights are large at times. For the market the median weight is 0.94 and 8 percent of months have a weight above 3; the largest is 16.8 in 1964-03, after a February in which the daily market return had a standard deviation of 0.18 percent. For momentum 16 percent of months are above 3 and the largest weight is 20.5. No limit on leverage is applied.
 * No trading costs. The factors are themselves long and short portfolios that are costly to trade, and the managed version changes its position every month.
-* A positive alpha says that some mix of the managed and the original factor beat the original alone over the sample. The mix that does so is known only afterwards. Cederburg, O'Doherty, Wang and Yan (2020, Journal of Financial Economics) examine whether an investor could have captured the gain in real time; that check is not done here.
+* A positive in sample alpha says that some mix of the managed and the original factor beat the original alone over the sample. The mix that does so is known only afterwards. Cederburg, O'Doherty, Wang and Yan (2020, Journal of Financial Economics) examine whether an investor could have captured the gain in real time; that check is not done here.
 * Six of the paper's ten factors are covered.
 
 ## Run
@@ -71,7 +108,7 @@ The match is not exact and the reason is not established. French rebuilds the fa
 ```bash
 pip install -r requirements.txt
 python run.py          # tables and chart from the committed files
-python -m pytest       # 20 tests, about 25 seconds
+python -m pytest       # 31 tests, about 35 seconds
 python get_data.py     # optional: download the files again; history can be revised
 ```
 
@@ -79,6 +116,7 @@ python get_data.py     # optional: download the files again; history can be revi
 
 * `tests/test_french.py`: the parser reads the monthly block and not the annual one, turns the missing code into a blank, and reads daily dates.
 * `tests/test_managed.py`: realized variance, the managed return and the regression worked by hand on three or four numbers; the weight for a month does not change when later data change; on simulated returns with constant volatility the mean alpha over 60 samples is near zero, and with persistent volatility and a constant mean return it is positive.
+* `tests/test_oos.py`: a given c is used unchanged; the appraisal ratio, the expected t and the gap worked by hand; changing every return and variance after the cut leaves c and the in sample results alone; the gap has about unit spread on simulated samples where the effect continues; the committed out of sample table is what the code produces and supports each statement above.
 * `tests/test_replication.py`: the committed files give the paper's observation counts exactly and alphas within 0.4 of the published ones, and the committed output table is what the code produces.
 
 ## Reference
