@@ -1,5 +1,6 @@
 """Replicate Table I, Panel A of Moreira and Muir (2017) for the six factors in the French library,
-then repeat the regression on the months after the paper's sample.
+then repeat the regression on the months after the paper's sample, with the constant c fixed
+at the end of that sample and with c reset each January from earlier data.
 
 Reads the committed files in data/raw (written by get_data.py) and writes the tables
 and the chart to output/. Run from this folder:  python run.py
@@ -19,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from volman.managed import alpha_regression, managed_returns, realized_variance, sharpe_ratio
-from volman.oos import split_sample
+from volman.oos import reset_sample, split_sample
 from volman.paper import END, FACTORS, TABLE1_PANEL_A
 
 RAW = ROOT / "data" / "raw"
@@ -95,6 +96,69 @@ def out_of_sample_table(monthly: pd.DataFrame, daily: pd.DataFrame, cut=END) -> 
             "expected_t": res["expected_t"], "gap": res["gap"],
         })
     return pd.DataFrame(rows).set_index("factor")
+
+
+RULES = (("fixed", "Fixed in 2015-04", None), ("expanding", "Reset, all earlier months", None),
+         ("trailing_240", "Reset, last 240 months", 240))
+
+
+def reset_table(monthly: pd.DataFrame, daily: pd.DataFrame, cut=END) -> pd.DataFrame:
+    """Three rows per factor: the months after `cut` with c fixed at the cut, reset each January
+    from all earlier months, and reset each January from the 240 months before it."""
+    rows = []
+    for factor in FACTORS:
+        rv = realized_variance(daily[factor])
+        for rule, label, window in RULES:
+            res = reset_sample(monthly[factor], rv, cut, window=window)
+            b = res["fixed"] if rule == "fixed" else res["reset"]
+            rows.append({
+                "factor": factor, "rule": rule, "label": label, "n": b["n"],
+                "c_first": res["c_fixed"] if rule == "fixed" else res["c_first"],
+                "c_last": res["c_fixed"] if rule == "fixed" else res["c_last"],
+                "alpha": b["alpha"], "alpha_se": b["alpha_se"], "alpha_low": b["alpha_low"], "alpha_high": b["alpha_high"],
+                "alpha_t": b["alpha_t"], "beta": b["beta"], "appraisal": b["appraisal"],
+                "sd_original": b["sd_original"], "sd_managed": b["sd_managed"],
+                "sd_ratio": b["sd_managed"] / b["sd_original"],
+                "weight_median": b["weight_median"], "weight_max": b["weight_max"],
+                "sharpe_original": b["sharpe_original"], "sharpe_managed": b["sharpe_managed"],
+            })
+    return pd.DataFrame(rows).set_index(["factor", "rule"])
+
+
+def reset_to_markdown(table: pd.DataFrame) -> str:
+    lines = [
+        "| Factor | Rule for c | c, 2015 | c, 2026 | Risk against the factor | Median weight | Largest weight "
+        "| Alpha | 95 percent interval | t | Appraisal ratio |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for (factor, _), r in table.iterrows():
+        lines.append(
+            f"| {factor} | {r.label} | {r.c_first:.2f} | {r.c_last:.2f} | {r.sd_ratio:.2f} | {r.weight_median:.2f} "
+            f"| {r.weight_max:.2f} | {r.alpha:.2f} | {r.alpha_low:.2f} to {r.alpha_high:.2f} | {r.alpha_t:.2f} "
+            f"| {r.appraisal:.2f} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def reset_chart(table: pd.DataFrame, path: Path):
+    """Risk of the managed factor against the original one after the cut, under each rule for c."""
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    x = np.arange(len(FACTORS))
+    colors = {"fixed": "#1f4e79", "expanding": "#7f9fc0", "trailing_240": "#c55a11"}
+    for i, (rule, label, _) in enumerate(RULES):
+        values = [table.loc[(factor, rule), "sd_ratio"] for factor in FACTORS]
+        ax.bar(x + (i - 1) * 0.26, values, width=0.26, color=colors[rule], label=label)
+    ax.axhline(1, color="black", linewidth=0.8, linestyle=":")
+    ax.set_xticks(x)
+    ax.set_xticklabels(FACTORS)
+    ax.set_ylabel("Standard deviation, managed over original")
+    ax.set_title("Risk of the managed factor against the original, 2015-05 to 2026-10, by rule for c", fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
 
 
 def oos_to_markdown(table: pd.DataFrame) -> str:
@@ -180,10 +244,15 @@ def main():
     oos.to_csv(OUT / "table2_out_of_sample.csv", float_format="%.4f")
     (OUT / "table2_out_of_sample.md").write_text(oos_to_markdown(oos))
     oos_chart(oos, OUT / "fig2_out_of_sample_t.png")
+    reset = reset_table(monthly, daily)
+    reset.to_csv(OUT / "table3_reset_c.csv", float_format="%.4f")
+    (OUT / "table3_reset_c.md").write_text(reset_to_markdown(reset))
+    reset_chart(reset, OUT / "fig3_risk_by_rule.png")
     show = table[["n", "alpha", "alpha_paper", "alpha_se", "alpha_se_paper", "alpha_t",
                   "sharpe_original", "sharpe_managed", "weight_median", "weight_share_above_3", "weight_max", "weight_max_month"]]
     print(show.round(2).to_string())
     print(oos.drop(columns=["first_month", "last_month"]).round(2).T.to_string())
+    print(reset.drop(columns=["label"]).round(2).to_string())
 
 
 if __name__ == "__main__":

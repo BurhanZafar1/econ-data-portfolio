@@ -4,7 +4,7 @@
 
 Moreira and Muir (2017) report that an investor who holds less of a risk factor after a volatile month and more after a calm one earns a higher return for the same risk than one who holds a fixed amount. The claim is surprising because the standard view is that risk and expected return move together, so cutting risk should cut return in proportion.
 
-This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
+This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen, first with the size of the position fixed in 2015 and then with it reset each January from earlier data. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
 
 ## Why it matters
 
@@ -92,10 +92,55 @@ A check on the gap itself: in `tests/test_oos.py`, 120 samples are simulated in 
 
 In short, the months since the paper do not confirm the result and do not overturn it. The managed market factor did not beat the market after 2015, but eleven and a half years is too few to say the published alpha has gone.
 
+## Resetting c each January
+
+The table above keeps c at its 2015 value, and under that rule the five long and short factors ran at 28 to 51 percent of the factor's own risk. An earlier version of this README said that an investor who reset c each year from past data would have held larger positions. That was a guess, and this section checks it. The answer depends on how much of the past the reset uses.
+
+Two rules are compared with the fixed one. Under both, the constant for a year is set in January from months that end the December before, so nothing from the year itself is used (`yearly_c` and `managed_returns_reset` in `src/volman/oos.py`).
+
+1. All earlier months. The constant is the one a run ending the previous December would have set.
+2. The last 240 months. The same calculation on the twenty years before January only.
+
+"Risk against the factor" is the standard deviation of the managed return over that of the original factor across the 138 months. A value of 1 is what c is meant to deliver. Alpha is in percent a year. The full table is `output/table3_reset_c.csv`.
+
+| Factor | Rule for c | c, 2015 | c, 2026 | Risk against the factor | Median weight | Largest weight | Alpha | 95 percent interval | t | Appraisal ratio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mkt-RF | Fixed in 2015-04 | 9.27 | 9.27 | 0.98 | 0.71 | 4.27 | 1.17 | -6.98 to 9.33 | 0.28 | 0.10 |
+| Mkt-RF | Reset, all earlier months | 9.26 | 9.27 | 0.98 | 0.71 | 4.28 | 1.22 | -6.89 to 9.34 | 0.30 | 0.10 |
+| Mkt-RF | Reset, last 240 months | 13.03 | 11.13 | 1.49 | 0.88 | 7.59 | 3.01 | -9.91 to 15.92 | 0.46 | 0.15 |
+| SMB | Fixed in 2015-04 | 2.16 | 2.16 | 0.51 | 0.32 | 1.22 | -0.76 | -2.34 to 0.82 | -0.95 | -0.28 |
+| SMB | Reset, all earlier months | 2.16 | 2.23 | 0.51 | 0.33 | 1.23 | -0.78 | -2.36 to 0.81 | -0.96 | -0.28 |
+| SMB | Reset, last 240 months | 5.15 | 3.95 | 1.14 | 0.60 | 2.91 | -1.43 | -5.30 to 2.44 | -0.72 | -0.21 |
+| HML | Fixed in 2015-04 | 2.58 | 2.58 | 0.39 | 0.28 | 2.19 | -1.52 | -3.40 to 0.36 | -1.58 | -0.47 |
+| HML | Reset, all earlier months | 2.58 | 2.73 | 0.39 | 0.29 | 2.19 | -1.51 | -3.40 to 0.37 | -1.58 | -0.46 |
+| HML | Reset, last 240 months | 2.43 | 2.85 | 0.37 | 0.28 | 2.06 | -1.47 | -3.28 to 0.34 | -1.59 | -0.47 |
+| Mom | Fixed in 2015-04 | 3.75 | 3.75 | 0.42 | 0.25 | 1.70 | 1.38 | -1.13 to 3.89 | 1.07 | 0.31 |
+| Mom | Reset, all earlier months | 3.75 | 3.86 | 0.42 | 0.25 | 1.71 | 1.38 | -1.13 to 3.90 | 1.08 | 0.31 |
+| Mom | Reset, last 240 months | 6.89 | 8.28 | 0.86 | 0.50 | 3.27 | 2.67 | -2.46 to 7.80 | 1.02 | 0.30 |
+| RMW | Fixed in 2015-04 | 1.23 | 1.23 | 0.28 | 0.27 | 2.61 | 0.61 | -0.38 to 1.60 | 1.21 | 0.34 |
+| RMW | Reset, all earlier months | 1.23 | 1.33 | 0.29 | 0.28 | 2.61 | 0.60 | -0.39 to 1.60 | 1.19 | 0.34 |
+| RMW | Reset, last 240 months | 2.89 | 2.24 | 0.66 | 0.54 | 6.11 | 1.40 | -1.14 to 3.94 | 1.08 | 0.31 |
+| CMA | Fixed in 2015-04 | 1.26 | 1.26 | 0.47 | 0.34 | 2.66 | -1.15 | -2.78 to 0.49 | -1.38 | -0.41 |
+| CMA | Reset, all earlier months | 1.26 | 1.38 | 0.48 | 0.35 | 2.68 | -1.18 | -2.82 to 0.46 | -1.41 | -0.42 |
+| CMA | Reset, last 240 months | 2.01 | 1.83 | 0.70 | 0.48 | 4.05 | -1.79 | -4.35 to 0.77 | -1.37 | -0.40 |
+
+![Risk of the managed factor against the original under each rule](output/fig3_risk_by_rule.png)
+
+What the table shows:
+
+* Resetting c from all earlier months changes almost nothing. Over the eleven resets the constant moves by at most 10 percent (investment, 1.26 to 1.38) and by under 0.1 percent for the market. Eleven more years added to a history of 52 or 89 years barely move the two standard deviations that set it. Risk against the factor moves by at most 0.01, the five long and short factors stay at 0.29 to 0.51, and no alpha moves by more than 0.06 of a point.
+* So the small positions after 2015 do not come from fixing c in 2015. They come from setting c on the whole history. The standard deviation of the factor return over last month's variance was 1.7 to 3.0 times as large up to 2015-04 as after it for the five long and short factors (1.2 times for the market), and about half of its sum of squares up to 2015-04 sits in 5 percent of the months, those that followed an unusually calm month. A constant sized to that history is too small for a period without such months.
+* The 240 month window gives larger positions for five of the six factors. Its constant in 2015 is 1.4 to 2.4 times the fixed one. It does not land on the target either: the managed market factor ran at 1.49 times the market's risk and size at 1.14, while momentum, investment and profitability ran at 0.86, 0.70 and 0.66. For value the window's constant in 2015 is lower than the fixed one and the risk stays at 0.37; the month with the largest return over lagged variance in value's whole history up to 2015-04, 2007-07, is inside that window.
+* The alphas in percent scale with the positions, as expected. Momentum goes from 1.38 to 2.67 and the market from 1.17 to 3.01 under the window, and the intervals widen as well (the market's is -9.91 to 15.92 against -6.98 to 9.33).
+* The evidence does not change. Under all three rules every alpha keeps its sign and no t statistic reaches 2. The t statistics move by at most 0.04 with the first rule and 0.24 with the window, and the appraisal ratios by at most 0.02 and 0.07. They move at all because a constant that changes between years is no longer a pure change of scale.
+* The window also brings back large weights. The market's largest weight is 7.6 against 4.3 with c fixed, and profitability's is 6.1 against 2.6.
+
+Limits of this check: 240 months is one choice of window and was not tuned. With 120 months, which is not in the table, the positions are larger than the fixed ones for all six factors, with risk against the factor between 0.44 and 1.36, and still no t statistic reaches 2; the one for profitability falls from 1.21 to 0.44, so a short window is not a pure change of scale. No rule here caps the weight or charges trading costs. The check says how large the positions would have been, not whether the strategy was worth running.
+
 ## Limits
 
 * The in sample table is on the paper's own period. The out of sample table uses 138 months, which is short: only an effect as strong as the one for momentum would be expected to show up clearly.
-* Keeping c fixed is one honest way to run the strategy after 2015, but it leaves the managed factors at well under the risk of the original ones. An investor who reset c each year from past data would have held larger positions. That would change the alpha in percent and not the appraisal ratio or the t statistic.
+* Keeping c fixed is one honest way to run the strategy after 2015, but it leaves the managed factors at well under the risk of the original ones. Resetting c each January from all earlier data does not change that; a 240 month window does for five factors and overshoots for two (see the section above). Neither changes the t statistics by more than 0.24.
 * The reading of the gap against 2 assumes the t statistic has a standard error of one and that returns in different months are independent.
 * In the first table the constant c uses the standard deviation over the whole sample, which no investor knew in advance. It does not change the Sharpe ratio or the t statistic of the alpha, but the size of the alpha in percent depends on it.
 * The weights are large at times. For the market the median weight is 0.94 and 8 percent of months have a weight above 3; the largest is 16.8 in 1964-03, after a February in which the daily market return had a standard deviation of 0.18 percent. For momentum 16 percent of months are above 3 and the largest weight is 20.5. No limit on leverage is applied.
@@ -108,7 +153,7 @@ In short, the months since the paper do not confirm the result and do not overtu
 ```bash
 pip install -r requirements.txt
 python run.py          # tables and chart from the committed files
-python -m pytest       # 31 tests, about 35 seconds
+python -m pytest       # 44 tests, about 40 seconds
 python get_data.py     # optional: download the files again; history can be revised
 ```
 
@@ -117,6 +162,7 @@ python get_data.py     # optional: download the files again; history can be revi
 * `tests/test_french.py`: the parser reads the monthly block and not the annual one, turns the missing code into a blank, and reads daily dates.
 * `tests/test_managed.py`: realized variance, the managed return and the regression worked by hand on three or four numbers; the weight for a month does not change when later data change; on simulated returns with constant volatility the mean alpha over 60 samples is near zero, and with persistent volatility and a constant mean return it is positive.
 * `tests/test_oos.py`: a given c is used unchanged; the appraisal ratio, the expected t and the gap worked by hand; changing every return and variance after the cut leaves c and the in sample results alone; the gap has about unit spread on simulated samples where the effect continues; the committed out of sample table is what the code produces and supports each statement above.
+* `tests/test_reset.py`: the yearly constant worked by hand; the constant for a year is the one a run ending the previous December would set, with all earlier months or a window; changing every return and variance from a January on leaves that year's constant and all earlier months alone; when simulated volatility steps up, only the window brings the managed risk back to the factor's; the committed table is what the code produces and supports each statement in the section on resetting c.
 * `tests/test_replication.py`: the committed files give the paper's observation counts exactly and alphas within 0.4 of the published ones, and the committed output table is what the code produces.
 
 ## Reference

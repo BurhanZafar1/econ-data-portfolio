@@ -95,3 +95,70 @@ def split_sample(monthly: pd.Series, rv: pd.Series, cut, end=None) -> dict:
         "expected_t": expected_t(a["alpha_t"], a["n"], b["n"]),
         "gap": gap_in_standard_errors(a["alpha_t"], a["n"], b["alpha_t"], b["n"]),
     }
+
+
+def yearly_c(monthly: pd.Series, rv: pd.Series, years, min_months: int = 120, window: int | None = None) -> pd.Series:
+    """The constant c an investor could have set at the start of each year in `years`.
+
+    The value for year Y is set on every month up to December of year Y-1, in the
+    same way as on a whole sample: the factor's standard deviation over those months
+    divided by the standard deviation of the factor return over the lagged realized
+    variance. Nothing from year Y or later is used. With `window=None` all earlier
+    months are used; with a number, only the last `window` of them, so the constant
+    follows the recent level of volatility and forgets the distant past. A year with
+    fewer than `min_months` earlier months raises an error, since a standard
+    deviation from a short history is not a number anyone would have sized a
+    position on.
+    """
+    if window is not None and window < min_months:
+        raise ValueError("window is shorter than min_months")
+    values = {}
+    for year in years:
+        past = managed_returns(monthly, rv, end=pd.Timestamp(year=int(year) - 1, month=12, day=31), c=1.0)
+        if len(past) < min_months:
+            raise ValueError(f"only {len(past)} months before {year}, fewer than {min_months}")
+        if window is not None:
+            past = past.iloc[-window:]
+        values[int(year)] = float(past["f"].std(ddof=1) / past["managed"].std(ddof=1))
+    return pd.Series(values, name="c")
+
+
+def managed_returns_reset(
+    monthly: pd.Series, rv: pd.Series, start, end=None, min_months: int = 120, window: int | None = None
+) -> pd.DataFrame:
+    """Managed returns over [start, end] with c reset each January from the data before it.
+
+    Returns the same columns as `managed_returns` plus `c`, the constant in force in
+    each month. Within a calendar year c is one number, so the weight still moves
+    only with last month's realized variance; between years it changes by however
+    much the new year of history moves the two standard deviations. `window` is
+    passed to `yearly_c`.
+    """
+    frame = managed_returns(monthly, rv, start=start, end=end, c=1.0)
+    if frame.empty:
+        raise ValueError("no months in the period")
+    c_by_year = yearly_c(monthly, rv, sorted(set(frame.index.year)), min_months=min_months, window=window)
+    c = pd.Series(c_by_year.reindex(frame.index.year).to_numpy(), index=frame.index)
+    out = pd.DataFrame({"f": frame["f"], "weight": c * frame["weight"], "managed": c * frame["managed"], "c": c})
+    return out
+
+
+def reset_sample(monthly: pd.Series, rv: pd.Series, cut, end=None, window: int | None = None) -> dict:
+    """The months after `cut` under two rules for c: fixed at the cut, and reset each January.
+
+    The reset uses all earlier months, or the last `window` of them. Returns a dict
+    with keys `fixed` and `reset` (each a dict as in `split_sample`), `c_fixed`,
+    `c_first` and `c_last` (the reset constant in the first and the last year) and
+    `in` (the months up to the cut, which both rules share).
+    """
+    cut = pd.Timestamp(cut)
+    base = split_sample(monthly, rv, cut, end=end)
+    series = managed_returns_reset(monthly, rv, start=cut + pd.Timedelta(days=1), end=end, window=window)
+    return {
+        "in": base["in"],
+        "fixed": base["out"],
+        "reset": _summary(series),
+        "c_fixed": base["c"],
+        "c_first": float(series["c"].iloc[0]),
+        "c_last": float(series["c"].iloc[-1]),
+    }
