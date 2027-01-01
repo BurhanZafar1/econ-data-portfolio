@@ -1,6 +1,7 @@
 """Replicate Table I, Panel A of Moreira and Muir (2017) for the six factors in the French library,
 then repeat the regression on the months after the paper's sample, with the constant c fixed
-at the end of that sample and with c reset each January from earlier data.
+at the end of that sample and with c reset each January from earlier data, and with the
+position sized by a variance or a volatility target in place of c.
 
 Reads the committed files in data/raw (written by get_data.py) and writes the tables
 and the chart to output/. Run from this folder:  python run.py
@@ -20,8 +21,9 @@ import numpy as np
 import pandas as pd
 
 from volman.managed import alpha_regression, managed_returns, realized_variance, sharpe_ratio
-from volman.oos import reset_sample, split_sample
+from volman.oos import _summary, reset_sample, split_sample
 from volman.paper import END, FACTORS, TABLE1_PANEL_A
+from volman.target import managed_returns_target, variance_ratio
 
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "output"
@@ -161,6 +163,85 @@ def reset_chart(table: pd.DataFrame, path: Path):
     plt.close(fig)
 
 
+TARGET_RULES = (("variance_all", "Variance target, all earlier months", 1.0, None),
+                ("variance_240", "Variance target, last 240 months", 1.0, 240),
+                ("volatility_all", "Volatility target, all earlier months", 0.5, None),
+                ("volatility_240", "Volatility target, last 240 months", 0.5, 240))
+
+
+def target_table(monthly: pd.DataFrame, daily: pd.DataFrame, cut=END) -> pd.DataFrame:
+    """Four rows per factor: the months after `cut` with the weight set by a variance or a
+    volatility target, the target being the factor's own monthly variance over all earlier
+    months or over the 240 months before each January."""
+    start = pd.Timestamp(cut) + pd.Timedelta(days=1)
+    rows = []
+    for factor in FACTORS:
+        rv = realized_variance(daily[factor])
+        lag = rv.shift(1).reindex(monthly[factor].dropna().index).loc[start:]
+        for rule, label, power, window in TARGET_RULES:
+            series = managed_returns_target(monthly[factor], rv, start, power=power, window=window)
+            b = _summary(series)
+            rows.append({
+                "factor": factor, "rule": rule, "label": label, "n": b["n"],
+                "target_sd_first": float(np.sqrt(series["target"].iloc[0])),
+                "target_sd_last": float(np.sqrt(series["target"].iloc[-1])),
+                "alpha": b["alpha"], "alpha_se": b["alpha_se"], "alpha_low": b["alpha_low"], "alpha_high": b["alpha_high"],
+                "alpha_t": b["alpha_t"], "beta": b["beta"], "appraisal": b["appraisal"],
+                "sd_original": b["sd_original"], "sd_managed": b["sd_managed"],
+                "sd_ratio": b["sd_managed"] / b["sd_original"],
+                "weight_mean": float(series["weight"].mean()),
+                "weight_median": b["weight_median"], "weight_max": b["weight_max"],
+                "sharpe_original": b["sharpe_original"], "sharpe_managed": b["sharpe_managed"],
+                # Why a variance target holds more than one on average: the target over the mean
+                # lagged realized variance, times the mean of the inverse over the inverse of the mean.
+                "target_over_mean_rv": float(series["target"].mean() / lag.mean()),
+                "mean_inverse_times_mean": float((1.0 / lag).mean() * lag.mean()),
+                "variance_ratio_before": variance_ratio(monthly[factor], rv, end=cut),
+                "variance_ratio_after": variance_ratio(monthly[factor], rv, start=start),
+            })
+    return pd.DataFrame(rows).set_index(["factor", "rule"])
+
+
+def target_to_markdown(table: pd.DataFrame) -> str:
+    lines = [
+        "| Factor | Rule | Target, percent a month, 2015 | 2026 | Risk against the factor | Mean weight | Median weight "
+        "| Largest weight | Alpha | 95 percent interval | t | Appraisal ratio | Sharpe, original | Sharpe, managed |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for (factor, _), r in table.iterrows():
+        lines.append(
+            f"| {factor} | {r.label} | {r.target_sd_first:.2f} | {r.target_sd_last:.2f} | {r.sd_ratio:.2f} "
+            f"| {r.weight_mean:.2f} | {r.weight_median:.2f} | {r.weight_max:.2f} | {r.alpha:.2f} "
+            f"| {r.alpha_low:.2f} to {r.alpha_high:.2f} | {r.alpha_t:.2f} | {r.appraisal:.2f} "
+            f"| {r.sharpe_original:.2f} | {r.sharpe_managed:.2f} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def target_chart(reset: pd.DataFrame, target: pd.DataFrame, path: Path):
+    """Risk of the managed factor against the original after the cut: two rules for c and two targets."""
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    x = np.arange(len(FACTORS))
+    bars = ((reset, "fixed", "c fixed in 2015-04", "#1f4e79"),
+            (reset, "trailing_240", "c reset, last 240 months", "#7f9fc0"),
+            (target, "variance_all", "Variance target, all earlier months", "#c55a11"),
+            (target, "volatility_all", "Volatility target, all earlier months", "#f0b27a"))
+    for i, (table, rule, label, color) in enumerate(bars):
+        values = [table.loc[(factor, rule), "sd_ratio"] for factor in FACTORS]
+        ax.bar(x + (i - 1.5) * 0.2, values, width=0.2, color=color, label=label)
+    ax.axhline(1, color="black", linewidth=0.8, linestyle=":")
+    ax.set_xticks(x)
+    ax.set_xticklabels(FACTORS)
+    ax.set_ylabel("Standard deviation, managed over original")
+    ax.set_title("Risk of the managed factor against the original, 2015-05 to 2026-10, by sizing rule", fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def oos_to_markdown(table: pd.DataFrame) -> str:
     lines = [
         "| Factor | Months | Alpha | 95 percent interval | t | t expected | Gap | Appraisal ratio | In sample "
@@ -248,11 +329,16 @@ def main():
     reset.to_csv(OUT / "table3_reset_c.csv", float_format="%.4f")
     (OUT / "table3_reset_c.md").write_text(reset_to_markdown(reset))
     reset_chart(reset, OUT / "fig3_risk_by_rule.png")
+    target = target_table(monthly, daily)
+    target.to_csv(OUT / "table4_target.csv", float_format="%.4f")
+    (OUT / "table4_target.md").write_text(target_to_markdown(target))
+    target_chart(reset, target, OUT / "fig4_risk_by_target.png")
     show = table[["n", "alpha", "alpha_paper", "alpha_se", "alpha_se_paper", "alpha_t",
                   "sharpe_original", "sharpe_managed", "weight_median", "weight_share_above_3", "weight_max", "weight_max_month"]]
     print(show.round(2).to_string())
     print(oos.drop(columns=["first_month", "last_month"]).round(2).T.to_string())
     print(reset.drop(columns=["label"]).round(2).to_string())
+    print(target.drop(columns=["label"]).round(2).to_string())
 
 
 if __name__ == "__main__":

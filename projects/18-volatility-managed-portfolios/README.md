@@ -4,7 +4,7 @@
 
 Moreira and Muir (2017) report that an investor who holds less of a risk factor after a volatile month and more after a calm one earns a higher return for the same risk than one who holds a fixed amount. The claim is surprising because the standard view is that risk and expected return move together, so cutting risk should cut return in proportion.
 
-This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen, first with the size of the position fixed in 2015 and then with it reset each January from earlier data. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
+This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen, first with the size of the position fixed in 2015, then with it reset each January from earlier data, and then with it set by a variance or a volatility target. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
 
 ## Why it matters
 
@@ -137,10 +137,70 @@ What the table shows:
 
 Limits of this check: 240 months is one choice of window and was not tuned. With 120 months, which is not in the table, the positions are larger than the fixed ones for all six factors, with risk against the factor between 0.44 and 1.36, and still no t statistic reaches 2; the one for profitability falls from 1.21 to 0.44, so a short window is not a pure change of scale. No rule here caps the weight or charges trading costs. The check says how large the positions would have been, not whether the strategy was worth running.
 
+## Sizing the position by a target in place of c
+
+Both rules for c above set the size of the position from the ratio of two standard deviations over a stretch of the past. This section tries the more direct rule that a volatility targeting overlay uses: hold one unit of the factor when last month was as volatile as the factor's own history, more when it was calmer and less when it was rougher.
+
+First, what the two papers say about this choice. Moreira and Muir choose c so that the managed and the original factor have the same standard deviation over the whole sample, and note that c has no effect on the Sharpe ratio, so using the whole sample for it does not drive their result. As a robustness check they also scale by realized volatility in place of realized variance, which they report makes the weights much less extreme while keeping about the same Sharpe ratio, and they cap leverage at 1 and at 1.5. Cederburg, O'Doherty, Wang and Yan (2020) point out that the whole sample constant is not known to an investor in real time. Their real time investor uses, each month, the constant that equates the two variances over the training period before that month, which is the rule of the section above, and their base case limits the total position to 5. Neither paper sets the weight from a target level of variance, so the two rules below are this project's own and are not a replication of either. These points were read on 2026-12-31 from the NBER working paper version of Moreira and Muir (`https://www.nber.org/papers/w22208.pdf`) and from a copy of Cederburg and others on a coauthor's page (`https://www.lehigh.edu/~xuy219/research/COWY.pdf`); the published versions may word them differently.
+
+The two rules (`src/volman/target.py`):
+
+1. Variance target. The weight is the factor's historical variance over last month's realized variance. This is the paper's rule with c replaced by the variance of the factor's monthly returns.
+2. Volatility target. The weight is the square root of that ratio: the factor's historical standard deviation over last month's realized volatility.
+
+The historical variance for a year is taken in January from the monthly returns up to the December before, from all of them or from the last 240. Nothing from the year itself is used.
+
+"Target" is the historical standard deviation in percent a month, in the first and the last year. "Risk against the factor" is as in the section above. The full table is `output/table4_target.csv`.
+
+| Factor | Rule | Target, percent a month, 2015 | 2026 | Risk against the factor | Mean weight | Median weight | Largest weight | Alpha | 95 percent interval | t | Appraisal ratio | Sharpe, original | Sharpe, managed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mkt-RF | Variance target, all earlier months | 5.40 | 5.31 | 3.02 | 3.01 | 2.17 | 13.28 | 3.80 | -21.32 to 28.91 | 0.30 | 0.10 | 0.76 | 0.54 |
+| Mkt-RF | Variance target, last 240 months | 4.50 | 4.50 | 2.10 | 2.11 | 1.51 | 9.57 | 3.26 | -14.15 to 20.68 | 0.37 | 0.12 | 0.76 | 0.56 |
+| Mkt-RF | Volatility target, all earlier months | 5.40 | 5.31 | 1.36 | 1.58 | 1.47 | 3.64 | 1.23 | -5.61 to 8.06 | 0.35 | 0.11 | 0.76 | 0.71 |
+| Mkt-RF | Volatility target, last 240 months | 4.50 | 4.50 | 1.13 | 1.32 | 1.23 | 3.09 | 1.19 | -4.51 to 6.90 | 0.41 | 0.13 | 0.76 | 0.72 |
+| SMB | Variance target, all earlier months | 3.20 | 3.15 | 2.37 | 1.80 | 1.50 | 5.71 | -3.53 | -10.95 to 3.90 | -0.93 | -0.27 | -0.22 | -0.34 |
+| SMB | Variance target, last 240 months | 3.44 | 2.51 | 2.47 | 1.69 | 1.09 | 6.31 | -2.51 | -11.57 to 6.54 | -0.54 | -0.16 | -0.22 | -0.27 |
+| SMB | Volatility target, all earlier months | 3.20 | 3.15 | 1.39 | 1.28 | 1.22 | 2.39 | -1.12 | -3.69 to 1.44 | -0.86 | -0.25 | -0.22 | -0.29 |
+| SMB | Volatility target, last 240 months | 3.44 | 2.51 | 1.35 | 1.20 | 1.04 | 2.51 | -0.73 | -3.87 to 2.41 | -0.45 | -0.13 | -0.22 | -0.26 |
+| HML | Variance target, all earlier months | 3.53 | 3.56 | 1.85 | 1.80 | 1.37 | 10.59 | -7.18 | -16.19 to 1.83 | -1.56 | -0.46 | 0.01 | -0.30 |
+| HML | Variance target, last 240 months | 3.12 | 3.26 | 1.45 | 1.42 | 1.07 | 8.24 | -5.96 | -13.21 to 1.29 | -1.61 | -0.47 | 0.01 | -0.32 |
+| HML | Volatility target, all earlier months | 3.53 | 3.56 | 1.18 | 1.23 | 1.17 | 3.25 | -2.22 | -5.61 to 1.17 | -1.28 | -0.38 | 0.01 | -0.14 |
+| HML | Volatility target, last 240 months | 3.12 | 3.26 | 1.03 | 1.09 | 1.04 | 2.87 | -2.20 | -5.35 to 0.94 | -1.37 | -0.40 | 0.01 | -0.16 |
+| Mom | Variance target, all earlier months | 4.77 | 4.68 | 2.52 | 2.13 | 1.49 | 10.26 | 8.29 | -6.81 to 23.39 | 1.08 | 0.31 | 0.19 | 0.35 |
+| Mom | Variance target, last 240 months | 5.29 | 4.44 | 3.12 | 2.50 | 1.58 | 13.39 | 9.64 | -9.87 to 29.16 | 0.97 | 0.28 | 0.19 | 0.33 |
+| Mom | Volatility target, all earlier months | 4.77 | 4.68 | 1.30 | 1.33 | 1.22 | 3.20 | 3.20 | -1.70 to 8.10 | 1.28 | 0.37 | 0.19 | 0.34 |
+| Mom | Volatility target, last 240 months | 5.29 | 4.44 | 1.41 | 1.41 | 1.26 | 3.66 | 3.44 | -2.32 to 9.20 | 1.17 | 0.34 | 0.19 | 0.33 |
+| RMW | Variance target, all earlier months | 2.24 | 2.23 | 1.12 | 1.52 | 1.07 | 10.63 | 2.44 | -1.50 to 6.39 | 1.21 | 0.34 | 0.20 | 0.39 |
+| RMW | Variance target, last 240 months | 3.03 | 1.93 | 1.81 | 2.46 | 1.10 | 19.43 | 3.99 | -3.74 to 11.72 | 1.01 | 0.29 | 0.20 | 0.36 |
+| RMW | Volatility target, all earlier months | 2.24 | 2.23 | 0.90 | 1.13 | 1.04 | 3.26 | 0.88 | -0.90 to 2.67 | 0.97 | 0.27 | 0.20 | 0.29 |
+| RMW | Volatility target, last 240 months | 3.03 | 1.93 | 1.00 | 1.35 | 1.05 | 4.41 | 1.32 | -1.40 to 4.03 | 0.95 | 0.27 | 0.20 | 0.32 |
+| CMA | Variance target, all earlier months | 1.99 | 2.07 | 1.48 | 1.53 | 1.08 | 8.17 | -3.71 | -8.77 to 1.34 | -1.44 | -0.42 | 0.01 | -0.28 |
+| CMA | Variance target, last 240 months | 2.14 | 1.97 | 1.59 | 1.61 | 1.09 | 9.20 | -4.18 | -10.07 to 1.72 | -1.39 | -0.41 | 0.01 | -0.30 |
+| CMA | Volatility target, all earlier months | 1.99 | 2.07 | 1.04 | 1.15 | 1.04 | 2.86 | -1.58 | -3.64 to 0.48 | -1.51 | -0.44 | 0.01 | -0.17 |
+| CMA | Volatility target, last 240 months | 2.14 | 1.97 | 1.02 | 1.15 | 1.05 | 3.03 | -1.82 | -4.17 to 0.54 | -1.51 | -0.45 | 0.01 | -0.20 |
+
+![Risk of the managed factor against the original under two rules for c and two targets](output/fig4_risk_by_target.png)
+
+What the table shows:
+
+* The variance target overshoots for every factor. With the history from all earlier months the managed factor ran at 1.12 (profitability) to 3.02 (market) times the factor's own risk, and with 240 months at 1.45 to 3.12. With c fixed the same ratios were 0.28 to 0.98. So the two ways of sizing the same signal from the same past miss in opposite directions.
+* The reason is arithmetic, not a change in the market. The average weight is the target times the average of one over last month's variance. The average of one over a number is larger than one over its average when the number varies, and monthly variance varies a great deal: after 2015 the average of the inverse was 1.5 to 2.8 times the inverse of the average. The other piece, the target over the average realized variance after 2015, was between 0.74 and 1.17, so the level of the target was not the problem. The average weights come out at 1.5 to 3.0 and the largest at 5.7 to 13.3. With the 240 month window the largest weight for profitability is 19.4.
+* The historical variance is measured on monthly returns and the signal on daily ones, and the two do not agree. Up to 2015-04 the variance of monthly returns was 1.22 (market) to 2.02 (momentum) times the average realized variance, which is what positive correlation between days produces. After 2015 the ratio was 0.67 to 1.21. A variance target built this way inherits that gap; here it happens not to be the main source of the overshoot.
+* The volatility target lands much nearer. From all earlier months the managed factor ran at 0.90 to 1.39 times the factor's risk, and from 240 months at 1.00 to 1.41. It is closer to one than the variance target for every factor. Its largest weight is 2.4 to 3.6 (4.4 for profitability with the window), against 5.7 to 13.3. The square root damps both the arithmetic effect above and the swings in the weight.
+* It still runs above one for five of the six factors. Part of that is the same arithmetic in a weaker form, and part is that the market, size and momentum factors were less volatile after 2015 than over their history (the market's monthly standard deviation was 4.48 percent against a target of 5.40), so a rule aiming at the historical level holds more than one unit of a calmer factor.
+* The evidence does not change. Every alpha has the same sign as with c fixed and no t statistic reaches 2 under any of the four rules; the largest in size is -1.61. The variance target from all earlier months is close to a change of scale of the fixed c rule: its t statistics differ from the fixed ones by at most 0.07. The alphas in percent scale with the position, and so do the intervals. The market's is -21.32 to 28.91.
+* The volatility target is a different signal, not a rescaled one, so its t statistics move more, by up to 0.30. Value goes from -1.58 to -1.28 and momentum from 1.07 to 1.28. None of these moves is large against a standard error of about one.
+* The managed market factor had the lower Sharpe ratio under all four rules, 0.54 to 0.72 against 0.76 for the market. The volatility target gives up less (0.71 and 0.72) than the variance target (0.54 and 0.56).
+
+A check on simulated data, in `tests/test_target.py`: monthly variance follows a persistent process and the realized variance measures it with a little noise, so there is no gap between daily and monthly variance. The variance target still holds more than 1.5 units on average and runs at more than 1.25 times the factor's risk across 40 samples, and the volatility target runs between 0.9 and 1.25. The overshoot is a property of the rule.
+
+Limits of this check: the target is the factor's own history, which is one choice; a fund would more often pick a fixed number such as 10 percent a year. "Risk against the factor" compares with the factor's risk over 2015-05 to 2026-10, which nobody knew in 2015. The function takes a cap on the weight but no table here uses it, and there are no trading costs. Four rules on six correlated factors over 138 months are not 24 separate pieces of evidence.
+
 ## Limits
 
 * The in sample table is on the paper's own period. The out of sample table uses 138 months, which is short: only an effect as strong as the one for momentum would be expected to show up clearly.
 * Keeping c fixed is one honest way to run the strategy after 2015, but it leaves the managed factors at well under the risk of the original ones. Resetting c each January from all earlier data does not change that; a 240 month window does for five factors and overshoots for two (see the section above). Neither changes the t statistics by more than 0.24.
+* Sizing by a variance target from the factor's own history overshoots instead, to between 1.1 and 3.0 times the factor's risk. A volatility target lands between 0.9 and 1.4. Neither is a rule from the two papers, and neither moves a t statistic past 2.
 * The reading of the gap against 2 assumes the t statistic has a standard error of one and that returns in different months are independent.
 * In the first table the constant c uses the standard deviation over the whole sample, which no investor knew in advance. It does not change the Sharpe ratio or the t statistic of the alpha, but the size of the alpha in percent depends on it.
 * The weights are large at times. For the market the median weight is 0.94 and 8 percent of months have a weight above 3; the largest is 16.8 in 1964-03, after a February in which the daily market return had a standard deviation of 0.18 percent. For momentum 16 percent of months are above 3 and the largest weight is 20.5. No limit on leverage is applied.
@@ -153,7 +213,7 @@ Limits of this check: 240 months is one choice of window and was not tuned. With
 ```bash
 pip install -r requirements.txt
 python run.py          # tables and chart from the committed files
-python -m pytest       # 44 tests, about 40 seconds
+python -m pytest       # 57 tests, about 45 seconds
 python get_data.py     # optional: download the files again; history can be revised
 ```
 
@@ -163,8 +223,11 @@ python get_data.py     # optional: download the files again; history can be revi
 * `tests/test_managed.py`: realized variance, the managed return and the regression worked by hand on three or four numbers; the weight for a month does not change when later data change; on simulated returns with constant volatility the mean alpha over 60 samples is near zero, and with persistent volatility and a constant mean return it is positive.
 * `tests/test_oos.py`: a given c is used unchanged; the appraisal ratio, the expected t and the gap worked by hand; changing every return and variance after the cut leaves c and the in sample results alone; the gap has about unit spread on simulated samples where the effect continues; the committed out of sample table is what the code produces and supports each statement above.
 * `tests/test_reset.py`: the yearly constant worked by hand; the constant for a year is the one a run ending the previous December would set, with all earlier months or a window; changing every return and variance from a January on leaves that year's constant and all earlier months alone; when simulated volatility steps up, only the window brings the managed risk back to the factor's; the committed table is what the code produces and supports each statement in the section on resetting c.
+* `tests/test_target.py`: the historical variance and both weights worked by hand, with and without a cap; the weight is one when last month was as volatile as the history; the variance target is the managed factor with c equal to the historical variance; changing every return and variance from a January on leaves that year's target and all earlier months alone; on simulated data the variance target overshoots and the volatility target does less; the committed table is what the code produces and supports each statement in the section on targets.
 * `tests/test_replication.py`: the committed files give the paper's observation counts exactly and alphas within 0.4 of the published ones, and the committed output table is what the code produces.
 
 ## Reference
 
 Moreira, A., and Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance 72(4), 1611 to 1644.
+
+Cederburg, S., O'Doherty, M. S., Wang, F., and Yan, X. (2020). On the performance of volatility-managed portfolios. Journal of Financial Economics 138(1), 95 to 117.
