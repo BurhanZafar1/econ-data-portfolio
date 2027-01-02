@@ -1,7 +1,7 @@
 """Replicate Table I, Panel A of Moreira and Muir (2017) for the six factors in the French library,
 then repeat the regression on the months after the paper's sample, with the constant c fixed
 at the end of that sample and with c reset each January from earlier data, and with the
-position sized by a variance or a volatility target in place of c.
+position sized by a variance or a volatility target in place of c, and with a cap on the weight.
 
 Reads the committed files in data/raw (written by get_data.py) and writes the tables
 and the chart to output/. Run from this folder:  python run.py
@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from volman.cap import apply_cap, binding_share
 from volman.managed import alpha_regression, managed_returns, realized_variance, sharpe_ratio
 from volman.oos import _summary, reset_sample, split_sample
 from volman.paper import END, FACTORS, TABLE1_PANEL_A
@@ -242,6 +243,85 @@ def target_chart(reset: pd.DataFrame, target: pd.DataFrame, path: Path):
     plt.close(fig)
 
 
+CAPS = (("none", None), ("1", 1.0), ("1.5", 1.5), ("5", 5.0))
+CAP_RULES = (("fixed", "c fixed in 2015-04"), ("volatility_all", "Volatility target, all earlier months"))
+
+
+def cap_table(monthly: pd.DataFrame, daily: pd.DataFrame, cut=END) -> pd.DataFrame:
+    """Four rows per factor and rule: the months after `cut` with no cap on the weight and with
+    a cap of 1, 1.5 and 5, for c fixed at the cut and for the volatility target from all earlier
+    months. For the fixed c rule `bind_share_in` is the share of the months up to the cut in
+    which the same cap would have been binding."""
+    start = pd.Timestamp(cut) + pd.Timedelta(days=1)
+    rows = []
+    for factor in FACTORS:
+        rv = realized_variance(daily[factor])
+        inside = managed_returns(monthly[factor], rv, end=cut)
+        series = {
+            "fixed": managed_returns(monthly[factor], rv, start=start, c=inside.attrs["c"]),
+            "volatility_all": managed_returns_target(monthly[factor], rv, start, power=0.5),
+        }
+        for rule, label in CAP_RULES:
+            for cap_label, cap in CAPS:
+                capped = apply_cap(series[rule], cap)
+                b = _summary(capped)
+                rows.append({
+                    "factor": factor, "rule": rule, "cap": cap_label, "label": label, "n": b["n"],
+                    "bind_months": int(capped["binds"].sum()), "bind_share": binding_share(capped),
+                    "bind_share_in": binding_share(apply_cap(inside, cap)) if rule == "fixed" else np.nan,
+                    "alpha": b["alpha"], "alpha_se": b["alpha_se"], "alpha_low": b["alpha_low"], "alpha_high": b["alpha_high"],
+                    "alpha_t": b["alpha_t"], "beta": b["beta"], "appraisal": b["appraisal"],
+                    "sd_original": b["sd_original"], "sd_managed": b["sd_managed"],
+                    "sd_ratio": b["sd_managed"] / b["sd_original"],
+                    "weight_mean": float(capped["weight"].mean()),
+                    "weight_median": b["weight_median"], "weight_max": b["weight_max"],
+                    "sharpe_original": b["sharpe_original"], "sharpe_managed": b["sharpe_managed"],
+                })
+    return pd.DataFrame(rows).astype({"cap": str}).set_index(["factor", "rule", "cap"])
+
+
+def cap_to_markdown(table: pd.DataFrame) -> str:
+    """One row per factor and rule. A cap of 5 is left out of the columns when it never binds."""
+    lines = [
+        "| Factor | Rule | Months above 1, percent | Above 1.5 | Above 5 | Risk against the factor, no cap | Cap 1 | Cap 1.5 "
+        "| Sharpe, original | Sharpe, managed, no cap | Cap 1 | Cap 1.5 | t, no cap | Cap 1 | Cap 1.5 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for factor in FACTORS:
+        for rule, label in CAP_RULES:
+            r = {cap: table.loc[(factor, rule, cap)] for cap, _ in CAPS}
+            lines.append(
+                f"| {factor} | {label} | {100 * r['1'].bind_share:.0f} | {100 * r['1.5'].bind_share:.0f} "
+                f"| {100 * r['5'].bind_share:.0f} | {r['none'].sd_ratio:.2f} | {r['1'].sd_ratio:.2f} | {r['1.5'].sd_ratio:.2f} "
+                f"| {r['none'].sharpe_original:.2f} | {r['none'].sharpe_managed:.2f} | {r['1'].sharpe_managed:.2f} "
+                f"| {r['1.5'].sharpe_managed:.2f} | {r['none'].alpha_t:.2f} | {r['1'].alpha_t:.2f} | {r['1.5'].alpha_t:.2f} |"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def cap_chart(table: pd.DataFrame, path: Path):
+    """Share of the months after the cut in which a cap of 1 or 1.5 binds, under the two rules."""
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    x = np.arange(len(FACTORS))
+    bars = (("fixed", "1", "c fixed in 2015-04, cap 1", "#1f4e79"),
+            ("fixed", "1.5", "c fixed in 2015-04, cap 1.5", "#7f9fc0"),
+            ("volatility_all", "1", "Volatility target, cap 1", "#c55a11"),
+            ("volatility_all", "1.5", "Volatility target, cap 1.5", "#f0b27a"))
+    for i, (rule, cap, label, color) in enumerate(bars):
+        values = [100 * table.loc[(factor, rule, cap), "bind_share"] for factor in FACTORS]
+        ax.bar(x + (i - 1.5) * 0.2, values, width=0.2, color=color, label=label)
+    ax.set_xticks(x)
+    ax.set_xticklabels(FACTORS)
+    ax.set_ylabel("Months in which the cap binds, percent")
+    ax.set_title("How often a cap on the weight binds, 2015-05 to 2026-10, by sizing rule", fontsize=10)
+    ax.legend(frameon=False, fontsize=8)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def oos_to_markdown(table: pd.DataFrame) -> str:
     lines = [
         "| Factor | Months | Alpha | 95 percent interval | t | t expected | Gap | Appraisal ratio | In sample "
@@ -333,12 +413,17 @@ def main():
     target.to_csv(OUT / "table4_target.csv", float_format="%.4f")
     (OUT / "table4_target.md").write_text(target_to_markdown(target))
     target_chart(reset, target, OUT / "fig4_risk_by_target.png")
+    caps = cap_table(monthly, daily)
+    caps.to_csv(OUT / "table5_cap.csv", float_format="%.4f")
+    (OUT / "table5_cap.md").write_text(cap_to_markdown(caps))
+    cap_chart(caps, OUT / "fig5_cap_binding.png")
     show = table[["n", "alpha", "alpha_paper", "alpha_se", "alpha_se_paper", "alpha_t",
                   "sharpe_original", "sharpe_managed", "weight_median", "weight_share_above_3", "weight_max", "weight_max_month"]]
     print(show.round(2).to_string())
     print(oos.drop(columns=["first_month", "last_month"]).round(2).T.to_string())
     print(reset.drop(columns=["label"]).round(2).to_string())
     print(target.drop(columns=["label"]).round(2).to_string())
+    print(caps.drop(columns=["label"]).round(2).to_string())
 
 
 if __name__ == "__main__":

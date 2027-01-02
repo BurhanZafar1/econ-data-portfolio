@@ -4,7 +4,7 @@
 
 Moreira and Muir (2017) report that an investor who holds less of a risk factor after a volatile month and more after a calm one earns a higher return for the same risk than one who holds a fixed amount. The claim is surprising because the standard view is that risk and expected return move together, so cutting risk should cut return in proportion.
 
-This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen, first with the size of the position fixed in 2015, then with it reset each January from earlier data, and then with it set by a variance or a volatility target. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
+This folder does two things. It rebuilds the first panel of their first table from public data, with tests, and says how close the rebuilt numbers are to the published ones. It then repeats the regression on the 138 months after the paper's sample ended, 2015-05 to 2026-10, which the authors could not have seen, first with the size of the position fixed in 2015, then with it reset each January from earlier data, then with it set by a variance or a volatility target, and last with a cap on the weight. It makes no claim yet about whether the strategy can be run in practice; that is the next step on the roadmap.
 
 ## Why it matters
 
@@ -194,7 +194,44 @@ What the table shows:
 
 A check on simulated data, in `tests/test_target.py`: monthly variance follows a persistent process and the realized variance measures it with a little noise, so there is no gap between daily and monthly variance. The variance target still holds more than 1.5 units on average and runs at more than 1.25 times the factor's risk across 40 samples, and the volatility target runs between 0.9 and 1.25. The overshoot is a property of the rule.
 
-Limits of this check: the target is the factor's own history, which is one choice; a fund would more often pick a fixed number such as 10 percent a year. "Risk against the factor" compares with the factor's risk over 2015-05 to 2026-10, which nobody knew in 2015. The function takes a cap on the weight but no table here uses it, and there are no trading costs. Four rules on six correlated factors over 138 months are not 24 separate pieces of evidence.
+Limits of this check: the target is the factor's own history, which is one choice; a fund would more often pick a fixed number such as 10 percent a year. "Risk against the factor" compares with the factor's risk over 2015-05 to 2026-10, which nobody knew in 2015. No table in this section caps the weight; the next section does. There are no trading costs. Four rules on six correlated factors over 138 months are not 24 separate pieces of evidence.
+
+## A cap on the weight
+
+Every rule above lets the weight go as high as the signal says. The two papers also report results with a limit: Moreira and Muir cap the weight at 1, which means no leverage, and at 1.5, and the base case of Cederburg and others limits the total position to 5 (read on 2026-12-31 from the copies named in the section above). This section applies those three caps to two of the rules above over 2015-05 to 2026-10: c fixed in 2015-04, and the volatility target from all earlier months. In a month whose weight is above the cap the investor holds the cap, and nothing else changes (`src/volman/cap.py`).
+
+A cap is not a change of scale. It removes only the largest positions, the ones taken after the calmest months, so the Sharpe ratio and the t statistic can move.
+
+"Months above" is the share of the 138 months in which the uncapped weight was above the cap. The other columns are as in the tables above, with no cap and with a cap of 1 and of 1.5. The rows for a cap of 5 and the alphas with their intervals are in `output/table5_cap.csv`.
+
+| Factor | Rule | Months above 1, percent | Above 1.5 | Above 5 | Risk against the factor, no cap | Cap 1 | Cap 1.5 | Sharpe, original | Sharpe, managed, no cap | Cap 1 | Cap 1.5 | t, no cap | Cap 1 | Cap 1.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mkt-RF | c fixed in 2015-04 | 34 | 19 | 0 | 0.98 | 0.54 | 0.65 | 0.76 | 0.54 | 0.71 | 0.65 | 0.28 | 0.52 | 0.41 |
+| Mkt-RF | Volatility target, all earlier months | 74 | 49 | 0 | 1.36 | 0.88 | 1.09 | 0.76 | 0.71 | 0.74 | 0.76 | 0.35 | 0.08 | 0.52 |
+| SMB | c fixed in 2015-04 | 2 | 0 | 0 | 0.51 | 0.49 | 0.51 | -0.22 | -0.34 | -0.31 | -0.34 | -0.95 | -0.80 | -0.95 |
+| SMB | Volatility target, all earlier months | 73 | 25 | 0 | 1.39 | 0.95 | 1.22 | -0.22 | -0.29 | -0.24 | -0.26 | -0.86 | -0.55 | -0.60 |
+| HML | c fixed in 2015-04 | 5 | 1 | 0 | 0.39 | 0.37 | 0.38 | 0.01 | -0.30 | -0.25 | -0.29 | -1.58 | -1.33 | -1.54 |
+| HML | Volatility target, all earlier months | 64 | 27 | 0 | 1.18 | 0.88 | 1.08 | 0.01 | -0.14 | -0.01 | -0.08 | -1.28 | -0.30 | -0.91 |
+| Mom | c fixed in 2015-04 | 7 | 1 | 0 | 0.42 | 0.38 | 0.42 | 0.19 | 0.35 | 0.36 | 0.36 | 1.07 | 1.12 | 1.09 |
+| Mom | Volatility target, all earlier months | 68 | 30 | 0 | 1.30 | 0.88 | 1.08 | 0.19 | 0.34 | 0.26 | 0.34 | 1.28 | 1.17 | 1.68 |
+| RMW | c fixed in 2015-04 | 5 | 1 | 0 | 0.28 | 0.27 | 0.28 | 0.20 | 0.39 | 0.34 | 0.37 | 1.21 | 1.00 | 1.15 |
+| RMW | Volatility target, all earlier months | 53 | 22 | 0 | 0.90 | 0.78 | 0.87 | 0.20 | 0.29 | 0.23 | 0.27 | 0.97 | 0.43 | 0.77 |
+| CMA | c fixed in 2015-04 | 11 | 2 | 0 | 0.47 | 0.41 | 0.46 | 0.01 | -0.27 | -0.28 | -0.30 | -1.38 | -1.54 | -1.52 |
+| CMA | Volatility target, all earlier months | 54 | 21 | 0 | 1.04 | 0.84 | 0.97 | 0.01 | -0.17 | -0.09 | -0.13 | -1.51 | -1.34 | -1.36 |
+
+![Share of months in which a cap of 1 or 1.5 binds under the two rules](output/fig5_cap_binding.png)
+
+What the table shows:
+
+* A cap of 5 did nothing after 2015. The largest weight in these months is 4.27 with c fixed and 3.64 with the volatility target, both for the market, so the cap never binds and every number is the same as with no cap. Up to 2015-04, with the constant of the first table, a cap of 5 would have bound in 1 to 5 percent of the months.
+* With c fixed, the caps of 1 and 1.5 hardly touch the five long and short factors. Up to 2015-04 a cap of 1 would have bound in 38 to 55 percent of the months and a cap of 1.5 in 25 to 35 percent. After 2015 a cap of 1 binds in 2 to 11 percent of the months and a cap of 1.5 in at most 3 months of 138. The reason is the one found two sections above: the fixed constant gives small positions after 2015. Risk against the factor moves by at most 0.07 and the Sharpe ratio by at most 0.06.
+* The market is different. Its fixed c weight was above 1 in 47 months (34 percent) and above 1.5 in 26. Capping at 1 takes the risk from 0.98 of the market's to 0.54 and raises the Sharpe ratio from 0.54 to 0.71; capping at 1.5 gives 0.65. In the 47 months with a weight above 1 the market returned 0.37 percent a month on average against 1.31 percent in the other 91, and those 47 months hold 83 percent of the sum of squares of the uncapped managed return. The largest positions carried most of the risk and earned little, so cutting them helped. That is one period and 47 months, not a rule.
+* The volatility target is above 1 most of the time: in 53 to 74 percent of the months. It is above 1.5 in 21 to 49 percent. A cap of 1 therefore turns it into something close to the factor itself, held in full in most months and cut back after a volatile one. The slope on the factor is 0.74 to 0.94, the risk against the factor falls from 0.90 to 1.39 with no cap to 0.78 to 0.95, and the Sharpe ratio moves toward the factor's own for all six. For the two factors where managing helped, that is a loss: momentum goes from 0.34 to 0.26 and profitability from 0.29 to 0.23. For the other four, where managing hurt, it is a smaller loss than before.
+* With a cap of 1.5 the volatility target runs at 0.87 to 1.22 times the factor's risk, nearer to one than with no cap for five of the six factors.
+* The managed market factor still does not beat the market. Its Sharpe ratio is below the market's 0.76 under five of the six combinations of rule and cap, and level with it, to within 0.001, under the volatility target capped at 1.5. Capping raised it under both rules, which is the opposite of what the paper's argument would lead one to expect: there the gain comes from the large positions after calm months.
+* The evidence does not change. Every alpha keeps the sign it has with no cap and no t statistic reaches 2. The largest in size is 1.68, for momentum under the volatility target capped at 1.5, up from 1.28 with no cap, with an interval of -0.41 to 5.48 percent a year. It is the largest of 36 combinations on correlated factors and was not chosen in advance, so it should not be read as a finding about momentum.
+
+Limits of this check: three caps, two rules and one period of 138 months. The cap is on the weight in the factor, and the five long and short factors already hold a dollar long and a dollar short for each unit, so a cap of 1 means no leverage only for the market. There are no trading costs; a cap lowers turnover, which is not measured here. The count of months in which a cap would have bound up to 2015-04 uses the constant of the first table, which is set on that whole sample.
 
 ## Limits
 
@@ -202,8 +239,9 @@ Limits of this check: the target is the factor's own history, which is one choic
 * Keeping c fixed is one honest way to run the strategy after 2015, but it leaves the managed factors at well under the risk of the original ones. Resetting c each January from all earlier data does not change that; a 240 month window does for five factors and overshoots for two (see the section above). Neither changes the t statistics by more than 0.24.
 * Sizing by a variance target from the factor's own history overshoots instead, to between 1.1 and 3.0 times the factor's risk. A volatility target lands between 0.9 and 1.4. Neither is a rule from the two papers, and neither moves a t statistic past 2.
 * The reading of the gap against 2 assumes the t statistic has a standard error of one and that returns in different months are independent.
+* With the weight capped at 1 or 1.5, the fixed c rule is almost unchanged after 2015 for the five long and short factors, the volatility target capped at 1 is close to the factor itself, and a cap of 5 never binds. No t statistic reaches 2 under any cap.
 * In the first table the constant c uses the standard deviation over the whole sample, which no investor knew in advance. It does not change the Sharpe ratio or the t statistic of the alpha, but the size of the alpha in percent depends on it.
-* The weights are large at times. For the market the median weight is 0.94 and 8 percent of months have a weight above 3; the largest is 16.8 in 1964-03, after a February in which the daily market return had a standard deviation of 0.18 percent. For momentum 16 percent of months are above 3 and the largest weight is 20.5. No limit on leverage is applied.
+* The weights are large at times. For the market the median weight is 0.94 and 8 percent of months have a weight above 3; the largest is 16.8 in 1964-03, after a February in which the daily market return had a standard deviation of 0.18 percent. For momentum 16 percent of months are above 3 and the largest weight is 20.5. No limit on leverage is applied in the first four tables.
 * No trading costs. The factors are themselves long and short portfolios that are costly to trade, and the managed version changes its position every month.
 * A positive in sample alpha says that some mix of the managed and the original factor beat the original alone over the sample. The mix that does so is known only afterwards. Cederburg, O'Doherty, Wang and Yan (2020, Journal of Financial Economics) examine whether an investor could have captured the gain in real time; that check is not done here.
 * Six of the paper's ten factors are covered.
@@ -213,7 +251,7 @@ Limits of this check: the target is the factor's own history, which is one choic
 ```bash
 pip install -r requirements.txt
 python run.py          # tables and chart from the committed files
-python -m pytest       # 57 tests, about 45 seconds
+python -m pytest       # 67 tests, about 50 seconds
 python get_data.py     # optional: download the files again; history can be revised
 ```
 
@@ -224,6 +262,7 @@ python get_data.py     # optional: download the files again; history can be revi
 * `tests/test_oos.py`: a given c is used unchanged; the appraisal ratio, the expected t and the gap worked by hand; changing every return and variance after the cut leaves c and the in sample results alone; the gap has about unit spread on simulated samples where the effect continues; the committed out of sample table is what the code produces and supports each statement above.
 * `tests/test_reset.py`: the yearly constant worked by hand; the constant for a year is the one a run ending the previous December would set, with all earlier months or a window; changing every return and variance from a January on leaves that year's constant and all earlier months alone; when simulated volatility steps up, only the window brings the managed risk back to the factor's; the committed table is what the code produces and supports each statement in the section on resetting c.
 * `tests/test_target.py`: the historical variance and both weights worked by hand, with and without a cap; the weight is one when last month was as volatile as the history; the variance target is the managed factor with c equal to the historical variance; changing every return and variance from a January on leaves that year's target and all earlier months alone; on simulated data the variance target overshoots and the volatility target does less; the committed table is what the code produces and supports each statement in the section on targets.
+* `tests/test_cap.py`: the cap worked by hand; no cap and a cap above every weight change nothing; a cap below every weight gives the factor itself, with the same Sharpe ratio and no alpha; a higher cap binds in no more months and only the binding months change; the result is the same as the cap inside the target function; the committed table is what the code produces and supports each statement in the section on the cap.
 * `tests/test_replication.py`: the committed files give the paper's observation counts exactly and alphas within 0.4 of the published ones, and the committed output table is what the code produces.
 
 ## Reference
